@@ -113,11 +113,10 @@ ulimi-wa-malawi/
 - Build and linting verify clean.
 
 
-## Monetisation & Business Dashboard
+## Free Access Policy
 
-- Four membership plans are stored in Supabase: Free (MWK 0), Standard (MWK 2,000/month), Professional (MWK 5,000/month), and Agribusiness Premium (MWK 10,000/month).
-- The administrator portal includes a finance dashboard for active users, subscriptions, recorded revenue, operating expenses and operating result.
-- Finance dashboard access is restricted through the existing administrator sign-in and Supabase Row Level Security.
-- Daily authenticated activity is recorded once per user per day to support monthly active user reporting.
-- Revenue and expense entries are administrator-managed. Actual AdMob and Google Play Billing integrations remain separate launch tasks.
-- SQL setup is documented in `supabase/monetization.sql`.
+- Ulimi wa Malawi is free for all farmers, learners, agricultural extension workers and agribusinesses.
+- No paid subscription tiers, premium feature locks, or mandatory platform payments are offered.
+- Farmer registration and login remain available for personal accounts and saved work.
+- Administrator access and Supabase Row Level Security remain separate from public agricultural access.
+- Legacy subscription and finance records are retained for historical administration; they are not deleted as part of the free-access change.
