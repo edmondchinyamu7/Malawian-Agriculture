@@ -1686,45 +1686,30 @@
     font-size:16px;
   }
   .finance-page{
-    overflow-x:visible;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
   }
 }
 
-/* Table scrolling isolated to .table-scroll so headings, filters, forms and buttons never scroll off-screen */
-.table-scroll{
-  width:100%;
-  max-width:100%;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-  border:1px solid #e4ede6;
-  border-radius:12px;
-  background:#fff;
-}
-.table-scroll .admin-table{
-  display:table;
-  width:100%;
-  min-width:640px;
-  max-width:none;
-  margin-top:0;
-  overflow:visible;
-}
+/* Keep wide data tables scrollable inside their own admin panel on phones. */
 @media(max-width:600px){
-  .admin-card{
-    overflow:visible;
-    max-width:100%;
-  }
-  .table-scroll .admin-table{
+  .admin-card{overflow-x:auto;overflow-y:visible}
+  .admin-card .admin-table{
+    display:table;
     width:max-content;
     min-width:640px;
+    max-width:none;
+    overflow:visible;
   }
+  .admin-card .admin-table table{min-width:0}
 }
+
 
 /* Farmer management directory and contribution filters */
 .admin-directory-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
 .admin-directory-toolbar .admin-directory-controls{flex:1;margin:0}
 .admin-directory-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.admin-directory-result{color:#496654;font-size:12px;font-weight:700}
+.admin-directory-result{color:#587061;font-size:12px;font-weight:700}
 .admin-directory-actions .btn{min-height:42px;padding:9px 15px}
 .admin-submission-toolbar{margin-top:18px}
 .admin-submission-toolbar .admin-directory-controls input{flex:1}
@@ -1734,258 +1719,89 @@
  .admin-directory-result{line-height:1.5}
 }
 
-/* Unified Ulimi wa Malawi Admin Enhancements (Suggestions, Market Prices, Overview & Accessibility) */
-.admin-shell{overflow-x:clip}
-.admin-action-link{cursor:pointer;font-family:inherit;white-space:nowrap}
-.admin-summary-updated.is-warning{
-  display:block;
-  margin-top:12px;
-  padding:9px 12px;
-  border-radius:9px;
-  background:#fff8eb;
-  border:1px solid #f4d898;
-  color:#815208;
-  white-space:normal;
-}
-.admin-shell .finance-status.error{
-  background:#fff1f0;
-  border-color:#f3c5c2;
-  color:#9c2222;
-}
-.admin-overview-summary .admin-summary-grid{
-  grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
-}
-.admin-recent-suggestions-card{
-  grid-column:1 / -1;
-}
-.admin-suggestions-stats,
-.admin-price-stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  margin:0 0 18px;
-}
-.admin-suggestions-toolbar{
-  display:grid;
-  gap:16px;
-  margin-bottom:18px;
-}
-.admin-suggestions-controls,
-.admin-price-toolbar{
-  display:grid;
-  grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(135px,1fr)) auto;
-  gap:12px;
-  align-items:end;
-}
-.admin-price-toolbar{
-  grid-template-columns:minmax(220px,2fr) repeat(2,minmax(145px,1fr)) auto;
-  margin:0 0 16px;
-}
-.admin-filter-field{
-  display:grid;
-  gap:6px;
-  min-width:0;
-}
-.admin-filter-field label{
-  display:block;
-  color:#174a32;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.02em;
-}
-.admin-filter-field input,
-.admin-filter-field select{
-  width:100%;
-  min-width:0;
-  min-height:44px;
-  padding:10px 12px;
-  border:1px solid #cbd9ce;
-  border-radius:10px;
-  background:#fbfdfb;
-  color:#173e2c;
-  font:inherit;
-  font-size:13px;
-}
-.admin-filter-actions .btn{
-  min-height:44px;
-  padding:10px 15px;
-  white-space:nowrap;
-}
-.admin-price-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
-.admin-price-head p{margin-bottom:0}
-.admin-price-head-actions{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.admin-price-head-actions .btn{
-  min-height:42px;
-  padding:9px 15px;
-}
-.admin-price-row-actions{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-.badge-verified,
-.badge-unverified{
-  display:inline-flex;
-  align-items:center;
-  padding:4px 9px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-}
-.badge-verified{background:#e3f5e9;color:#176b4a}
-.badge-unverified{background:#fff3dc;color:#8e5b0b}
-.admin-suggestion-meta-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-  margin:12px 0 16px;
-  padding:12px 14px;
-  border:1px solid #e4ede6;
-  border-radius:11px;
-  background:#f8fbf8;
-}
-.admin-suggestion-meta-grid>div{
-  min-width:0;
-  display:grid;
-  gap:4px;
-}
-.admin-suggestion-meta-grid span{
-  color:#5b7163;
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.04em;
-}
-.admin-suggestion-meta-grid strong,
-.admin-suggestion-meta-grid code{
-  color:#173e2c;
-  font-size:12px;
-  overflow-wrap:anywhere;
-  word-break:break-word;
-}
-.admin-suggestion-existing-reply{
-  margin:0 0 14px;
-  padding:12px 14px;
-  border:1px solid #cde4d2;
-  border-left:4px solid #176b4a;
-  border-radius:10px;
-  background:#f3f9f4;
-}
-.admin-suggestion-existing-reply strong{
-  display:block;
-  margin-bottom:5px;
-  color:#174a32;
-  font-size:12px;
-}
-.admin-suggestion-existing-reply p{
-  margin:0;
-  color:#2d4a39;
-  font-size:13px;
-  line-height:1.55;
-  white-space:pre-wrap;
-}
-.admin-suggestion-card-feedback{
-  margin-top:10px;
-  padding:9px 12px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:700;
-}
-.admin-suggestion-card-feedback.is-success{
-  background:#e7f6ec;
-  border:1px solid #bde0c8;
-  color:#155e40;
-}
-.admin-suggestion-card-feedback.is-error{
-  background:#fff1f0;
-  border:1px solid #f3c4c0;
-  color:#9c2222;
-}
-.suggestion-status{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 10px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  text-transform:capitalize;
-  white-space:nowrap;
-  background:#edf3ee;
-  color:#34513f;
-}
-.suggestion-status-new{background:#e7f2ff;color:#175296}
-.suggestion-status-reviewing{background:#fff3dc;color:#8e5b0b}
-.suggestion-status-responded{background:#e3f5e9;color:#176b4a}
-.suggestion-status-closed{background:#e9efea;color:#415849}
-.admin-suggestion-actions .btn-primary{
-  min-height:44px;
-  padding:10px 18px;
-}
-.admin-suggestion-status-label select{
-  min-height:44px;
-}
-@media(max-width:1100px){
-  .admin-suggestions-controls,
-  .admin-price-toolbar{
-    grid-template-columns:repeat(2,minmax(0,1fr));
+
+/* Market price directory: summary, filters and responsive controls */
+.admin-price-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.admin-price-summary>div{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #e1ebe3;border-radius:12px;background:#f7faf7;min-width:0}
+.admin-price-summary span{font-size:12px;color:#587061;font-weight:600}
+.admin-price-summary strong{font-size:22px;line-height:1.2;color:#174b32;font-variant-numeric:tabular-nums}
+.admin-price-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.admin-price-filters{display:flex;align-items:center;gap:9px;flex:1;min-width:min(100%,300px);flex-wrap:wrap}
+.admin-price-filters input{flex:2 1 240px;min-width:180px}
+.admin-price-filters select{flex:1 1 145px;min-width:130px}
+.admin-price-filters input,.admin-price-filters select{min-height:44px;padding:9px 12px;border:1px solid #d7e2d9;border-radius:9px;background:#fff;color:#203b2b}
+.admin-price-toolbar-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-price-toolbar-actions button{min-height:42px}
+@media(max-width:700px){.admin-price-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-price-toolbar,.admin-price-toolbar-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.admin-price-filters{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.admin-price-filters input,.admin-price-filters select{width:100%;min-width:0}.admin-price-toolbar-actions button{width:100%}}
+
+
+/* Farmer suggestions management workspace */
+.admin-suggestion-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.admin-suggestion-stats article{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #dfebe2;border-radius:13px;background:linear-gradient(145deg,#fff,#f5faf6);min-width:0}
+.admin-suggestion-stats span{font-size:12px;color:#587061;font-weight:650}
+.admin-suggestion-stats strong{font-size:26px;line-height:1.1;color:#174b32;font-variant-numeric:tabular-nums}
+.admin-suggestions-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.admin-suggestions-toolbar h2{margin:5px 0 0}
+.admin-suggestion-toolbar-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-suggestion-toolbar-actions button{min-height:42px}
+.admin-suggestion-filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));gap:10px;align-items:end;margin:14px 0}
+.admin-suggestion-filters label{display:flex;flex-direction:column;gap:6px;color:#456451;font-size:12px;font-weight:700;min-width:0}
+.admin-suggestion-filters input,.admin-suggestion-filters select{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #d7e2d9;border-radius:9px;background:#fff;color:#203b2b;font:inherit;font-size:14px}
+.admin-suggestion-filters input:focus-visible,.admin-suggestion-filters select:focus-visible,.admin-suggestion-item textarea:focus-visible,.admin-suggestion-item select:focus-visible{outline:3px solid rgba(45,125,78,.2);outline-offset:1px}
+.admin-suggestion-results-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:#65776b;font-size:12px}
+.admin-suggestion-clear{border:0;background:none;color:#216642;font:inherit;font-weight:700;cursor:pointer;padding:6px}
+.admin-suggestion-item{padding:18px;border:1px solid #e1eae3;border-radius:13px;background:#fff;margin-bottom:13px;min-width:0}
+.admin-suggestion-item.is-new{border-left:4px solid #d39a31}
+.admin-suggestion-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-suggestion-title{min-width:0}
+.admin-suggestion-title h3{margin:5px 0 0;overflow-wrap:anywhere}
+.admin-suggestion-message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#344d3c;margin:13px 0}
+.admin-suggestion-details{margin:10px 0 14px;color:#617366;font-size:12px}
+.admin-suggestion-details summary{cursor:pointer;font-weight:700;color:#286341;padding:5px 0}
+.admin-suggestion-meta{margin-top:7px;overflow-wrap:anywhere}
+.admin-suggestion-meta code{overflow-wrap:anywhere;white-space:normal}
+.admin-suggestion-item>label{display:block;margin:12px 0 6px;color:#456451;font-size:12px;font-weight:700}
+.admin-suggestion-item textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;padding:11px;border:1px solid #d7e2d9;border-radius:9px;resize:vertical;font:inherit;font-size:14px;line-height:1.5}
+.admin-suggestion-actions{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.admin-suggestion-status-label{display:flex;flex-direction:column;gap:6px;color:#456451;font-size:12px;font-weight:700}
+.admin-suggestion-status-label select{min-height:42px;min-width:150px;padding:8px 10px;border:1px solid #d7e2d9;border-radius:9px;background:#fff;color:#203b2b}
+.admin-suggestion-actions button{min-height:42px}
+.admin-suggestion-empty{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;padding:30px 16px;text-align:center;color:#718075}
+.admin-suggestion-empty strong{color:#34533f}
+@media(max-width:800px){.admin-suggestion-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-suggestion-filters .suggestion-search-label{grid-column:1/-1}}
+@media(max-width:600px){.admin-suggestion-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-suggestion-stats article{padding:12px}.admin-suggestion-stats strong{font-size:23px}.admin-suggestions-toolbar,.admin-suggestion-toolbar-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.admin-suggestion-toolbar-actions button{width:100%}.admin-suggestion-filters{grid-template-columns:minmax(0,1fr)}.admin-suggestion-filters .suggestion-search-label{grid-column:auto}.admin-suggestion-results-row{align-items:flex-start}.admin-suggestion-item{padding:14px}.admin-suggestion-item-head{flex-direction:column}.admin-suggestion-actions{display:grid;grid-template-columns:minmax(0,1fr)}.admin-suggestion-status-label select,.admin-suggestion-actions button{width:100%}}
+
+
+/* Ensure Farmer Suggestions toolbar actions remain visible on narrow screens. */
+@media (max-width: 800px) {
+  .admin-suggestions-panel .admin-suggestions-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
   }
-  .admin-filter-search{
-    grid-column:1 / -1;
+
+  .admin-suggestions-panel .admin-suggestion-toolbar-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
   }
-  .admin-suggestion-meta-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
+
+  .admin-suggestions-panel .admin-suggestion-toolbar-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
   }
 }
-@media(max-width:900px){
-  .admin-suggestions-stats,
-  .admin-price-stats{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-@media(max-width:600px){
-  .admin-suggestions-controls,
-  .admin-price-toolbar,
-  .admin-suggestion-meta-grid{
-    grid-template-columns:minmax(0,1fr);
-  }
-  .admin-suggestions-stats,
-  .admin-price-stats{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
-  }
-  .admin-filter-actions .btn,
-  .admin-price-head-actions,
-  .admin-price-head-actions .btn{
-    width:100%;
-  }
-  .admin-dashboard-heading-actions .admin-action-link{
-    min-height:42px;
-    padding:8px 12px;
-    font-size:12px;
-  }
-}
-@media(max-width:380px){
-  .admin-suggestions-stats,
-  .admin-price-stats,
-  .admin-overview-summary .admin-summary-grid{
-    grid-template-columns:minmax(0,1fr);
-  }
-  .admin-dashboard-heading-actions{
-    grid-template-columns:minmax(0,1fr);
-  }
-}
+
+.admin-suggestion-card-feedback{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.admin-suggestion-card-feedback.is-success{background:#e7f6ec;border:1px solid #bde0c8;color:#155e40}
+.admin-suggestion-card-feedback.is-error{background:#fff1f0;border:1px solid #f3c4c0;color:#9c2222}
+.admin-summary-updated.is-warning{display:block;margin-top:12px;padding:9px 12px;border-radius:9px;background:#fff8eb;border:1px solid #f4d898;color:#815208;white-space:normal}
 

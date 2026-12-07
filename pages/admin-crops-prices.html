@@ -7,16 +7,16 @@
 <a  href="admin-farmers.html"><span>♙</span> Farmers</a>
 <a class="active" aria-current="page" href="admin-crops-prices.html"><span>♧</span> Crops & Prices</a>
 <a  href="admin-content.html"><span>▤</span> Website Content</a>
-<a  href="admin-bot.html"><span>✧</span> Bot Knowledge</a>
-<a  href="admin-messages.html"><span>▣</span> Messages</a>
+<a  href="admin-bot.html"><span>✧</span> Bot Knowledge <em class="admin-nav-soon">Soon</em></a>
+<a  href="admin-messages.html"><span>▣</span> Messages <em class="admin-nav-soon">Soon</em></a>
+<a  href="admin-suggestions.html"><span>✎</span> Farmer Suggestions</a>
 <a  href="admin-settings.html"><span>⚙</span> Settings</a>
-<a  href="admin-submissions.html"><span>✓</span> Submissions & approvals</a>
-<a  href="admin-finance.html"><span>▥</span> Analytics & finance</a></nav>
+<a  href="admin-submissions.html"><span>✓</span> Submissions &amp; approvals</a>
+<a  href="admin-finance.html"><span>▥</span> Analytics &amp; finance</a></nav>
 <div class="admin-sidebar-label">WEBSITE</div><nav class="admin-side-nav"><a href="../index.html" target="_blank" rel="noopener"><span>↗</span> View live website</a><a href="market-centre.html" target="_blank" rel="noopener"><span>⌖</span> Public market centre</a></nav>
 <div class="admin-sidebar-bottom"><div class="admin-online-dot"></div><span>Administrator workspace</span></div></aside>
 <header class="topbar"><a class="brand" href="admin.html"><span class="brand-mark">🌱</span><span>ULIMI WA MALAWI<small>ADMINISTRATION PORTAL</small></span></a><div class="top-actions"><button id="adminLogoutBtn" class="btn btn-outline" type="button">Sign out</button></div></header>
-<main class="main container admin-page-content"><section class="admin-dashboard-heading"><div><span class="admin-eyebrow">ULIMI WA MALAWI / ADMINISTRATION</span><h1>Crops & Prices</h1><p>Manage the crops & prices workspace.</p></div></section><section class="admin-card" id="priceManagement">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button type="button" id="adminLogoutBtn" class="btn btn-outline">Sign out</button></div>
+<main class="main container admin-page-content"><section class="admin-dashboard-heading"><div><span class="admin-eyebrow">ULIMI WA MALAWI / ADMINISTRATION</span><h1>Crops &amp; Prices</h1><p>Manage the crops &amp; prices workspace.</p></div></section><div id="adminRlsBanner" class="admin-card" hidden style="background:#fffbeb;border-color:#fde68a"></div><section class="admin-card" id="priceManagement">
         <h3>Submit New Crop Price Record</h3>
         <p>Enter verified market observations. Approved records are published to the shared market directory. Pending farmer and admin records remain private until reviewed.</p>
 
@@ -112,9 +112,6 @@
             <h3>Active Market Price Directory Management</h3>
             <p>Toggle verification statuses, review submitted prices, or delete outdated records.</p>
           </div>
-          <button id="resetDefaultPricesBtn" class="btn btn-ghost" style="color:#b3261e;border-color:#fad2cf;background:#fff5f5">
-            Reset to Baseline Data ↺
-          </button>
         </div>
 
         <div class="admin-price-summary" aria-live="polite">

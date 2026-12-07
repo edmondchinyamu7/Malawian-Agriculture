@@ -1799,3 +1799,9 @@
     white-space: normal;
   }
 }
+
+.admin-suggestion-card-feedback{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.admin-suggestion-card-feedback.is-success{background:#e7f6ec;border:1px solid #bde0c8;color:#155e40}
+.admin-suggestion-card-feedback.is-error{background:#fff1f0;border:1px solid #f3c4c0;color:#9c2222}
+.admin-summary-updated.is-warning{display:block;margin-top:12px;padding:9px 12px;border-radius:9px;background:#fff8eb;border:1px solid #f4d898;color:#815208;white-space:normal}
+

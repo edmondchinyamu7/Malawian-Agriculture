@@ -77,7 +77,7 @@ async function loadOverviewPlatformStats() {
   const nextMonth = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 1)).toISOString().slice(0, 10);
 
   const results = await Promise.all([
-    supabase.from('profiles').select('id', { count: 'exact', head: true }).neq('role', 'admin'),
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).or('role.is.null,role.neq.admin'),
     supabase.from('app_activity_events').select('user_id,activity_date').gte('activity_date', monthStart).lt('activity_date', nextMonth),
     supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }),
     supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }).in('status', ['new', 'reviewing']),
@@ -239,7 +239,8 @@ async function syncServerAdminSessionFromSupabase() {
       credentials: 'same-origin',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${session.access_token}`
+        'Authorization': `Bearer ${session.access_token}`,
+        'X-Requested-With': 'fetch'
       },
       body: JSON.stringify({ accessToken: session.access_token })
     });
@@ -287,7 +288,13 @@ async function requireAdmin() {
   }
 
   if (serverAdminSession.authMethod === 'supabase' && !adminUser) {
-    try { await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) {}
+    try {
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'fetch' }
+      });
+    } catch (_) {}
     window.location.replace('../login.html?redirect=' + encodeURIComponent('/pages/admin.html') + '&admin=true');
     return false;
   }
@@ -572,9 +579,13 @@ async function updateStatus(id, status) {
     verified_at: status === 'verified' ? new Date().toISOString() : null,
     updated_at: new Date().toISOString()
   };
-  const { error } = await supabase.from('market_price_reports').update(patch).eq('id', id);
-  if (error) {
-    showToast('Could not update the market record: ' + error.message);
+  const { data, error } = await supabase
+    .from('market_price_reports')
+    .update(patch)
+    .eq('id', id)
+    .select('id');
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not update the market record: ' + (error?.message || 'Permission denied or record missing.'));
     return;
   }
   await loadRows();
@@ -586,10 +597,14 @@ async function deleteRow(id) {
     showToast('Connect your Supabase admin account in the banner above to delete records.');
     return;
   }
-  const { error } = await supabase.from('market_price_reports').delete().eq('id', id);
+  const { data, error } = await supabase
+    .from('market_price_reports')
+    .delete()
+    .eq('id', id)
+    .select('id');
   pendingDeleteId = null;
-  if (error) {
-    showToast('Could not delete this record: ' + error.message);
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not delete this record: ' + (error?.message || 'Permission denied or record missing.'));
     return;
   }
   await loadRows();
@@ -664,9 +679,13 @@ async function handleSubscriptionReview(subId, nextStatus, billingPeriod) {
     patch.started_at = now.toISOString();
     patch.expires_at = expires.toISOString();
   }
-  const { error } = await supabase.from('subscriptions').update(patch).eq('id', subId);
-  if (error) {
-    showToast('Could not update subscription: ' + error.message);
+  const { data, error } = await supabase
+    .from('subscriptions')
+    .update(patch)
+    .eq('id', subId)
+    .select('id');
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not update subscription: ' + (error?.message || 'Permission denied or record missing.'));
     return;
   }
   showToast(nextStatus === 'active' ? 'Subscription payment verified and activated.' : 'Subscription payment request rejected.');
@@ -733,7 +752,13 @@ export async function initAdminPriceManagement() {
   const body = document.getElementById('adminPriceTableBody');
   const logout = async (button) => {
     if (button) button.disabled = true;
-    try { await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) {}
+    try {
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'fetch' }
+      });
+    } catch (_) {}
     try { await supabase.auth.signOut(); } catch (_) {}
     window.location.assign('../login.html?admin=true');
   };
@@ -741,8 +766,6 @@ export async function initAdminPriceManagement() {
   if (logoutBtn) logoutBtn.addEventListener('click', () => logout(logoutBtn));
   const settingsLogout = document.getElementById('adminSettingsLogout');
   if (settingsLogout) settingsLogout.addEventListener('click', () => logout(settingsLogout));
-  const resetBtn = document.getElementById('resetDefaultPricesBtn');
-  if (resetBtn) resetBtn.hidden = true;
 
   const needsMarketRows = Boolean(
     body ||
@@ -797,11 +820,13 @@ export async function initAdminPriceManagement() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initAdminSidebarNavigation();
-  initResponsiveAdminMenu();
-  initAdminPriceManagement();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    initAdminSidebarNavigation();
+    initResponsiveAdminMenu();
+    initAdminPriceManagement();
+  });
+}
 
 
 /* Responsive admin navigation: mobile menu button + slide-in sidebar */

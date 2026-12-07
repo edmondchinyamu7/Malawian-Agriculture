@@ -1,5 +1,23 @@
 import { supabase } from './auth.js';
-import { escapeHtml } from './main.js';
+import { escapeHtml, showToast } from './main.js';
+import {
+  VALID_SUGGESTION_STATUSES,
+  formatCategoryLabel,
+  computeSuggestionStats,
+  filterAndSortSuggestions,
+  validateSuggestionUpdate,
+  formatCsvCell,
+  buildSuggestionsCsv
+} from './admin-utils.js';
+
+export {
+  formatCategoryLabel,
+  computeSuggestionStats,
+  filterAndSortSuggestions,
+  validateSuggestionUpdate,
+  formatCsvCell,
+  buildSuggestionsCsv
+};
 
 const list = document.getElementById('adminSuggestionsList');
 const count = document.getElementById('adminSuggestionsCount');
@@ -13,6 +31,7 @@ const refreshButton = document.getElementById('refreshSuggestionsBtn');
 const exportButton = document.getElementById('exportSuggestionsBtn');
 let suggestions = [];
 let isLoading = false;
+const savingIds = new Set();
 
 const statusLabels = { new: 'New', reviewing: 'Reviewing', responded: 'Responded', closed: 'Closed' };
 
@@ -22,160 +41,214 @@ function setNotice(message, error = false) {
   notice.className = error ? 'admin-suggestion-notice is-error' : 'admin-suggestion-notice';
 }
 
+function setCardFeedback(card, message, isError = false) {
+  const feedback = card?.querySelector('.admin-suggestion-card-feedback');
+  if (!feedback) return;
+  if (!message) {
+    feedback.hidden = true;
+    feedback.textContent = '';
+    feedback.className = 'admin-suggestion-card-feedback';
+    return;
+  }
+  feedback.hidden = false;
+  feedback.textContent = message;
+  feedback.className = isError
+    ? 'admin-suggestion-card-feedback is-error'
+    : 'admin-suggestion-card-feedback is-success';
+}
+
 function dateLabel(value) {
+  if (!value) return 'Date unavailable';
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? 'Date unavailable' : new Intl.DateTimeFormat('en-MW', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  return Number.isNaN(date.getTime())
+    ? 'Date unavailable'
+    : new Intl.DateTimeFormat('en-MW', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
 function updateStats() {
-  const total = suggestions.length;
-  const byStatus = key => suggestions.filter(item => item.status === key).length;
-  document.getElementById('suggestionStatTotal').textContent = total;
-  document.getElementById('suggestionStatNew').textContent = byStatus('new');
-  document.getElementById('suggestionStatReviewing').textContent = byStatus('reviewing');
-  document.getElementById('suggestionStatDone').textContent = byStatus('responded') + byStatus('closed');
+  const stats = computeSuggestionStats(suggestions);
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(val);
+  };
+  setText('suggestionStatTotal', stats.total);
+  setText('suggestionStatNew', stats.newCount);
+  setText('suggestionStatReviewing', stats.reviewingCount);
+  setText('suggestionStatDone', stats.resolvedCount);
 }
 
 function populateCategories() {
+  if (!categoryFilter) return;
   const current = categoryFilter.value;
   const categories = [...new Set(suggestions.map(item => item.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   categoryFilter.innerHTML = '<option value="all">All categories</option>' + categories.map(category =>
-    '<option value="' + escapeHtml(category) + '">' + escapeHtml(category.replaceAll('_', ' ')) + '</option>'
+    '<option value="' + escapeHtml(category) + '">' + escapeHtml(formatCategoryLabel(category)) + '</option>'
   ).join('');
   categoryFilter.value = categories.includes(current) ? current : 'all';
 }
 
 function getFilteredSuggestions() {
-  const term = searchInput.value.trim().toLocaleLowerCase();
-  const status = statusFilter.value;
-  const category = categoryFilter.value;
-  const filtered = suggestions.filter(item => {
-    const matchesStatus = status === 'all' || item.status === status;
-    const matchesCategory = category === 'all' || item.category === category;
-    const haystack = [item.subject, item.message, item.user_id, item.category, item.admin_response].join(' ').toLocaleLowerCase();
-    return matchesStatus && matchesCategory && (!term || haystack.includes(term));
+  return filterAndSortSuggestions(suggestions, {
+    search: searchInput?.value || '',
+    status: statusFilter?.value || 'all',
+    category: categoryFilter?.value || 'all',
+    sort: sortSelect?.value || 'newest'
   });
-  filtered.sort((a, b) => {
-    const difference = new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
-    return sortSelect.value === 'oldest' ? difference : -difference;
-  });
-  return filtered;
 }
 
 function render() {
   if (!list) return;
   const items = getFilteredSuggestions();
-  count.textContent = String(items.length);
-  resultsText.textContent = 'Showing ' + items.length + ' of ' + suggestions.length + ' suggestions';
+  if (count) count.textContent = String(items.length);
+  if (resultsText) resultsText.textContent = 'Showing ' + items.length + ' of ' + suggestions.length + ' suggestions';
   if (!items.length) {
     list.innerHTML = '<div class="admin-suggestion-empty"><strong>No suggestions found.</strong><span>Try changing your search or filters.</span></div>';
     return;
   }
   list.innerHTML = items.map(item => {
-    const category = String(item.category || 'general').replaceAll('_', ' ');
-    const status = statusLabels[item.status] || item.status || 'Unknown';
+    const safeId = escapeHtml(item.id || '');
+    const safeStatus = VALID_SUGGESTION_STATUSES.has(item.status) ? item.status : 'new';
+    const category = formatCategoryLabel(item.category);
+    const status = statusLabels[safeStatus] || safeStatus || 'Unknown';
+    const hasUpdatedAt = item.updated_at && item.created_at && item.updated_at !== item.created_at;
+    const isSaving = savingIds.has(String(item.id));
     return `
-      <article class="admin-suggestion-item ${item.status === 'new' ? 'is-new' : ''}" data-id="${escapeHtml(item.id)}">
+      <article class="admin-suggestion-item ${safeStatus === 'new' ? 'is-new' : ''}" data-id="${safeId}" data-prev-status="${escapeHtml(safeStatus)}">
         <div class="admin-suggestion-item-head">
           <div class="admin-suggestion-title">
             <span class="admin-eyebrow">${escapeHtml(category)} · ${escapeHtml(dateLabel(item.created_at))}</span>
             <h3>${escapeHtml(item.subject || 'Untitled suggestion')}</h3>
           </div>
-          <span class="suggestion-status suggestion-status-${escapeHtml(item.status)}">${escapeHtml(status)}</span>
+          <span class="suggestion-status suggestion-status-${escapeHtml(safeStatus)}">${escapeHtml(status)}</span>
         </div>
         <p class="admin-suggestion-message">${escapeHtml(item.message || '')}</p>
         <details class="admin-suggestion-details">
           <summary>Submission details</summary>
+          <div class="admin-suggestion-meta">Submission ID: <code>${safeId || 'Unavailable'}</code></div>
           <div class="admin-suggestion-meta">Farmer account ID: <code>${escapeHtml(item.user_id || 'Unavailable')}</code></div>
           <div class="admin-suggestion-meta">Submitted: ${escapeHtml(dateLabel(item.created_at))}</div>
+          <div class="admin-suggestion-meta">Last updated: ${escapeHtml(dateLabel(hasUpdatedAt ? item.updated_at : item.created_at))}</div>
         </details>
-        <label for="suggestion-response-${escapeHtml(item.id)}">Admin response</label>
-        <textarea id="suggestion-response-${escapeHtml(item.id)}" rows="3" maxlength="3000" placeholder="Write a clear, helpful response to the farmer…">${escapeHtml(item.admin_response || '')}</textarea>
+        <label for="suggestion-response-${safeId}">Admin response</label>
+        <textarea id="suggestion-response-${safeId}" rows="3" maxlength="3000" placeholder="Write a clear, helpful response to the farmer…" ${isSaving ? 'disabled' : ''}>${escapeHtml(item.admin_response || '')}</textarea>
+        <div class="admin-suggestion-card-feedback" role="status" aria-live="polite" hidden></div>
         <div class="admin-suggestion-actions">
           <label class="admin-suggestion-status-label">Status
-            <select class="suggestion-row-status">
-              <option value="new" ${item.status === 'new' ? 'selected' : ''}>New</option>
-              <option value="reviewing" ${item.status === 'reviewing' ? 'selected' : ''}>Reviewing</option>
-              <option value="responded" ${item.status === 'responded' ? 'selected' : ''}>Responded</option>
-              <option value="closed" ${item.status === 'closed' ? 'selected' : ''}>Closed</option>
+            <select class="suggestion-row-status" ${isSaving ? 'disabled' : ''}>
+              <option value="new" ${safeStatus === 'new' ? 'selected' : ''}>New</option>
+              <option value="reviewing" ${safeStatus === 'reviewing' ? 'selected' : ''}>Reviewing</option>
+              <option value="responded" ${safeStatus === 'responded' ? 'selected' : ''}>Responded</option>
+              <option value="closed" ${safeStatus === 'closed' ? 'selected' : ''}>Closed</option>
             </select>
           </label>
-          <button type="button" class="btn btn-primary save-suggestion">Save changes</button>
+          <button type="button" class="btn btn-primary save-suggestion" ${isSaving ? 'disabled' : ''}>${isSaving ? 'Saving…' : 'Save changes'}</button>
         </div>
       </article>`;
   }).join('');
 }
 
-async function loadSuggestions() {
+async function loadSuggestions({ showSuccessNotice = false } = {}) {
   if (isLoading) return;
   isLoading = true;
-  refreshButton.disabled = true;
+  if (refreshButton) refreshButton.disabled = true;
   setNotice('Loading farmer suggestions…');
-  const { data, error } = await supabase.from('farmer_suggestions')
-    .select('id,user_id,category,subject,message,status,admin_response,created_at')
-    .order('created_at', { ascending: false });
-  isLoading = false;
-  refreshButton.disabled = false;
-  if (error) {
-    console.error('Admin suggestions:', error);
-    setNotice('Suggestions could not be loaded. Confirm the existing database migration and administrator permissions.', true);
-    list.innerHTML = '<div class="admin-suggestion-empty">Unable to load suggestions. Please refresh and try again.</div>';
-    return;
+  try {
+    const { data, error } = await supabase.from('farmer_suggestions')
+      .select('id,user_id,category,subject,message,status,admin_response,created_at,updated_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      console.error('Admin suggestions:', error);
+      setNotice('Suggestions could not be loaded: ' + (error.message || 'Confirm the existing database migration and administrator permissions.'), true);
+      if (list) list.innerHTML = '<div class="admin-suggestion-empty">Unable to load suggestions. Please refresh and try again.</div>';
+      return;
+    }
+    suggestions = Array.isArray(data) ? data : [];
+    updateStats();
+    populateCategories();
+    render();
+    setNotice(
+      showSuccessNotice
+        ? `Refreshed suggestions (${suggestions.length} total).`
+        : 'Suggestions loaded. Changes are saved to the existing farmer suggestions records.'
+    );
+  } catch (err) {
+    console.error('Admin suggestions network error:', err);
+    setNotice('Network error while loading suggestions. Please check your connection and try again.', true);
+  } finally {
+    isLoading = false;
+    if (refreshButton) refreshButton.disabled = false;
   }
-  suggestions = Array.isArray(data) ? data : [];
-  updateStats();
-  populateCategories();
-  render();
-  setNotice('Suggestions loaded. Changes are saved to the existing farmer suggestions records.');
+}
+
+async function syncServerSessionFromSupabase() {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) return null;
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${session.access_token}`,
+        'X-Requested-With': 'fetch'
+      },
+      body: JSON.stringify({ accessToken: session.access_token })
+    });
+    if (!res.ok) return null;
+    const payload = await res.json().catch(() => ({}));
+    return payload.authenticated ? payload.user : null;
+  } catch {
+    return null;
+  }
 }
 
 async function verifyAdmin() {
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) {
     setNotice('Sign in with the administrator Supabase account to view suggestions.', true);
+    window.location.replace('../login.html?redirect=' + encodeURIComponent(window.location.pathname) + '&admin=true');
     return false;
   }
   const { data: admin, error: adminError } = await supabase.from('admin_access')
     .select('user_id').eq('user_id', user.id).maybeSingle();
   if (adminError || !admin) {
     setNotice('This account is not linked to admin_access. Access denied.', true);
+    window.location.replace('../login.html?redirect=' + encodeURIComponent(window.location.pathname) + '&admin=true');
     return false;
   }
   const response = await fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
-  if (!response.ok) {
-    setNotice('Your server administrator session is not active. Please sign in again.', true);
-    return false;
-  }
-  const session = await response.json();
+  const session = response.ok ? await response.json().catch(() => ({})) : null;
   if (!session?.authenticated) {
-    setNotice('Your administrator session could not be verified. Please sign in again.', true);
-    return false;
+    const syncedUser = await syncServerSessionFromSupabase();
+    if (!syncedUser) {
+      setNotice('Your server administrator session is not active. Please sign in again.', true);
+      window.location.replace('../login.html?redirect=' + encodeURIComponent(window.location.pathname) + '&admin=true');
+      return false;
+    }
   }
   return true;
-}
-
-function csvCell(value) {
-  return '"' + String(value ?? '').replaceAll('"', '""').replace(/[\r\n]+/g, ' ') + '"';
 }
 
 function exportCsv() {
   const items = getFilteredSuggestions();
   if (!items.length) {
     setNotice('There are no suggestions in the current view to export.', true);
+    showToast('No filtered suggestions to export.');
     return;
   }
-  const columns = ['id', 'created_at', 'category', 'subject', 'message', 'status', 'admin_response', 'user_id'];
-  const csv = [columns.join(','), ...items.map(item => columns.map(key => csvCell(item[key])).join(','))].join('\r\n');
-  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const csv = '\uFEFF' + buildSuggestionsCsv(items);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = 'ulimi-farmer-suggestions-' + new Date().toISOString().slice(0, 10) + '.csv';
+  anchor.rel = 'noopener';
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
-  setNotice('CSV export prepared for the suggestions currently shown.');
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setNotice(`CSV export prepared (${items.length} suggestion${items.length === 1 ? '' : 's'}).`);
+  showToast(`Exported ${items.length} suggestion${items.length === 1 ? '' : 's'} to CSV.`);
 }
 
 list?.addEventListener('click', async event => {
@@ -183,50 +256,108 @@ list?.addEventListener('click', async event => {
   if (!button) return;
   const card = button.closest('.admin-suggestion-item');
   const id = card?.dataset.id;
-  if (!id) return;
-  const responseText = card.querySelector('textarea').value.trim();
-  const status = card.querySelector('.suggestion-row-status').value;
-  if (status === 'responded' && !responseText) {
-    setNotice('Add an admin response before marking a suggestion as responded.', true);
-    card.querySelector('textarea').focus();
+  if (!id || savingIds.has(id)) return;
+
+  const textarea = card.querySelector('textarea');
+  const statusSelect = card.querySelector('.suggestion-row-status');
+  const existingItem = suggestions.find(item => String(item.id) === String(id));
+  const validation = validateSuggestionUpdate({
+    responseText: textarea?.value || '',
+    nextStatus: statusSelect?.value || existingItem?.status || 'new',
+    previousStatus: existingItem?.status || card.dataset.prevStatus || 'new',
+    existingResponse: existingItem?.admin_response || null
+  });
+
+  if (!validation.ok) {
+    setCardFeedback(card, validation.message, true);
+    setNotice(validation.message, true);
+    textarea?.focus();
     return;
   }
+
+  savingIds.add(id);
+  setCardFeedback(card, '');
   button.disabled = true;
   button.textContent = 'Saving…';
-  const { error } = await supabase.from('farmer_suggestions')
-    .update({ admin_response: responseText || null, status })
-    .eq('id', id);
-  button.disabled = false;
-  button.textContent = 'Save changes';
-  if (error) {
-    console.error('Save farmer suggestion:', error);
-    setNotice('Could not save these changes. Check administrator permissions and try again.', true);
-    return;
+  if (textarea) textarea.disabled = true;
+  if (statusSelect) statusSelect.disabled = true;
+
+  try {
+    const { data, error } = await supabase
+      .from('farmer_suggestions')
+      .update({
+        admin_response: validation.admin_response,
+        status: validation.status
+      })
+      .eq('id', id)
+      .select('id,user_id,category,subject,message,status,admin_response,created_at,updated_at');
+
+    if (error || !Array.isArray(data) || data.length !== 1) {
+      const msg = error?.message
+        ? `Could not save response: ${error.message}`
+        : 'Response was not saved. Confirm administrator permissions and reload.';
+      setCardFeedback(card, msg, true);
+      setNotice(msg, true);
+      showToast('Failed to save suggestion response.');
+      return;
+    }
+
+    const updatedRecord = data[0];
+    suggestions = suggestions.map(item => (String(item.id) === String(id) ? updatedRecord : item));
+    updateStats();
+    render();
+    setNotice('Suggestion response and status saved successfully.');
+    showToast('Suggestion response saved.');
+
+    const refreshedCard = list.querySelector(`.admin-suggestion-item[data-id="${CSS.escape(String(id))}"]`);
+    if (refreshedCard) {
+      setCardFeedback(refreshedCard, 'Saved to database.', false);
+    }
+  } catch (err) {
+    console.error('Save farmer suggestion:', err);
+    const msg = 'Network error while saving response. Your draft has not been lost — please try again.';
+    setCardFeedback(card, msg, true);
+    setNotice(msg, true);
+    showToast('Network error saving response.');
+  } finally {
+    savingIds.delete(id);
+    if (card.isConnected) {
+      button.disabled = false;
+      button.textContent = 'Save changes';
+      if (textarea) textarea.disabled = false;
+      if (statusSelect) statusSelect.disabled = false;
+    }
   }
-  setNotice('Suggestion response and status saved successfully.');
-  await loadSuggestions();
 });
 
 [searchInput, statusFilter, categoryFilter, sortSelect].forEach(control => control?.addEventListener('input', render));
 [statusFilter, categoryFilter, sortSelect].forEach(control => control?.addEventListener('change', render));
-refreshButton?.addEventListener('click', loadSuggestions);
+refreshButton?.addEventListener('click', () => loadSuggestions({ showSuccessNotice: true }));
 exportButton?.addEventListener('click', exportCsv);
 document.getElementById('clearSuggestionFilters')?.addEventListener('click', () => {
-  searchInput.value = '';
-  statusFilter.value = 'all';
-  categoryFilter.value = 'all';
-  sortSelect.value = 'newest';
+  if (searchInput) searchInput.value = '';
+  if (statusFilter) statusFilter.value = 'all';
+  if (categoryFilter) categoryFilter.value = 'all';
+  if (sortSelect) sortSelect.value = 'newest';
   render();
 });
 
 document.getElementById('adminLogoutBtn')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   button.disabled = true;
-  try { await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) {}
+  try {
+    await fetch('/api/admin/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'X-Requested-With': 'fetch' }
+    });
+  } catch (_) {}
   try { await supabase.auth.signOut(); } catch (_) {}
   window.location.assign('../login.html?admin=true');
 });
 
-(async () => {
-  if (await verifyAdmin()) await loadSuggestions();
-})();
+if (typeof document !== 'undefined' && list) {
+  (async () => {
+    if (await verifyAdmin()) await loadSuggestions();
+  })();
+}

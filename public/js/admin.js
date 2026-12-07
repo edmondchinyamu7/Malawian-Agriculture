@@ -6,13 +6,6 @@
 import { escapeHtml, showToast } from './main.js';
 import { supabase } from './auth.js';
 import { getIconSvg } from './icons.js';
-import {
-  computeMarketPriceStats,
-  filterMarketPriceRows,
-  formatCategoryLabel
-} from './admin-utils.js';
-
-export { computeMarketPriceStats, filterMarketPriceRows };
 
 let rows = [];
 let pendingSubs = [];
@@ -21,16 +14,12 @@ let serverAdminSession = null;
 let pendingDeleteId = null;
 let overviewPlatformStats = {};
 let registeredFarmers = [];
-const busyPriceIds = new Set();
-const busySubIds = new Set();
 
 const toUi = row => ({
   id: row.id,
   crop: row.crop_name,
-  category: row.category || 'Other',
   marketName: row.market_name,
   district: row.district,
-  region: row.region || '',
   unit: row.unit,
   priceMin: Number(row.price_min),
   priceMax: Number(row.price_max),
@@ -38,8 +27,7 @@ const toUi = row => ({
   status: row.status,
   dateReported: row.date_observed,
   sourceType: row.source_type || 'admin',
-  reporter: row.reporter_name || row.source_name || 'Admin',
-  notes: row.notes || ''
+  reporter: row.reporter_name || row.source_name || 'Admin'
 });
 
 function money(value) {
@@ -78,50 +66,6 @@ function updateOverviewSummary() {
   renderOverviewVisuals();
 }
 
-async function loadCropLibraryCount() {
-  const node = document.getElementById('overviewCropLibraryTotal');
-  if (!node) return;
-  try {
-    const res = await fetch('../data/crops.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : (Array.isArray(data?.crops) ? data.crops : []);
-    node.textContent = money(list.length);
-  } catch {
-    node.textContent = 'Unavailable';
-  }
-}
-
-function renderRecentSuggestionsActivity(items, error) {
-  const container = document.getElementById('adminRecentSuggestionsActivity');
-  if (!container) return;
-  if (error) {
-    container.innerHTML = '<p class="admin-empty-state">Unable to load recent farmer suggestions. Check database permissions and admin_access.</p>';
-    return;
-  }
-  const latest = Array.isArray(items) ? items : [];
-  if (!latest.length) {
-    container.innerHTML = '<p class="admin-empty-state">No farmer suggestions have been submitted yet.</p>';
-    return;
-  }
-  container.innerHTML = latest.map(item => {
-    const rawStatus = String(item.status || 'new');
-    const pillClass = rawStatus === 'responded' || rawStatus === 'closed'
-      ? 'is-verified'
-      : rawStatus === 'reviewing'
-        ? 'is-pending'
-        : '';
-    const category = escapeHtml(formatCategoryLabel(item.category));
-    const subject = escapeHtml(item.subject || 'Untitled suggestion');
-    const date = escapeHtml(item.created_at ? String(item.created_at).slice(0, 10) : 'Date unknown');
-    return '<div class="admin-recent-row">' +
-      '<span class="admin-recent-icon">✎</span>' +
-      '<div class="admin-recent-copy"><strong>' + subject + '</strong><small>' + category + ' · ' + date + '</small></div>' +
-      '<span class="admin-status-pill ' + pillClass + '">' + escapeHtml(rawStatus.replace(/_/g, ' ')) + '</span>' +
-      '</div>';
-  }).join('');
-}
-
 async function loadOverviewPlatformStats() {
   const setValue = (id, value) => {
     const node = document.getElementById(id);
@@ -132,21 +76,17 @@ async function loadOverviewPlatformStats() {
   const monthStart = new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1)).toISOString().slice(0, 10);
   const nextMonth = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 1)).toISOString().slice(0, 10);
 
-  const [results] = await Promise.all([
-    Promise.all([
-      supabase.from('profiles').select('id', { count: 'exact', head: true }).or('role.is.null,role.neq.admin'),
-      supabase.from('app_activity_events').select('user_id,activity_date').gte('activity_date', monthStart).lt('activity_date', nextMonth),
-      supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }),
-      supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }).in('status', ['new', 'reviewing']),
-      supabase.from('subscriptions').select('id', { count: 'exact', head: true }),
-      supabase.from('subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'active'),
-      supabase.from('subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
-      supabase.from('farmer_suggestions').select('id,category,subject,status,created_at').order('created_at', { ascending: false }).limit(5)
-    ]),
-    loadCropLibraryCount()
+  const results = await Promise.all([
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).or('role.is.null,role.neq.admin'),
+    supabase.from('app_activity_events').select('user_id,activity_date').gte('activity_date', monthStart).lt('activity_date', nextMonth),
+    supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }),
+    supabase.from('farmer_suggestions').select('id', { count: 'exact', head: true }).in('status', ['new', 'reviewing']),
+    supabase.from('subscriptions').select('id', { count: 'exact', head: true }),
+    supabase.from('subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'active'),
+    supabase.from('subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'pending')
   ]);
 
-  const [profiles, activity, suggestions, openSuggestions, subscriptions, activeSubscriptions, pendingSubscriptions, recentSuggestions] = results;
+  const [profiles, activity, suggestions, openSuggestions, subscriptions, activeSubscriptions, pendingSubscriptions] = results;
   overviewPlatformStats.farmers = profiles.error ? null : (profiles.count ?? 0);
   overviewPlatformStats.activeFarmers = activity.error ? null : new Set((activity.data || []).map(item => item.user_id).filter(Boolean)).size;
   overviewPlatformStats.suggestions = suggestions.error ? null : (suggestions.count ?? 0);
@@ -164,7 +104,6 @@ async function loadOverviewPlatformStats() {
   setValue('overviewSubscriptionTotalVisual', overviewPlatformStats.subscriptions);
   setValue('overviewSubscriptionActiveVisual', overviewPlatformStats.activeSubscriptions);
   setValue('overviewSubscriptionPendingVisual', overviewPlatformStats.pendingSubscriptions);
-  renderRecentSuggestionsActivity(recentSuggestions.data, recentSuggestions.error);
 
   const updated = document.getElementById('adminSummaryUpdated');
   if (updated) updated.textContent = 'Updated ' + new Intl.DateTimeFormat('en-MW', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
@@ -557,82 +496,67 @@ function renderFarmerSubmissions() {
   }).join('');
 }
 
-function renderMarketPriceStats() {
-  const stats = computeMarketPriceStats(rows);
-  const set = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = money(val);
-  };
-  set('priceStatTotal', stats.total);
-  set('priceStatVerified', stats.verified);
-  set('priceStatPending', stats.pending);
-  set('priceStatRejected', stats.rejected);
-}
-
 function renderAdminTable() {
-  renderMarketPriceStats();
   const body = document.getElementById('adminPriceTableBody');
   if (!body) return;
+  const count = id => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = money(rows.filter(row => row.status === id.replace('adminPrice', '').replace('Count', '').toLowerCase()).length);
+  };
+  const totalNode = document.getElementById('adminPriceCount');
+  const verifiedNode = document.getElementById('adminPriceVerifiedCount');
+  const pendingNode = document.getElementById('adminPricePendingCount');
+  const rejectedNode = document.getElementById('adminPriceRejectedCount');
+  if (totalNode) totalNode.textContent = money(rows.length);
+  if (verifiedNode) verifiedNode.textContent = money(rows.filter(row => row.status === 'verified').length);
+  if (pendingNode) pendingNode.textContent = money(rows.filter(row => row.status === 'pending').length);
+  if (rejectedNode) rejectedNode.textContent = money(rows.filter(row => row.status === 'rejected').length);
 
-  const filtered = filterMarketPriceRows(rows, {
-    search: document.getElementById('priceSearchInput')?.value || '',
-    status: document.getElementById('priceStatusFilter')?.value || 'all',
-    source: document.getElementById('priceSourceFilter')?.value || 'all'
+  const search = (document.getElementById('adminPriceSearch')?.value || '').trim().toLowerCase();
+  const statusFilter = document.getElementById('adminPriceStatusFilter')?.value || '';
+  const sourceFilter = document.getElementById('adminPriceSourceFilter')?.value || '';
+  const filtered = rows.filter(row => {
+    const searchable = [row.crop_name, row.market_name, row.district, row.region, row.unit, row.reporter_name, row.source_name]
+      .filter(Boolean).join(' ').toLowerCase();
+    return (!search || searchable.includes(search))
+      && (!statusFilter || row.status === statusFilter)
+      && (!sourceFilter || (row.source_type || 'admin') === sourceFilter);
   });
-
-  const resultCount = document.getElementById('priceResultCount');
-  if (resultCount) {
-    resultCount.textContent = rows.length
-      ? 'Showing ' + money(filtered.length) + ' of ' + money(rows.length) + ' market records'
-      : 'No market price records yet';
-  }
+  const resultCount = document.getElementById('adminPriceResultCount');
+  if (resultCount) resultCount.textContent = 'Showing ' + money(filtered.length) + ' of ' + money(rows.length) + ' records';
 
   if (!filtered.length) {
-    const emptyMessage = rows.length
-      ? 'No market price records match the active search or filter criteria.'
-      : 'No market price records found.';
-    body.innerHTML = '<tr><td colspan="7" class="admin-empty-cell">' + escapeHtml(emptyMessage) + '</td></tr>';
+    body.innerHTML = '<tr><td colspan="7" class="admin-empty-cell">' +
+      (rows.length ? 'No market records match these filters. Try changing or clearing your search.' : 'No market price records found.') +
+      '</td></tr>';
     return;
   }
-
   body.innerHTML = filtered.map(raw => {
     const item = toUi(raw);
-    const statusLabel = item.status === 'verified'
-      ? '✓ Verified'
-      : item.status === 'rejected'
-        ? 'Rejected'
-        : 'Pending review';
-    const statusClass = item.status === 'verified'
-      ? 'badge-verified'
-      : 'badge-unverified';
+    const statusLabel = item.status === 'verified' ? '✓ Verified' : item.status === 'rejected' ? 'Rejected' : 'Pending review';
     const confirming = pendingDeleteId === String(item.id);
-    const isBusy = busyPriceIds.has(String(item.id));
-    const locationMeta = [item.district, item.region].filter(Boolean).join(' · ');
     return `<tr>
-      <td><strong>${escapeHtml(item.crop)}</strong><small class="admin-table-subtext">${escapeHtml(item.category)} · ${escapeHtml(item.sourceType === 'farmer' ? 'Farmer report' : 'Admin desk')}</small></td>
-      <td>${escapeHtml(item.marketName)}${locationMeta ? `<small class="admin-table-subtext">${escapeHtml(locationMeta)}</small>` : ''}</td>
-      <td>${escapeHtml(item.unit)}</td>
+      <td><strong>${escapeHtml(item.crop || '—')}</strong><div style="font-size:11px;color:#617268">${escapeHtml(item.sourceType === 'farmer' ? 'Farmer report' : 'Admin desk')}</div></td>
+      <td>${escapeHtml(item.marketName || '—')} (${escapeHtml(item.district || '—')})</td>
+      <td>${escapeHtml(item.unit || '—')}</td>
       <td>MWK ${money(item.priceMin)} – ${money(item.priceMax)}</td>
-      <td><span class="${statusClass}">${escapeHtml(statusLabel)}</span></td>
-      <td style="font-size:11px;color:#617268">${escapeHtml(item.dateReported)}<br>${escapeHtml(item.reporter)}</td>
-      <td class="admin-price-row-actions">
+      <td><span class="${item.status === 'verified' ? 'badge-verified' : 'badge-unverified'}">${escapeHtml(statusLabel)}</span></td>
+      <td style="font-size:11px;color:#617268">${escapeHtml(item.dateReported || '—')}<br>${escapeHtml(item.reporter || '—')}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         ${item.status !== 'verified'
-          ? `<button class="action-btn action-verify" type="button" data-verify="${escapeHtml(item.id)}" ${isBusy ? 'disabled' : ''}>Approve</button>`
-          : `<button class="action-btn" type="button" data-pend="${escapeHtml(item.id)}" ${isBusy ? 'disabled' : ''}>Unpublish</button>`}
-        ${item.status === 'pending'
-          ? `<button class="action-btn" type="button" data-reject-price="${escapeHtml(item.id)}" ${isBusy ? 'disabled' : ''}>Reject</button>`
-          : ''}
+          ? `<button class="action-btn action-verify" type="button" data-verify="${escapeHtml(item.id)}">Approve</button>`
+          : `<button class="action-btn" type="button" data-pend="${escapeHtml(item.id)}">Unpublish</button>`}
+        ${item.status === 'pending' ? `<button class="action-btn" type="button" data-reject-price="${escapeHtml(item.id)}">Reject</button>` : ''}
         ${confirming
-          ? `<button class="action-btn action-delete" type="button" data-confirm-delete="${escapeHtml(item.id)}" ${isBusy ? 'disabled' : ''}>Confirm Delete</button>
-             <button class="action-btn" type="button" data-cancel-delete="1" ${isBusy ? 'disabled' : ''}>Cancel</button>`
-          : `<button class="action-btn action-delete" type="button" data-ask-delete="${escapeHtml(item.id)}" ${isBusy ? 'disabled' : ''}>Delete</button>`}
+          ? `<button class="action-btn action-delete" type="button" data-confirm-delete="${escapeHtml(item.id)}">Confirm Delete</button><button class="action-btn" type="button" data-cancel-delete="1">Cancel</button>`
+          : `<button class="action-btn action-delete" type="button" data-ask-delete="${escapeHtml(item.id)}">Delete</button>`}
       </td>
     </tr>`;
   }).join('');
 
-  body.querySelectorAll('[data-verify]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.verify, 'verified', btn)));
-  body.querySelectorAll('[data-pend]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.pend, 'pending', btn)));
-  body.querySelectorAll('[data-reject-price]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.rejectPrice, 'rejected', btn)));
+  body.querySelectorAll('[data-verify]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.verify, 'verified')));
+  body.querySelectorAll('[data-pend]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.pend, 'pending')));
+  body.querySelectorAll('[data-reject-price]').forEach(btn => btn.addEventListener('click', () => updateStatus(btn.dataset.rejectPrice, 'rejected')));
   body.querySelectorAll('[data-ask-delete]').forEach(btn => btn.addEventListener('click', () => {
     pendingDeleteId = btn.dataset.askDelete;
     renderAdminTable();
@@ -641,70 +565,50 @@ function renderAdminTable() {
     pendingDeleteId = null;
     renderAdminTable();
   }));
-  body.querySelectorAll('[data-confirm-delete]').forEach(btn => btn.addEventListener('click', () => deleteRow(btn.dataset.confirmDelete, btn)));
+  body.querySelectorAll('[data-confirm-delete]').forEach(btn => btn.addEventListener('click', () => deleteRow(btn.dataset.confirmDelete)));
 }
 
-async function updateStatus(id, status, triggerBtn) {
+async function updateStatus(id, status) {
   if (!adminUser) {
     showToast('Connect your Supabase admin account in the banner above to update records.');
     return;
   }
-  const key = String(id);
-  if (busyPriceIds.has(key)) return;
-  busyPriceIds.add(key);
-  if (triggerBtn) triggerBtn.disabled = true;
-  renderAdminTable();
-  try {
-    const patch = {
-      status,
-      verified_by: status === 'verified' ? adminUser.id : null,
-      verified_at: status === 'verified' ? new Date().toISOString() : null,
-      updated_at: new Date().toISOString()
-    };
-    const { data, error } = await supabase
-      .from('market_price_reports')
-      .update(patch)
-      .eq('id', id)
-      .select('id');
-    if (error || !Array.isArray(data) || data.length === 0) {
-      showToast('Could not update the market record: ' + (error?.message || 'Permission denied or record missing.'));
-      return;
-    }
-    await loadRows();
-    showToast(status === 'verified' ? 'Price approved and published.' : status === 'rejected' ? 'Price report rejected.' : 'Price unpublished.');
-  } finally {
-    busyPriceIds.delete(key);
-    renderAdminTable();
+  const patch = {
+    status,
+    verified_by: status === 'verified' ? adminUser.id : null,
+    verified_at: status === 'verified' ? new Date().toISOString() : null,
+    updated_at: new Date().toISOString()
+  };
+  const { data, error } = await supabase
+    .from('market_price_reports')
+    .update(patch)
+    .eq('id', id)
+    .select('id');
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not update the market record: ' + (error?.message || 'Permission denied or record missing.'));
+    return;
   }
+  await loadRows();
+  showToast(status === 'verified' ? 'Price approved and published.' : status === 'rejected' ? 'Price report rejected.' : 'Price unpublished.');
 }
 
-async function deleteRow(id, triggerBtn) {
+async function deleteRow(id) {
   if (!adminUser) {
     showToast('Connect your Supabase admin account in the banner above to delete records.');
     return;
   }
-  const key = String(id);
-  if (busyPriceIds.has(key)) return;
-  busyPriceIds.add(key);
-  if (triggerBtn) triggerBtn.disabled = true;
-  renderAdminTable();
-  try {
-    const { data, error } = await supabase
-      .from('market_price_reports')
-      .delete()
-      .eq('id', id)
-      .select('id');
-    pendingDeleteId = null;
-    if (error || !Array.isArray(data) || data.length === 0) {
-      showToast('Could not delete this record: ' + (error?.message || 'Permission denied or record missing.'));
-      return;
-    }
-    await loadRows();
-    showToast('Market price record deleted.');
-  } finally {
-    busyPriceIds.delete(key);
-    renderAdminTable();
+  const { data, error } = await supabase
+    .from('market_price_reports')
+    .delete()
+    .eq('id', id)
+    .select('id');
+  pendingDeleteId = null;
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not delete this record: ' + (error?.message || 'Permission denied or record missing.'));
+    return;
   }
+  await loadRows();
+  showToast('Market price record deleted.');
 }
 
 async function loadPendingSubscriptions() {
@@ -752,55 +656,45 @@ function renderSubscriptionsTable() {
   }).join('');
 
   tbody.querySelectorAll('[data-sub-approve]').forEach(btn => {
-    btn.addEventListener('click', () => handleSubscriptionReview(btn.dataset.subApprove, 'active', btn.dataset.subPeriod, btn));
+    btn.addEventListener('click', () => handleSubscriptionReview(btn.dataset.subApprove, 'active', btn.dataset.subPeriod));
   });
   tbody.querySelectorAll('[data-sub-reject]').forEach(btn => {
-    btn.addEventListener('click', () => handleSubscriptionReview(btn.dataset.subReject, 'cancelled', 'monthly', btn));
+    btn.addEventListener('click', () => handleSubscriptionReview(btn.dataset.subReject, 'cancelled', 'monthly'));
   });
 }
 
-async function handleSubscriptionReview(subId, nextStatus, billingPeriod, triggerBtn) {
+async function handleSubscriptionReview(subId, nextStatus, billingPeriod) {
   if (!adminUser) {
     showToast('Connect your Supabase admin account above to verify payments.');
     return;
   }
-  const key = String(subId);
-  if (busySubIds.has(key)) return;
-  busySubIds.add(key);
-  if (triggerBtn) triggerBtn.disabled = true;
-  try {
-    const now = new Date();
-    const patch = {
-      status: nextStatus,
-      updated_at: now.toISOString()
-    };
-    if (nextStatus === 'active') {
-      const days = billingPeriod === 'yearly' ? 365 : 30;
-      const expires = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-      patch.started_at = now.toISOString();
-      patch.expires_at = expires.toISOString();
-    }
-    const { data, error } = await supabase
-      .from('subscriptions')
-      .update(patch)
-      .eq('id', subId)
-      .select('id');
-    if (error || !Array.isArray(data) || data.length === 0) {
-      showToast('Could not update subscription: ' + (error?.message || 'Permission denied or record missing.'));
-      if (triggerBtn) triggerBtn.disabled = false;
-      return;
-    }
-    showToast(nextStatus === 'active' ? 'Subscription payment verified and activated.' : 'Subscription payment request rejected.');
-    await loadPendingSubscriptions();
-  } finally {
-    busySubIds.delete(key);
+  const now = new Date();
+  const patch = {
+    status: nextStatus,
+    updated_at: now.toISOString()
+  };
+  if (nextStatus === 'active') {
+    const days = billingPeriod === 'yearly' ? 365 : 30;
+    const expires = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+    patch.started_at = now.toISOString();
+    patch.expires_at = expires.toISOString();
   }
+  const { data, error } = await supabase
+    .from('subscriptions')
+    .update(patch)
+    .eq('id', subId)
+    .select('id');
+  if (error || !Array.isArray(data) || data.length === 0) {
+    showToast('Could not update subscription: ' + (error?.message || 'Permission denied or record missing.'));
+    return;
+  }
+  showToast(nextStatus === 'active' ? 'Subscription payment verified and activated.' : 'Subscription payment request rejected.');
+  await loadPendingSubscriptions();
 }
 
 function initForm() {
   const form = document.getElementById('addPriceForm');
   if (!form) return;
-  const submitBtn = document.getElementById('saveMarketPriceBtn') || form.querySelector('button[type="submit"]');
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!adminUser) {
@@ -817,48 +711,37 @@ function initForm() {
       showToast('Enter a crop, market, unit and valid price range (maximum must be at least minimum).');
       return;
     }
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving…';
+    const requestedStatus = value('adminStatus');
+    const status = requestedStatus === 'verified' ? 'verified' : 'pending';
+    const { error } = await supabase.from('market_price_reports').insert({
+      crop_name: crop,
+      crop_key: crop.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      category: value('adminCropCategory') || 'Other',
+      market_name: market,
+      district: value('adminDistrict'),
+      region: value('adminRegion'),
+      unit,
+      price_min: min,
+      price_max: max,
+      currency: 'MWK',
+      date_observed: new Date().toISOString().slice(0, 10),
+      status,
+      source_type: 'admin',
+      source_name: 'Ulimi wa Malawi Admin Desk',
+      price_basis: 'Admin-entered market observation',
+      reporter_name: value('adminReporter') || 'Ulimi market team',
+      notes: value('adminNotes') || null,
+      reporter_user_id: adminUser.id,
+      verified_by: status === 'verified' ? adminUser.id : null,
+      verified_at: status === 'verified' ? new Date().toISOString() : null
+    });
+    if (error) {
+      showToast('Price could not be saved: ' + error.message);
+      return;
     }
-    try {
-      const requestedStatus = value('adminStatus');
-      const status = requestedStatus === 'verified' ? 'verified' : 'pending';
-      const { error } = await supabase.from('market_price_reports').insert({
-        crop_name: crop,
-        crop_key: crop.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        category: value('adminCropCategory') || 'Other',
-        market_name: market,
-        district: value('adminDistrict'),
-        region: value('adminRegion'),
-        unit,
-        price_min: min,
-        price_max: max,
-        currency: 'MWK',
-        date_observed: new Date().toISOString().slice(0, 10),
-        status,
-        source_type: 'admin',
-        source_name: 'Ulimi wa Malawi Admin Desk',
-        price_basis: 'Admin-entered market observation',
-        reporter_name: value('adminReporter') || 'Ulimi market team',
-        notes: value('adminNotes') || null,
-        reporter_user_id: adminUser.id,
-        verified_by: status === 'verified' ? adminUser.id : null,
-        verified_at: status === 'verified' ? new Date().toISOString() : null
-      });
-      if (error) {
-        showToast('Price could not be saved: ' + error.message);
-        return;
-      }
-      form.reset();
-      await loadRows();
-      showToast(status === 'verified' ? 'Price saved and published.' : 'Price saved for review.');
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Save Market Record';
-      }
-    }
+    form.reset();
+    await loadRows();
+    showToast(status === 'verified' ? 'Price saved and published.' : 'Price saved for review.');
   });
 }
 
@@ -883,8 +766,6 @@ export async function initAdminPriceManagement() {
   if (logoutBtn) logoutBtn.addEventListener('click', () => logout(logoutBtn));
   const settingsLogout = document.getElementById('adminSettingsLogout');
   if (settingsLogout) settingsLogout.addEventListener('click', () => logout(settingsLogout));
-  const resetBtn = document.getElementById('resetDefaultPricesBtn');
-  if (resetBtn) resetBtn.hidden = true;
 
   const needsMarketRows = Boolean(
     body ||
@@ -897,35 +778,6 @@ export async function initAdminPriceManagement() {
     body
   );
   if (document.getElementById('addPriceForm')) initForm();
-
-  const priceSearch = document.getElementById('priceSearchInput');
-  const priceStatus = document.getElementById('priceStatusFilter');
-  const priceSource = document.getElementById('priceSourceFilter');
-  const clearPriceFilters = document.getElementById('clearPriceFiltersBtn');
-  const refreshPrices = document.getElementById('refreshPricesBtn');
-  if (priceSearch) priceSearch.addEventListener('input', renderAdminTable);
-  if (priceStatus) priceStatus.addEventListener('change', renderAdminTable);
-  if (priceSource) priceSource.addEventListener('change', renderAdminTable);
-  if (clearPriceFilters) clearPriceFilters.addEventListener('click', () => {
-    if (priceSearch) priceSearch.value = '';
-    if (priceStatus) priceStatus.value = 'all';
-    if (priceSource) priceSource.value = 'all';
-    renderAdminTable();
-  });
-  if (refreshPrices) refreshPrices.addEventListener('click', async () => {
-    refreshPrices.disabled = true;
-    refreshPrices.textContent = 'Refreshing…';
-    try {
-      await loadRows();
-      showToast('Market price directory refreshed.');
-    } catch (err) {
-      showToast('Unable to refresh market records: ' + (err?.message || 'Error'));
-    } finally {
-      refreshPrices.disabled = false;
-      refreshPrices.textContent = '↻ Refresh';
-    }
-  });
-
   const directorySearch = document.getElementById('farmerDirectorySearch');
   const directoryRole = document.getElementById('farmerDirectoryRole');
   if (directorySearch) directorySearch.addEventListener('input', renderRegisteredFarmers);
@@ -941,6 +793,20 @@ export async function initAdminPriceManagement() {
   const submissionStatus = document.getElementById('farmerSubmissionStatus');
   if (submissionSearch) submissionSearch.addEventListener('input', renderFarmerSubmissions);
   if (submissionStatus) submissionStatus.addEventListener('change', renderFarmerSubmissions);
+  const priceSearch = document.getElementById('adminPriceSearch');
+  const priceStatus = document.getElementById('adminPriceStatusFilter');
+  const priceSource = document.getElementById('adminPriceSourceFilter');
+  if (priceSearch) priceSearch.addEventListener('input', renderAdminTable);
+  if (priceStatus) priceStatus.addEventListener('change', renderAdminTable);
+  if (priceSource) priceSource.addEventListener('change', renderAdminTable);
+  const refreshPrices = document.getElementById('refreshAdminPrices');
+  if (refreshPrices) refreshPrices.addEventListener('click', async () => {
+    refreshPrices.disabled = true;
+    refreshPrices.textContent = 'Refreshing…';
+    try { await loadRows(); }
+    catch (error) { showToast('Could not refresh market records: ' + error.message); }
+    finally { refreshPrices.disabled = false; refreshPrices.textContent = 'Refresh'; }
+  });
   try {
     const tasks = [];
     if (needsMarketRows) tasks.push(loadRows());
@@ -950,7 +816,7 @@ export async function initAdminPriceManagement() {
     await Promise.all(tasks);
   } catch (error) {
     console.error('Unable to load admin records:', error);
-    if (body) body.innerHTML = '<tr><td colspan="7" class="admin-empty-cell">Unable to load shared market records. Please refresh or contact the administrator.</td></tr>';
+    if (body) body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px">Unable to load shared market records. Please refresh or contact the administrator.</td></tr>';
   }
 }
 
