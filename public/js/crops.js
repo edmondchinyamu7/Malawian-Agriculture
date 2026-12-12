@@ -117,6 +117,12 @@ export function renderCrops() {
   const pinSvg = getIconSvg('mapPin', 'pro-icon');
   const calSvg = getIconSvg('calendar', 'pro-icon');
   const wheatSvg = getIconSvg('wheat', 'pro-icon');
+  const cropImages = {
+    maize: '/images/crops/maize.webp',
+    groundnut: '/images/crops/groundnuts.webp',
+    rice: '/images/crops/rice.webp',
+    beans: '/images/crops/beans.webp'
+  };
 
   grid.innerHTML = filtered.map(c => {
     const grp = groupMeta.find(g => g.id === c.group);
@@ -128,11 +134,14 @@ export function renderCrops() {
     const plantLabel = lang === 'ny' ? 'Kubzala:' : 'Planting:';
     const harvestLabel = lang === 'ny' ? 'Kukolola:' : 'Harvest:';
     const cropSvg = getIconSvg(pickCropIconName(c.group, c.id), 'pro-icon');
+    const cropImage = cropImages[c.id]
+      ? `<img class="crop-photo" src="${cropImages[c.id]}" alt="${escapeHtml(c.en)} crop in a Malawi farming setting" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">`
+      : `<div class="crop-emoji">${cropSvg}</div>`;
 
     return `
       <article class="crop-card" data-crop-card-id="${escapeHtml(c.id)}" tabindex="0" role="button" aria-label="${escapeHtml(title)} guide">
+        ${cropImage}
         <div class="crop-card-head">
-          <div class="crop-emoji">${cropSvg}</div>
           <span class="crop-group-pill">${escapeHtml(groupLabel)}</span>
         </div>
         <h3>${escapeHtml(title)}</h3>
