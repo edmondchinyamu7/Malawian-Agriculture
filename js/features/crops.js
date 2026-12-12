@@ -32,10 +32,19 @@
       grid.innerHTML = '<div class="empty">No crops found. Try another search or crop group.</div>';
       return;
     }
+    var cropImages = {
+      maize: '/images/crops/maize.webp',
+      groundnut: '/images/crops/groundnuts.webp',
+      rice: '/images/crops/rice.webp',
+      beans: '/images/crops/beans.webp'
+    };
     grid.innerHTML = rows.map(function (c) {
       var ecoHtml = c.ecologicalSuitability ? '<div style="font-size:11px;color:#3f5949;margin-bottom:10px;font-weight:700">📍 ' + c.ecologicalSuitability + '</div>' : '';
+      var imageHtml = cropImages[c.id]
+        ? '<img src="' + cropImages[c.id] + '" alt="' + c.en + ' crop in a Malawi farming setting" loading="lazy" decoding="async" style="display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:12px">'
+        : '<div class="crop-emoji">' + c.emoji + '</div>';
       return '<article class="crop-card">' +
-        '<div class="crop-emoji">' + c.emoji + '</div>' +
+        imageHtml +
         '<h3>' + c.ch + '</h3>' +
         '<div class="crop-en">' + c.en + ' · ' + c.group + '</div>' +
         '<p>' + c.summary + '</p>' +
