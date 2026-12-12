@@ -50,6 +50,8 @@
   transition:.2s;cursor:pointer;
 }
 .farm-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c4dacb}
+.farm-card-image{display:block;width:calc(100% + 44px);height:190px;object-fit:cover;margin:-22px -22px 18px;border-radius:19px 19px 0 0}
+@media(max-width:600px){.farm-card-image{height:175px}}
 .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .crop-icon{width:46px;height:46px;border-radius:14px;background:#edf6ef;display:grid;place-items:center;font-size:23px}
 .category{background:#f0f5f1;color:#32654a;border:1px solid #e1ebe3;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:850}
