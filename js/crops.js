@@ -120,9 +120,23 @@ export function renderCrops() {
   const cropImages = {
     maize: '/images/crops/maize.webp',
     groundnut: '/images/crops/groundnuts.webp',
+    soybean: '/images/crops/soybean.webp',
     rice: '/images/crops/rice.webp',
-    beans: '/images/crops/beans.webp'
-  };
+    cassava: '/images/crops/cassava.webp',
+    sweetpotato: '/images/crops/sweetpotato.webp',
+    tomato: '/images/crops/tomato.webp',
+    pigeonpea: '/images/crops/pigeonpea.webp',
+    irishpotato: '/images/crops/irishpotato.webp',
+    beans: '/images/crops/beans.webp',
+    cotton: '/images/crops/cotton.webp',
+    tobacco: '/images/crops/tobacco.webp',
+    tea: '/images/crops/tea.webp',
+    coffee: '/images/crops/coffee.webp',
+    sunflower: '/images/crops/sunflower.webp',
+    vegetables: '/images/crops/vegetables.webp',
+    sorghum: '/images/crops/sorghum.webp',
+    millet: '/images/crops/millet.webp'
+  };;
 
   grid.innerHTML = filtered.map(c => {
     const grp = groupMeta.find(g => g.id === c.group);
