@@ -25,6 +25,7 @@ create index if not exists community_replies_post_idx on public.community_replie
 alter table public.community_posts enable row level security;
 alter table public.community_replies enable row level security;
 revoke all on public.community_posts,public.community_replies from anon,authenticated;
+grant select on public.community_posts,public.community_replies to anon;
 grant select,insert,update on public.community_posts to authenticated;
 grant select,insert,update on public.community_replies to authenticated;
 grant all on public.community_posts,public.community_replies to service_role;
