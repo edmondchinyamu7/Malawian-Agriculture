@@ -51,52 +51,14 @@
       </div>
     </header>
 
-    <main class="main container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Peer Exchange & Extension Network</span>
-          <h1>Malawi Farmer Community Forum</h1>
-          <p>Exchange field observations, ask questions on pest outbreaks, compare input supplier reliability, and share cooperative triumphs.</p>
-        </div>
-      </div>
-
-      <div class="guides">
-        <article class="guide">
-          <div class="gicon"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <div>
-            <h3>Fall Armyworm Early Warning (Kasungu &amp; Dowa)</h3>
-            <p><strong>Thread by Kondwani Phiri (Kasungu):</strong> "Noticed early stage FAW egg masses on 3-week-old maize near Boma. Handpicking and applying dry sand into funnels worked well before rain yesterday."</p>
-            <div style="font-size:11px;color:var(--muted);margin-top:6px">18 replies • Verified Extension Officer advice attached</div>
-          </div>
-        </article>
-
-        <article class="guide">
-          <div class="gicon"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <div>
-            <h3>Soya Aggregation &amp; Bulking (Dedza South Cooperative)</h3>
-            <p><strong>Thread by Alimi Chitsanzo:</strong> "Cooperative members pooling over 40 metric tonnes of Makwacha soya to negotiate direct factory pricing in Lilongwe instead of middleman vendor discounts."</p>
-            <div style="font-size:11px;color:var(--muted);margin-top:6px">32 replies • Transport sharing organised</div>
-          </div>
-        </article>
-
-        <article class="guide">
-          <div class="gicon"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"/></svg></div>
-          <div>
-            <h3>Drip Irrigation for Off-Season Tomatoes (Ntcheu)</h3>
-            <p><strong>Thread by Mary Banda:</strong> "Gravity-fed 1,000L tank drip kit installed on quarter-acre. Water usage cut in half compared to bucket carrying from borehole."</p>
-            <div style="font-size:11px;color:var(--muted);margin-top:6px">14 replies • Photos and supplier contacts shared</div>
-          </div>
-        </article>
-      </div>
-
-      <div class="coming" style="margin-top:28px">
-        <div class="gicon"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div>
-          <h3>Community Code of Conduct</h3>
-          <p>This community promotes respectful peer learning, accurate agronomic exchange, and official extension coordination. Speculative pricing, unverified agrochemical sales, and deceptive advertisements are strictly moderated.</p>
-        </div>
-      </div>
-    </main>
+    <main class="main container community-page">
+<section class="community-hero"><span class="section-kicker">ULIMI WA MALAWI • FARMER NETWORK</span><h1>Malawi Farmer Community</h1><p>Ask practical farming questions, share field observations, and learn from other farmers. New posts and replies are reviewed before they appear publicly.</p><div class="community-guidelines"><strong>Post responsibly:</strong> Be respectful, protect personal information, distinguish observations from opinions, and seek qualified extension or veterinary advice for high-risk problems.</div></section>
+<section class="community-panel"><h2>Start a discussion</h2><p class="community-muted">Sign in to submit a question or share an experience. Your post will be pending review before it becomes public.</p><form id="communityPostForm"><div class="community-fields"><label>Discussion topic<select name="category" required><option value="crop_production">Crop production</option><option value="livestock">Livestock</option><option value="fisheries">Fisheries</option><option value="soil_and_water">Soil and water</option><option value="pests_and_diseases">Pests and diseases</option><option value="markets">Markets and cooperatives</option><option value="other">Other</option></select></label><label>District (optional)<input name="district" maxlength="60" placeholder="e.g. Dedza"></label></div><label class="community-label">Your question or experience<textarea name="body" minlength="20" maxlength="3000" required placeholder="Describe your crop or enterprise, what you observed, and what help you need…"></textarea></label><div id="communityPostStatus" class="community-status" role="status" aria-live="polite"></div><button class="btn btn-primary" type="submit">Submit discussion</button></form></section>
+<section class="community-feed"><div class="community-feed-heading"><div><span class="section-kicker">LEARN TOGETHER</span><h2>Community discussions</h2></div><button id="communityRefresh" class="btn btn-secondary" type="button">Refresh</button></div><div id="communityFeed" aria-live="polite"><p class="community-muted">Loading approved discussions…</p></div></section>
+<section class="community-panel"><h2>Community safety and quality</h2><ul><li>Share first-hand observations honestly; label estimates and opinions clearly.</li><li>Do not post phone numbers, private addresses, passwords, or another person's personal details.</li><li>Do not promote unregistered pesticides, medicines, fake inputs, or guaranteed yields.</li><li>Do not recommend chemical treatment without correct diagnosis, label instructions, protective equipment and pre-harvest interval.</li><li>Report urgent crop or livestock problems to local extension or veterinary services.</li></ul></section></main>
+<style>
+.community-page{max-width:980px;padding-top:34px;padding-bottom:70px}.community-hero{padding:30px;border-radius:22px;background:linear-gradient(135deg,#092d22,#176547);color:#fff;margin-bottom:22px}.community-hero h1{margin:8px 0;font-size:clamp(28px,4vw,40px)}.community-hero>p{color:#e0efe5;line-height:1.65}.community-guidelines{margin-top:18px;padding:13px 15px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff12;line-height:1.55;font-size:13px}.community-panel{background:#fff;border:1px solid #dce8df;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 10px 28px #092d2209}.community-panel h2,.community-feed h2{margin:0 0 8px;color:#123e2b}.community-muted{color:#718176;line-height:1.6}.community-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.community-panel label{display:grid;gap:7px;margin:12px 0;font-weight:700;color:#174a32;font-size:13px}.community-panel input,.community-panel select,.community-panel textarea,.community-reply-form textarea{width:100%;padding:12px;border:1px solid #cbdad0;border-radius:10px;background:#fbfdfb;color:#173e2c;font:inherit}.community-panel textarea,.community-reply-form textarea{min-height:125px;resize:vertical}.community-status{margin:10px 0;font-size:13px;color:#526b5b}.community-status.error{color:#a12d2d}.community-status.success{color:#176b4a}.community-feed{margin:30px 0}.community-feed-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.community-post{background:#fff;border:1px solid #dce8df;border-radius:16px;padding:20px;margin:14px 0}.community-post-meta{display:flex;gap:8px;flex-wrap:wrap;color:#718176;font-size:12px}.community-topic{font-weight:800;color:#176547}.community-post-body{white-space:pre-wrap;line-height:1.65;color:#294638}.community-replies{border-top:1px solid #e5eee7;margin-top:15px;padding-top:12px}.community-reply{padding:10px 12px;margin:8px 0;background:#f4f8f4;border-radius:10px}.community-reply p{margin:5px 0;white-space:pre-wrap}.community-reply-form{margin-top:12px}.community-reply-form textarea{min-height:78px}.community-post button,.community-reply-form button{margin-top:8px}.community-panel li{margin:9px 0;color:#526b5b;line-height:1.5}@media(max-width:620px){.community-page{padding:22px 12px 55px}.community-hero,.community-panel,.community-post{padding:18px}.community-fields{grid-template-columns:1fr}.community-feed-heading{align-items:flex-start}}
+</style>
 
     <!-- Master Agricultural Knowledge Hub Footer -->
 <footer class="footer">
@@ -223,5 +185,6 @@
   <script type="module" src="../js/i18n.js"></script>
   <script type="module" src="../js/navigation.js"></script>
   <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/farmer-community.js"></script>
 </body>
 </html>
