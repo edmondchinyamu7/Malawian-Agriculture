@@ -42,6 +42,31 @@ function money(value) {
   return new Intl.NumberFormat('en-MW', { maximumFractionDigits: 2 }).format(Number(value) || 0);
 }
 
+function localDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function observationAgeDays(dateValue) {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(dateValue || ''))) return null;
+  const [year, month, day] = dateValue.split('-').map(Number);
+  const observed = Date.UTC(year, month - 1, day);
+  const today = new Date();
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.floor((todayUtc - observed) / 86400000);
+}
+
+function freshnessLabel(dateValue) {
+  const age = observationAgeDays(dateValue);
+  if (age === null) return 'Date not recorded';
+  if (age < 0) return 'Future date — review required';
+  if (age === 0) return 'Observed today';
+  if (age === 1) return 'Observed yesterday';
+  return `Observed ${age} days ago`;
+}
+
 function perKgHint(unit, minVal, maxVal) {
   const u = String(unit || '').toLowerCase();
   const match = u.match(/(\d+(?:\.\d+)?)\s*kg/);
@@ -121,10 +146,9 @@ export function renderMarketFreshness() {
   if (!el) return;
   const dates = marketData.map(item => item.dateReported).filter(Boolean).sort();
   const latest = dates.at(-1);
-  const label = latest ? new Date(`${latest}T00:00:00`).toLocaleDateString('en-MW', { day: 'numeric', month: 'long', year: 'numeric' }) : 'No observations yet';
-  el.textContent = dataOrigin === 'database'
-    ? `Shared database • Latest observation: ${label}`
-    : `Offline reference copy • Latest observation: ${label}`;
+  const label = latest ? new Date(`${latest}T12:00:00`).toLocaleDateString('en-MW', { day: 'numeric', month: 'long', year: 'numeric' }) : 'No observations yet';
+  const freshness = latest ? freshnessLabel(latest) : 'No observations yet';
+  el.textContent = `${dataOrigin === 'database' ? 'Shared database' : 'Offline reference copy'} • Latest observation: ${label} • ${freshness}`;
 }
 
 export function renderMarketStats() {
@@ -132,13 +156,16 @@ export function renderMarketStats() {
   if (!container) return;
   const total = marketData.length;
   const crops = new Set(marketData.map(m => m.cropKey || m.crop)).size;
-  const districts = new Set(marketData.map(m => m.district)).size;
+  const markets = new Set(marketData.map(m => `${String(m.marketName || '').trim().toLowerCase()}|${String(m.district || '').trim().toLowerCase()}`)).size;
+  const districts = new Set(marketData.map(m => m.district).filter(Boolean)).size;
   const latest = marketData.map(m => m.dateReported).filter(Boolean).sort().at(-1);
+  const age = observationAgeDays(latest);
+  const freshness = age === null ? 'No dated observations' : age < 0 ? 'Latest date needs review' : age <= 7 ? 'Recently observed' : age <= 30 ? 'Older reference data' : 'Stale reference data';
   container.innerHTML = `
     <div class="market-stat-card"><small>Commodities</small><strong>${crops}</strong><span>Published crop types</span></div>
-    <div class="market-stat-card"><small>Markets represented</small><strong>${districts}</strong><span>Districts with observations</span></div>
-    <div class="market-stat-card"><small>Verified observations</small><strong>${total}</strong><span>Admin-verified records</span></div>
-    <div class="market-stat-card"><small>Latest observation</small><strong style="font-size:18px">${escapeHtml(latest || '—')}</strong><span>${dataOrigin === 'database' ? 'Shared market database' : 'Offline reference data'}</span></div>
+    <div class="market-stat-card"><small>Markets represented</small><strong>${markets}</strong><span>${districts} districts with observations</span></div>
+    <div class="market-stat-card"><small>Verified observations</small><strong>${total}</strong><span>Admin-verified records only</span></div>
+    <div class="market-stat-card"><small>Latest observation</small><strong style="font-size:18px">${escapeHtml(latest || '—')}</strong><span>${freshness} • ${dataOrigin === 'database' ? 'Shared database' : 'Offline reference'}</span></div>
   `;
 }
 
@@ -201,7 +228,15 @@ export function renderPriceComparison() {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   });
-  const comparable = [...groups.values()].filter(rows => rows.length > 1);
+  const comparable = [...groups.values()].map(rows => {
+    const latestByMarket = new Map();
+    rows.forEach(row => {
+      const marketKey = `${String(row.marketName || '').trim().toLowerCase()}|${String(row.district || '').trim().toLowerCase()}`;
+      const previous = latestByMarket.get(marketKey);
+      if (!previous || String(row.dateReported || '') > String(previous.dateReported || '')) latestByMarket.set(marketKey, row);
+    });
+    return [...latestByMarket.values()];
+  }).filter(rows => rows.length > 1);
   if (!comparable.length) {
     container.innerHTML = '<p style="font-size:13px;color:#52645a">More unit-matched verified observations across different markets are needed before a regional comparison can be shown.</p>';
     return;
@@ -318,8 +353,9 @@ async function initFarmerSubmissionPanel() {
 
   if (!form && !authBox) return;
 
-  if (dateInput && !dateInput.value) {
-    dateInput.value = new Date().toISOString().split('T')[0];
+  if (dateInput) {
+    dateInput.max = localDateString();
+    if (!dateInput.value) dateInput.value = localDateString();
   }
 
   let currentUser = null;
@@ -397,14 +433,14 @@ async function initFarmerSubmissionPanel() {
       const priceMin = Number(document.getElementById('subPriceMin')?.value);
       const priceMaxInput = document.getElementById('subPriceMax')?.value;
       const priceMax = priceMaxInput ? Number(priceMaxInput) : priceMin;
-      const dateObserved = document.getElementById('subDateObserved')?.value || new Date().toISOString().split('T')[0];
+      const dateObserved = document.getElementById('subDateObserved')?.value || localDateString();
       const priceBasis = document.getElementById('subPriceBasis')?.value || 'Local market spot observation';
       const notes = document.getElementById('subNotes')?.value.trim();
 
-      if (!cropName || !marketName || !district || !unit || !(priceMin > 0) || !(priceMax >= priceMin)) {
+      if (!cropName || !marketName || !district || !unit || !(priceMin > 0) || !(priceMax >= priceMin) || !dateObserved || dateObserved > localDateString()) {
         if (statusEl) {
           statusEl.style.color = '#b91c1c';
-          statusEl.textContent = 'Please complete all required fields and ensure maximum price is at least the minimum price.';
+          statusEl.textContent = 'Complete all required fields, use positive prices, keep the maximum at or above the minimum, and choose an observation date no later than today.';
         }
         return;
       }
@@ -442,7 +478,7 @@ async function initFarmerSubmissionPanel() {
         if (error) throw error;
 
         form.reset();
-        if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+        if (dateInput) dateInput.value = localDateString();
         if (statusEl) {
           statusEl.style.color = '#14532d';
           statusEl.textContent = getCurrentLang() === 'ny'
