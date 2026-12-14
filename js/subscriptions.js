@@ -7,10 +7,6 @@
 import { getIconSvg } from './icons.js';
 
 let currentLang = localStorage.getItem('ulimi_lang') || 'ny';
-let selectedPlanForPayment = null;
-
-const formatMoney = (n) => 'MWK ' + Number(n || 0).toLocaleString('en-MW');
-
 function renderCards() {
   const container = document.getElementById('planCards');
   if (!container) return;
