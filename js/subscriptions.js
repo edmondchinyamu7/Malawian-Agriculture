@@ -11,22 +11,6 @@ let selectedPlanForPayment = null;
 
 const formatMoney = (n) => 'MWK ' + Number(n || 0).toLocaleString('en-MW');
 
-function showToast(msg) {
-  let toast = document.getElementById('subscriptionToast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'subscriptionToast';
-    toast.className = 'subscription-toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = msg;
-  toast.style.display = 'block';
-  setTimeout(() => {
-    toast.style.display = 'none';
-  }, 4000);
-}
-
-// Render or update plan cards
 function renderCards() {
   const container = document.getElementById('planCards');
   if (!container) return;
