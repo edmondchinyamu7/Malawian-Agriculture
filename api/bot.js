@@ -1,3 +1,5 @@
+export const config = { maxDuration: 30 };
+
 import { handleWebBotChat, handleWebBotStatus } from './_bot.js';
 
 export default async function handler(req, res) {
