@@ -86,7 +86,8 @@ const PROTECTED_ADMIN_PAGES = new Set([
   'admin-messages',
   'admin-settings',
   'admin-submissions',
-  'admin-suggestions'
+  'admin-suggestions',
+  'admin-community'
 ]);
 
 function resolveProtectedAdminFile(reqPath) {
