@@ -92,7 +92,7 @@ function ensureStylesheetLoaded() {
   if (document.querySelector('link[data-ulimi-bot-css="true"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('../css/bot.css', import.meta.url).href;
+  link.href = new URL('../css/bot.css?v=20261214-2', import.meta.url).href;
   link.setAttribute('data-ulimi-bot-css', 'true');
   document.head.appendChild(link);
 }
@@ -515,14 +515,17 @@ class UlimiBotController {
     if (!clean || this.isSending) return;
 
     const dict = getDict();
-    const historyToSend = [...this.history];
+    let historyToSend = [...this.history];
 
-    if (!isRetry) {
+    if (isRetry) {
+      while (historyToSend.length > 0 && historyToSend[historyToSend.length - 1].role === 'user') {
+        historyToSend.pop();
+      }
+      if (this.history.length === 0 || this.history[this.history.length - 1].text !== clean) {
+        this.history.push({ role: 'user', text: clean });
+      }
+    } else {
       this.history.push({ role: 'user', text: clean });
-      saveHistory(this.history);
-    } else if (this.history.length === 0 || this.history[this.history.length - 1].text !== clean) {
-      this.history.push({ role: 'user', text: clean });
-      saveHistory(this.history);
     }
 
     this.lastFailedPrompt = '';
@@ -533,6 +536,9 @@ class UlimiBotController {
     }
     this.renderMessages();
 
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
+
     try {
       const response = await fetch('/api/bot', {
         method: 'POST',
@@ -540,6 +546,7 @@ class UlimiBotController {
           'Content-Type': 'application/json',
           'X-Requested-With': 'fetch'
         },
+        signal: controller ? controller.signal : undefined,
         body: JSON.stringify({
           message: clean,
           lang: getLang(),
@@ -570,7 +577,8 @@ class UlimiBotController {
         this.els.sendBtn.textContent = dict.sendLabel;
       }
       this.renderMessages();
-    } catch {
+    } catch (err) {
+      const isTimeout = err?.name === 'AbortError';
       this.lastFailedPrompt = clean;
       this.isSending = false;
       if (this.els.sendBtn) {
@@ -578,10 +586,16 @@ class UlimiBotController {
         this.els.sendBtn.textContent = dict.sendLabel;
       }
       this.renderMessages({
-        errorText: getLang() === 'en'
-          ? 'Network error reaching the agricultural assistant. Check your connection and try again.'
-          : 'Kulephera kulumikizana ndi mlangizi wa ulimi. Onani intaneti yanu ndipo yesaninso.'
+        errorText: isTimeout
+          ? (getLang() === 'en'
+              ? 'The assistant took too long to answer. Please tap Try again.'
+              : 'Mlangizi watenga nthawi yayitali kuyankha. Dinani Yesaninso.')
+          : (getLang() === 'en'
+              ? 'Network error reaching the agricultural assistant. Check your connection and try again.'
+              : 'Kulephera kulumikizana ndi mlangizi wa ulimi. Onani intaneti yanu ndipo yesaninso.')
       });
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
   }
 }

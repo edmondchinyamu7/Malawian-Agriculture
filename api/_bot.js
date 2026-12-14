@@ -8,7 +8,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 
-const BOT_MODEL = 'gemini-4-hydrogen';
+const BOT_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-4-hydrogen';
+const REQUEST_TIMEOUT_MS = 12000;
 const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_TURNS = 10;
 const MAX_HISTORY_ITEM_CHARS = 1500;
@@ -55,7 +57,8 @@ function getGeminiClient() {
     httpOptions: {
       headers: {
         'User-Agent': 'aistudio-build'
-      }
+      },
+      timeout: REQUEST_TIMEOUT_MS
     }
   });
 }
@@ -285,11 +288,71 @@ function mapGeminiError(err) {
       message: 'The configured assistant model is currently unavailable.'
     };
   }
+  if (status === 503 || upper.includes('UNAVAILABLE') || upper.includes('HIGH DEMAND')) {
+    return {
+      httpStatus: 503,
+      code: 'GEMINI_HIGH_DEMAND',
+      message: 'The assistant is busy right now due to high demand. Please tap Try again in a moment.'
+    };
+  }
+  if (err?.name === 'AbortError' || upper.includes('ABORT') || upper.includes('TIMEOUT')) {
+    return {
+      httpStatus: 504,
+      code: 'GEMINI_TIMEOUT',
+      message: 'The assistant took too long to respond. Please tap Try again.'
+    };
+  }
   return {
     httpStatus: status >= 400 && status < 600 ? status : 502,
     code: 'GEMINI_UPSTREAM_ERROR',
     message: 'Could not get a response from the agricultural assistant right now. Please try again shortly.'
   };
+}
+
+function isTransientError(err) {
+  const status = Number(err?.status || err?.statusCode || 0);
+  const name = String(err?.name || '');
+  const msg = String(err?.message || '').toUpperCase();
+  if (status === 500 || status === 502 || status === 503 || status === 504) return true;
+  if (name === 'AbortError' || msg.includes('ABORT') || msg.includes('TIMEOUT') || msg.includes('UNAVAILABLE')) return true;
+  return false;
+}
+
+async function generateWithRetryAndFallback(ai, { contents, systemInstruction }) {
+  const attempts = [
+    { model: BOT_MODEL, config: { systemInstruction }, delayMs: 0 },
+    { model: BOT_MODEL, config: { systemInstruction }, delayMs: 450 },
+    {
+      model: FALLBACK_MODEL,
+      config: { systemInstruction, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
+      delayMs: 300
+    }
+  ];
+
+  let lastError = null;
+  for (const attempt of attempts) {
+    if (attempt.delayMs > 0) {
+      await new Promise(resolve => setTimeout(resolve, attempt.delayMs));
+    }
+    try {
+      const response = await ai.models.generateContent({
+        model: attempt.model,
+        contents,
+        config: attempt.config
+      });
+      const reply = typeof response?.text === 'string' ? response.text.trim() : '';
+      if (reply) {
+        return { reply, modelUsed: attempt.model };
+      }
+      lastError = new Error('Empty model response');
+    } catch (err) {
+      lastError = err;
+      if (!isTransientError(err)) {
+        throw err;
+      }
+    }
+  }
+  throw lastError || new Error('Unable to generate assistant response');
 }
 
 export async function handleWebBotStatus(req, res) {
@@ -394,23 +457,10 @@ export async function handleWebBotChat(req, res) {
   ];
 
   try {
-    const response = await ai.models.generateContent({
-      model: BOT_MODEL,
+    const { reply } = await generateWithRetryAndFallback(ai, {
       contents,
-      config: {
-        systemInstruction: buildSystemInstruction(lang),
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }
-      }
+      systemInstruction: buildSystemInstruction(lang)
     });
-
-    const reply = typeof response?.text === 'string' ? response.text.trim() : '';
-    if (!reply) {
-      return res.status(502).json({
-        ok: false,
-        code: 'EMPTY_MODEL_RESPONSE',
-        message: 'The assistant returned an empty response. Please rephrase your question and try again.'
-      });
-    }
 
     return res.status(200).json({
       ok: true,

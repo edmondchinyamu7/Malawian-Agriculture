@@ -66,7 +66,7 @@ function initNavigation() {
   const pathLower = (window.location.pathname || '').toLowerCase();
   const isAdminPage = /^\/?(?:pages\/)?admin/i.test(pathLower) || Boolean(document.querySelector('.admin-shell'));
   if (!isAdminPage && !pathLower.includes('assistant.html')) {
-    import('./bot.js')
+    import('./bot.js?v=20261214-2')
       .then(mod => {
         if (typeof mod.initFloatingWebBot === 'function') {
           mod.initFloatingWebBot();
