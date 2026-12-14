@@ -160,7 +160,7 @@ list.addEventListener('click', async event => {
   const key = kind + ':' + id;
   if (!id || saving.has(key)) return;
   const card = button.closest(kind === 'post' ? '.community-admin-item' : '.community-admin-reply');
-  const select = card?.querySelector(`select[data-community-status][data-kind="${kind}"][data-id="${CSS.escape(id)}"]`);
+  const select = [...(card?.querySelectorAll('select[data-community-status]') || [])].find(el => el.dataset.kind === kind && el.dataset.id === id);
   if (!select) return;
   const nextStatus = select.value;
   if (!['pending', 'published', 'hidden'].includes(nextStatus)) return;
