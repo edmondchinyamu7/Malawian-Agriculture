@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092d22">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Community Moderation | Ulimi wa Malawi Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .community-admin-wrap{max-width:1180px;margin:0 auto;padding:30px 18px 70px}
+    .community-admin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    .community-admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .community-admin-stat,.community-admin-card{background:#fff;border:1px solid #dce8df;border-radius:14px;padding:17px}
+    .community-admin-stat span{display:block;color:#718176;font-size:12px}.community-admin-stat strong{display:block;color:#123e2b;font-size:25px;margin-top:5px}
+    .community-admin-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 190px 190px auto;gap:10px;margin:18px 0}
+    .community-admin-toolbar input,.community-admin-toolbar select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #cbdad0;border-radius:9px;background:#fbfdfb}
+    .community-admin-item{border:1px solid #dce8df;border-radius:14px;padding:17px;margin:13px 0;background:#fff}
+    .community-admin-meta{display:flex;gap:8px;flex-wrap:wrap;color:#718176;font-size:12px;margin-bottom:9px}
+    .community-admin-body{white-space:pre-wrap;line-height:1.6;color:#294638;margin:8px 0 14px;overflow-wrap:anywhere}
+    .community-admin-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .community-admin-actions select{min-height:38px;border:1px solid #cbdad0;border-radius:8px;padding:7px 10px;background:#fff}
+    .community-admin-replies{margin:15px 0 0 14px;padding-left:14px;border-left:3px solid #e4eee6}
+    .community-admin-reply{padding:11px 12px;background:#f6faf6;border-radius:10px;margin:9px 0}
+    .community-admin-reply .community-admin-body{margin:6px 0}
+    .community-admin-notice{padding:12px 14px;border-radius:10px;background:#eef7f0;color:#28543a;margin:14px 0}
+    .community-admin-notice.is-error{background:#fff0f0;color:#9a2e2e}
+    .community-admin-empty{padding:28px;text-align:center;color:#718176;background:#fff;border:1px dashed #cbdad0;border-radius:12px}
+    .community-admin-status{font-weight:800;text-transform:capitalize}
+    @media(max-width:700px){.community-admin-stats{grid-template-columns:1fr}.community-admin-toolbar{grid-template-columns:1fr 1fr}.community-admin-toolbar input{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<div class="shell admin-shell">
+  <aside class="admin-sidebar" aria-label="Administration navigation">
+    <a class="admin-sidebar-brand" href="../index.html"><span class="admin-brand-mark" aria-hidden="true">🌱</span><span>ULIMI WA MALAWI<small>ADMIN CONTROL CENTRE</small></span></a>
+    <div class="admin-sidebar-label">MAIN MENU</div>
+    <nav class="admin-side-nav" aria-label="Admin pages">
+      <a href="admin.html"><span>⌂</span> Overview</a>
+      <a href="admin-farmers.html"><span>♙</span> Farmers</a>
+      <a href="admin-crops-prices.html"><span>♧</span> Crops &amp; Prices</a>
+      <a href="admin-content.html"><span>▤</span> Website Content</a>
+      <a href="admin-bot.html"><span>✧</span> Bot Knowledge</a>
+      <a href="admin-messages.html"><span>▣</span> Messages</a>
+      <a href="admin-suggestions.html"><span>✎</span> Farmer Suggestions</a>
+      <a class="active" aria-current="page" href="admin-community.html"><span>☷</span> Community Moderation</a>
+      <a href="admin-settings.html"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="admin-sidebar-label">REPORTING</div>
+    <nav class="admin-side-nav"><a href="admin-submissions.html"><span>✓</span> Submissions &amp; approvals</a><a href="admin-finance.html"><span>▥</span> Analytics &amp; finance</a></nav>
+    <div class="admin-sidebar-bottom"><div class="admin-online-dot"></div><span>Administrator workspace</span></div>
+  </aside>
+  <header class="topbar">
+    <a class="brand" href="admin.html"><span class="brand-mark">🌱</span><span>ULIMI WA MALAWI<small>ADMINISTRATION PORTAL</small></span></a>
+    <div class="top-actions"><button id="adminLogoutBtn" class="btn btn-outline" type="button">Sign out</button></div>
+  </header>
+  <main class="main container community-admin-wrap">
+    <div class="community-admin-head">
+      <div><span class="admin-eyebrow">ULIMI WA MALAWI / FARMER NETWORK</span><h1>Community moderation</h1><p>Review farmer discussions and replies before they become public.</p></div>
+      <button id="communityAdminRefresh" class="btn btn-outline" type="button">↻ Refresh</button>
+    </div>
+    <div class="community-admin-stats" aria-label="Community moderation totals">
+      <article class="community-admin-stat"><span>All discussions</span><strong id="communityTotal">—</strong></article>
+      <article class="community-admin-stat"><span>Awaiting review</span><strong id="communityPending">—</strong></article>
+      <article class="community-admin-stat"><span>Published</span><strong id="communityPublished">—</strong></article>
+    </div>
+    <div id="communityAdminNotice" class="community-admin-notice" role="status">Checking administrator access…</div>
+    <section class="community-admin-card">
+      <div class="community-admin-toolbar">
+        <input id="communityAdminSearch" type="search" placeholder="Search discussion text or district…" aria-label="Search discussions">
+        <select id="communityAdminStatus" aria-label="Filter by status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="published">Published</option><option value="hidden">Hidden</option></select>
+        <select id="communityAdminCategory" aria-label="Filter by category"><option value="all">All topics</option><option value="crop_production">Crop production</option><option value="livestock">Livestock</option><option value="fisheries">Fisheries</option><option value="soil_and_water">Soil and water</option><option value="pests_and_diseases">Pests and diseases</option><option value="markets">Markets</option><option value="other">Other</option></select>
+        <button id="communityAdminClear" class="btn btn-outline" type="button">Clear filters</button>
+      </div>
+      <div id="communityAdminList" aria-live="polite"><div class="community-admin-empty">Loading community submissions…</div></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/main.js"></script>
+<script type="module" src="../js/admin-community.js"></script>
+<script src="../js/admin-menu.js"></script>
+</body>
+</html>
