@@ -38,7 +38,6 @@ ulimi-wa-malawi/
 │   ├── components.css            # Reusable cards, filter pills, search bars, modals, badges
 │   ├── dashboard.css             # Dashboards for weather, market tables & analytics
 │   ├── admin.css                 # Administrative controls & management tables
-│   └── monetization.css          # Finance dashboard and membership plan styling
 │   ├── responsive.css            # Mobile drawer navigation & responsive breakpoints
 │   └── main.css                  # Combined stylesheet bundle
 │
@@ -53,7 +52,7 @@ ulimi-wa-malawi/
 │   ├── calculators.js            # Fertiliser quantities, land area & seed calculations
 │   ├── admin.js                  # Price administration, verification toggle & data reset
 │   ├── admin-finance.js          # Revenue, expenses, users and subscription analytics
-│   └── subscriptions.js          # Public four-tier membership catalogue
+│   └── subscriptions.js           # Legacy filename; open-access learning resources
 │
 ├── data/                         # Structured JSON datasets
 │   ├── crops.json                # 16 complete Malawi crop profiles & agronomic guides
@@ -114,6 +113,8 @@ ulimi-wa-malawi/
 
 
 ## Free Access Policy
+
+All public tools, learning guides, the agricultural assistant, and community resources are open to every visitor. The former public membership and payment flow is retired. Legacy database tables are retained only for historical records and are not used to grant or deny access.
 
 - Ulimi wa Malawi is free for all farmers, learners, agricultural extension workers and agribusinesses.
 - No paid subscription tiers, premium feature locks, or mandatory platform payments are offered.
