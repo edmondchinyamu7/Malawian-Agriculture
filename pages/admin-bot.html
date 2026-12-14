@@ -1,28 +1,201 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#092d22"><title>Bot Knowledge | Ulimi wa Malawi Admin</title>
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/monetization.css"><link rel="stylesheet" href="../css/responsive.css"></head>
-<body id="top"><div class="shell admin-shell">
-<aside class="admin-sidebar" aria-label="Administration navigation"><a class="admin-sidebar-brand" href="../index.html"><span class="admin-brand-mark" aria-hidden="true">🌱</span><span>ULIMI WA MALAWI<small>ADMIN CONTROL CENTRE</small></span></a>
-<div class="admin-sidebar-label">MAIN MENU</div><nav class="admin-side-nav" aria-label="Main admin pages"><a href="admin.html"><span>⌂</span> Overview</a>
-<a href="admin-farmers.html"><span>♙</span> Farmers</a>
-<a href="admin-crops-prices.html"><span>♧</span> Crops &amp; Prices</a>
-<a href="admin-content.html"><span>▤</span> Website Content</a>
-<a class="active" aria-current="page" href="admin-bot.html"><span>✧</span> Bot Knowledge <em class="admin-nav-soon">Soon</em></a>
-<a href="admin-messages.html"><span>▣</span> Messages <em class="admin-nav-soon">Soon</em></a>
-<a href="admin-suggestions.html"><span>✎</span> Farmer Suggestions</a>
-<a href="admin-settings.html"><span>⚙</span> Settings</a></nav>
-<div class="admin-sidebar-label">REPORTING</div><nav class="admin-side-nav" aria-label="Reporting"><a href="admin-submissions.html"><span>✓</span> Submissions &amp; approvals</a>
-<a href="admin-finance.html"><span>▥</span> Analytics &amp; finance</a></nav>
-<div class="admin-sidebar-label">WEBSITE</div><nav class="admin-side-nav" aria-label="Website links"><a href="../index.html" target="_blank" rel="noopener"><span>↗</span> View live website</a><a href="market-centre.html" target="_blank" rel="noopener"><span>⌖</span> Public market centre</a></nav>
-<div class="admin-sidebar-bottom"><div class="admin-online-dot"></div><span>Administrator workspace</span></div></aside>
-<header class="topbar"><a class="brand" href="admin.html"><span class="brand-mark">🌱</span><span>ULIMI WA MALAWI<small>ADMINISTRATION PORTAL</small></span></a><div class="top-actions"><button id="adminLogoutBtn" class="btn btn-outline" type="button">Sign out</button></div></header>
-<main class="main container admin-page-content"><section class="admin-dashboard-heading"><div><span class="admin-eyebrow">ULIMI WA MALAWI / ADMINISTRATION</span><h1>Bot Knowledge</h1><p>Manage the bot knowledge workspace.</p></div></section><section class="admin-card admin-portal-section admin-coming-soon" id="botKnowledge">
-        <div class="admin-coming-icon" aria-hidden="true">✧</div>
-        <span class="admin-eyebrow">PLANNED FEATURE</span>
-        <h2>Bot Knowledge</h2>
-        <p>The agriculture assistant will be built in a later phase. We plan to connect it to approved farming guides, crop information and verified market prices after the admin portal is ready.</p>
-        <span class="admin-coming-label">Coming soon — bot not connected</span>
-      </section></main></div><div class="toast" id="toast" role="status"></div>
-<script type="module" src="../js/main.js"></script>
-<script type="module" src="../js/navigation.js"></script>
-<script type="module" src="../js/admin.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092d22">
+  <title>Bot Knowledge | Ulimi wa Malawi Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/monetization.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body id="top">
+  <div class="shell admin-shell">
+    <aside class="admin-sidebar" aria-label="Administration navigation">
+      <a class="admin-sidebar-brand" href="../index.html">
+        <span class="admin-brand-mark" aria-hidden="true">🌱</span>
+        <span>ULIMI WA MALAWI<small>ADMIN CONTROL CENTRE</small></span>
+      </a>
+      <div class="admin-sidebar-label">MAIN MENU</div>
+      <nav class="admin-side-nav" aria-label="Main admin pages">
+        <a href="admin.html"><span>⌂</span> Overview</a>
+        <a href="admin-farmers.html"><span>♙</span> Farmers</a>
+        <a href="admin-crops-prices.html"><span>♧</span> Crops &amp; Prices</a>
+        <a href="admin-content.html"><span>▤</span> Website Content</a>
+        <a class="active" aria-current="page" href="admin-bot.html"><span>✧</span> Bot Knowledge</a>
+        <a href="admin-messages.html"><span>▣</span> Messages <em class="admin-nav-soon">Soon</em></a>
+        <a href="admin-suggestions.html"><span>✎</span> Farmer Suggestions</a>
+        <a href="admin-settings.html"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="admin-sidebar-label">REPORTING</div>
+      <nav class="admin-side-nav" aria-label="Reporting">
+        <a href="admin-submissions.html"><span>✓</span> Submissions &amp; approvals</a>
+        <a href="admin-finance.html"><span>▥</span> Analytics &amp; finance</a>
+      </nav>
+      <div class="admin-sidebar-label">WEBSITE</div>
+      <nav class="admin-side-nav" aria-label="Website links">
+        <a href="../index.html" target="_blank" rel="noopener"><span>↗</span> View live website</a>
+        <a href="assistant.html" target="_blank" rel="noopener"><span>✧</span> Public web assistant</a>
+        <a href="market-centre.html" target="_blank" rel="noopener"><span>⌖</span> Public market centre</a>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <div class="admin-online-dot"></div><span>Administrator workspace</span>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <a class="brand" href="admin.html">
+        <span class="brand-mark">🌱</span>
+        <span>ULIMI WA MALAWI<small>ADMINISTRATION PORTAL</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="adminLogoutBtn" class="btn btn-outline" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="main container admin-page-content">
+      <section class="admin-dashboard-heading">
+        <div>
+          <span class="admin-eyebrow">ULIMI WA MALAWI / ADMINISTRATION</span>
+          <h1>Web Bot Knowledge &amp; Console</h1>
+          <p>Inspect connected agricultural datasets powering the public web assistant and test responses directly.</p>
+        </div>
+        <div class="admin-dashboard-heading-actions">
+          <a class="admin-action-link" href="assistant.html" target="_blank" rel="noopener">Open public assistant ↗</a>
+        </div>
+      </section>
+
+      <section class="admin-overview-summary" aria-label="Bot knowledge index summary">
+        <div class="admin-summary-heading">
+          <div>
+            <span class="section-kicker">GROUNDED KNOWLEDGE SOURCES</span>
+            <h2>Connected Datasets &amp; Readiness</h2>
+            <p id="botConfigSummary">Checking assistant service status…</p>
+          </div>
+          <span class="admin-summary-updated" id="botModelLabel">Loading…</span>
+        </div>
+        <div class="admin-summary-grid">
+          <article class="admin-summary-stat"><span>Crop profiles</span><strong id="kbCropsCount">—</strong><small>data/crops.json</small></article>
+          <article class="admin-summary-stat"><span>Pests &amp; diseases</span><strong id="kbPestsCount">—</strong><small>data/pests-diseases.json</small></article>
+          <article class="admin-summary-stat"><span>Calendar months</span><strong id="kbMonthsCount">—</strong><small>data/farming-calendar.json</small></article>
+          <article class="admin-summary-stat"><span>Farming guides</span><strong id="kbGuidesCount">—</strong><small>data/farming-guides.json</small></article>
+          <article class="admin-summary-stat"><span>Market references</span><strong id="kbMarketsCount">—</strong><small>data/markets.json (ACE)</small></article>
+          <article class="admin-summary-stat"><span>Weather districts</span><strong id="kbDistrictsCount">—</strong><small>data/locations.json</small></article>
+        </div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="botTestHeading">
+        <h2 id="botTestHeading">Test Web Assistant Prompt</h2>
+        <p>Send a test farming question in Chichewa or English to verify grounded responses from <code>/api/bot</code>.</p>
+        <form id="adminBotTestForm" style="display:grid;gap:12px;margin-top:14px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <label style="display:grid;gap:5px;min-width:160px">
+              <span style="font-size:12px;font-weight:750;color:#174a32">Language</span>
+              <select id="adminBotLang" style="padding:10px 12px;border:1px solid #cad9ce;border-radius:10px;background:#fff">
+                <option value="ny">Chichewa (ny)</option>
+                <option value="en">English (en)</option>
+              </select>
+            </label>
+            <label style="display:grid;gap:5px;min-width:180px">
+              <span style="font-size:12px;font-weight:750;color:#174a32">District context</span>
+              <select id="adminBotDistrict" style="padding:10px 12px;border:1px solid #cad9ce;border-radius:10px;background:#fff">
+                <option value="">All districts</option>
+                <option value="Lilongwe">Lilongwe</option>
+                <option value="Blantyre">Blantyre</option>
+                <option value="Mzuzu">Mzuzu</option>
+                <option value="Zomba">Zomba</option>
+                <option value="Kasungu">Kasungu</option>
+                <option value="Dedza">Dedza</option>
+              </select>
+            </label>
+          </div>
+          <label style="display:grid;gap:5px">
+            <span style="font-size:12px;font-weight:750;color:#174a32">Test question</span>
+            <textarea id="adminBotPrompt" rows="3" maxlength="1200" required placeholder="Example: What fertiliser schedule does maize require in Lilongwe?" style="width:100%;padding:11px 13px;border:1px solid #cad9ce;border-radius:11px;background:#fbfdfb;font:inherit"></textarea>
+          </label>
+          <div>
+            <button id="adminBotSendBtn" class="btn btn-admin" type="submit">Run test query</button>
+          </div>
+        </form>
+        <div id="adminBotResult" style="margin-top:16px;padding:15px;border-radius:12px;background:#f5f9f6;border:1px solid #dce8df;white-space:pre-wrap;font-size:13.5px;line-height:1.65;color:#18251f" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/navigation.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+  <script type="module">
+    async function loadBotStatus() {
+      const summaryEl = document.getElementById('botConfigSummary');
+      const modelEl = document.getElementById('botModelLabel');
+      try {
+        const res = await fetch('/api/bot');
+        const data = await res.json();
+        if (!res.ok || !data?.ok) {
+          summaryEl.textContent = 'Could not read assistant status.';
+          return;
+        }
+        summaryEl.textContent = data.configured
+          ? 'Server Gemini key is configured and ready for public web assistant queries.'
+          : 'GEMINI_API_KEY is not set on the server yet. Add it in Settings > Secrets to enable live answers.';
+        modelEl.textContent = `Model: ${data.model}`;
+        document.getElementById('kbCropsCount').textContent = String(data.knowledge?.cropsCount ?? 0);
+        document.getElementById('kbPestsCount').textContent = String(data.knowledge?.pestsCount ?? 0);
+        document.getElementById('kbMonthsCount').textContent = String(data.knowledge?.calendarMonthsCount ?? 0);
+        document.getElementById('kbGuidesCount').textContent = String(data.knowledge?.guidesCount ?? 0);
+        document.getElementById('kbMarketsCount').textContent = String(data.knowledge?.marketReferencesCount ?? 0);
+        document.getElementById('kbDistrictsCount').textContent = String(data.knowledge?.weatherDistrictsCount ?? 0);
+      } catch {
+        summaryEl.textContent = 'Unable to reach /api/bot status endpoint.';
+      }
+    }
+
+    const form = document.getElementById('adminBotTestForm');
+    const resultEl = document.getElementById('adminBotResult');
+    const sendBtn = document.getElementById('adminBotSendBtn');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = document.getElementById('adminBotPrompt').value.trim();
+        const lang = document.getElementById('adminBotLang').value;
+        const district = document.getElementById('adminBotDistrict').value;
+        if (!message) return;
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Testing…';
+        resultEl.hidden = false;
+        resultEl.textContent = 'Querying /api/bot…';
+
+        try {
+          const res = await fetch('/api/bot', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'fetch'
+            },
+            body: JSON.stringify({ message, lang, district, page: '/pages/admin-bot.html' })
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data?.ok) {
+            resultEl.textContent = data?.message || `Error (${res.status})`;
+          } else {
+            resultEl.textContent = data.reply;
+          }
+        } catch {
+          resultEl.textContent = 'Network error calling /api/bot.';
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Run test query';
+        }
+      });
+    }
+
+    loadBotStatus();
+  </script>
+</body>
+</html>

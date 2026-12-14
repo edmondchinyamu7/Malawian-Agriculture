@@ -1,0 +1,519 @@
+/* Ulimi wa Malawi | Agricultural Web Assistant (Widget + Dedicated Workspace) */
+
+.ulimi-bot-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 68;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  background: var(--forest, #092d22);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(9, 45, 34, 0.28);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.ulimi-bot-launcher:hover {
+  transform: translateY(-2px);
+  background: var(--green, #176b4a);
+}
+
+.ulimi-bot-launcher[aria-expanded="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.ulimi-bot-launcher-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(223, 241, 231, 0.18);
+  color: #dff1e7;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-drawer {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 92;
+  width: min(430px, calc(100vw - 24px));
+  height: min(650px, calc(100vh - 36px));
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d5e2d8;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(8, 36, 26, 0.24);
+  overflow: hidden;
+}
+
+.ulimi-bot-drawer[hidden] {
+  display: none;
+}
+
+.ulimi-bot-head {
+  background: var(--forest, #092d22);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-head-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ulimi-bot-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ulimi-bot-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #b9e6c8, #4d9d70);
+  color: #092d22;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-head-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.25;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ulimi-bot-head-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #c5e1cf;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ulimi-bot-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ulimi-bot-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.ulimi-bot-context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #f3f8f4;
+  border-bottom: 1px solid #e3ede5;
+  font-size: 12px;
+  color: #365242;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-district-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.ulimi-bot-district-select {
+  min-height: 36px;
+  max-width: 165px;
+  border: 1px solid #cad9ce;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #173f2d;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.ulimi-bot-clear-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #cad9ce;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #164933;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-clear-btn:hover {
+  background: #e6f2ea;
+  border-color: #9dc2aa;
+}
+
+.ulimi-bot-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7faf8;
+}
+
+.ulimi-bot-msg {
+  max-width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ulimi-bot-msg-user {
+  align-self: flex-end;
+}
+
+.ulimi-bot-msg-model {
+  align-self: flex-start;
+}
+
+.ulimi-bot-bubble {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+
+.ulimi-bot-msg-user .ulimi-bot-bubble {
+  background: var(--forest, #092d22);
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+}
+
+.ulimi-bot-msg-model .ulimi-bot-bubble {
+  background: #ffffff;
+  color: var(--ink, #18251f);
+  border: 1px solid #dce7de;
+  border-bottom-left-radius: 5px;
+}
+
+.ulimi-bot-msg-error .ulimi-bot-bubble {
+  background: #fef5f5;
+  border-color: #f2c4c4;
+  color: #7c2424;
+}
+
+.ulimi-bot-bubble p {
+  margin: 0 0 8px;
+}
+
+.ulimi-bot-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.ulimi-bot-bubble ul,
+.ulimi-bot-bubble ol {
+  margin: 6px 0 8px;
+  padding-left: 18px;
+}
+
+.ulimi-bot-bubble li {
+  margin-bottom: 4px;
+}
+
+.ulimi-bot-inline-link {
+  color: var(--green, #176b4a);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ulimi-bot-msg-user .ulimi-bot-inline-link {
+  color: #cfeeda;
+}
+
+.ulimi-bot-retry-btn {
+  margin-top: 8px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #d59d9d;
+  background: #ffffff;
+  color: #7c2424;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ulimi-bot-retry-btn:hover {
+  background: #fae8e8;
+}
+
+/* Inline starter prompts inside scroll body (shown when chat starts, frees space once active) */
+.ulimi-bot-starters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ulimi-bot-starters[hidden] {
+  display: none;
+}
+
+.ulimi-bot-starter-btn {
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid #cfe0d4;
+  background: #ffffff;
+  color: #164933;
+  font-size: 12.5px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ulimi-bot-starter-btn:hover {
+  background: #e7f4eb;
+  border-color: #9dc2aa;
+}
+
+.ulimi-bot-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-top: 1px solid #e3ede5;
+  flex-shrink: 0;
+}
+
+.ulimi-bot-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 112px;
+  resize: none;
+  overflow-y: auto;
+  border: 1px solid #c9d8cd;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fbfdfb;
+  color: var(--ink, #18251f);
+  font-size: 14px;
+  line-height: 1.38;
+  box-sizing: border-box;
+}
+
+.ulimi-bot-input::placeholder {
+  color: #6a7a70;
+}
+
+.ulimi-bot-input:focus {
+  outline: none;
+  border-color: var(--green, #176b4a);
+  box-shadow: 0 0 0 3px rgba(23, 107, 74, 0.14);
+}
+
+.ulimi-bot-send-btn {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--forest, #092d22);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ulimi-bot-send-btn:hover:not(:disabled) {
+  background: var(--green, #176b4a);
+}
+
+.ulimi-bot-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ulimi-bot-footnote {
+  padding: 0 12px 10px;
+  background: #ffffff;
+  font-size: 11px;
+  color: #5d6e64;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* Dedicated full-page workspace (/pages/assistant.html) */
+.assistant-shell-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.assistant-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #dce7dd;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.assistant-sidebar-card h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--forest, #092d22);
+}
+
+.assistant-sidebar-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5d52;
+}
+
+.assistant-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assistant-topic-btn {
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dbe7de;
+  border-radius: 12px;
+  background: #f7faf8;
+  color: #164933;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.assistant-topic-btn:hover {
+  background: #e6f3ea;
+  border-color: #a5cbb2;
+}
+
+.assistant-workspace-card {
+  background: #ffffff;
+  border: 1px solid #dce7dd;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  max-height: 78vh;
+  box-shadow: 0 10px 30px rgba(8, 40, 28, 0.06);
+}
+
+.assistant-hotline-box {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #edf6ef;
+  border: 1px solid #d4e6d8;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #264836;
+}
+
+@media (max-width: 900px) {
+  .assistant-shell-grid {
+    grid-template-columns: 1fr;
+  }
+  .assistant-workspace-card {
+    min-height: 520px;
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ulimi-bot-launcher {
+    right: 12px;
+    bottom: 12px;
+    min-height: 46px;
+    padding: 0 14px 0 11px;
+    font-size: 13px;
+  }
+
+  .ulimi-bot-drawer {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .ulimi-bot-head {
+    padding: 12px 14px;
+  }
+
+  .ulimi-bot-composer {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}

@@ -50,7 +50,7 @@ function localDateString(date = new Date()) {
 }
 
 function observationAgeDays(dateValue) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(dateValue || ''))) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateValue || ''))) return null;
   const [year, month, day] = dateValue.split('-').map(Number);
   const observed = Date.UTC(year, month - 1, day);
   const today = new Date();

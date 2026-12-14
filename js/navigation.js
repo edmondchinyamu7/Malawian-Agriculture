@@ -62,6 +62,18 @@ function initNavigation() {
       sections.forEach(function (s) { observer.observe(s); });
     }
   }
+  // Initialize public web agricultural assistant on non-admin pages
+  const pathLower = (window.location.pathname || '').toLowerCase();
+  const isAdminPage = /^\/?(?:pages\/)?admin/i.test(pathLower) || Boolean(document.querySelector('.admin-shell'));
+  if (!isAdminPage && !pathLower.includes('assistant.html')) {
+    import('./bot.js')
+      .then(mod => {
+        if (typeof mod.initFloatingWebBot === 'function') {
+          mod.initFloatingWebBot();
+        }
+      })
+      .catch(() => {});
+  }
 }
 
 // Ensure initNavigation executes if loaded after DOMContentLoaded

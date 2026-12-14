@@ -16,6 +16,10 @@ import {
   handleAdminSession,
   handleAdminRefresh
 } from './api/_auth.js';
+import {
+  handleWebBotChat,
+  handleWebBotStatus
+} from './api/_bot.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,7 +60,7 @@ function resolveConfinedFile(baseDir, fileName) {
 }
 
 // Express Middleware
-app.use(express.json({ limit: '20kb' }));
+app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false }));
 
 // Global baseline security headers & cache-control for static assets
@@ -167,6 +171,13 @@ app.all('/api/admin/*', requireAdminAuth, (_req, res) => {
   setNoStoreHeaders(res);
   return res.status(404).json({ ok: false, message: 'Admin API endpoint not found.' });
 });
+
+// ==========================================
+// Public Agricultural Web Assistant API
+// ==========================================
+
+app.get('/api/bot', handleWebBotStatus);
+app.post('/api/bot', handleWebBotChat);
 
 // ==========================================
 // Protected Admin Page Routes
