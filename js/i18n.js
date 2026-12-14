@@ -248,7 +248,7 @@ export const translations = {
     navMarket: "Market centre",
     navWeather: "Weather",
     navModules: "All modules",
-    navSubscriptions: "Plans",
+    navSubscriptions: "Free access",
     navAdmin: "Admin",
     navFarmMethods: "Farming methods",
     navGuides: "Practical guides",
