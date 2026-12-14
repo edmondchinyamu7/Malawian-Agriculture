@@ -537,7 +537,7 @@ class UlimiBotController {
     this.renderMessages();
 
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 23000) : null;
 
     try {
       const response = await fetch('/api/bot', {
