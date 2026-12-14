@@ -157,118 +157,26 @@ function showToast(msg) {
 function renderCards() {
   const container = document.getElementById('planCards');
   if (!container) return;
-
-  const isYearly = currentBilling === 'yearly';
-  const isNy = currentLang === 'ny';
-
-  container.innerHTML = DEFAULT_PLANS.map(plan => {
-    const isCurrent = userAccess.plan_id === plan.id;
-    const price = isYearly ? plan.yearly_price : plan.monthly_price;
-    const freq = isYearly ? (isNy ? '/ chaka' : '/ year') : (isNy ? '/ mwezi' : '/ month');
-    const name = esc(isNy ? (plan.name_ny || plan.name) : plan.name);
-    const kicker = esc(isNy ? (plan.kicker || '') : (plan.kicker_en || plan.kicker || ''));
-    const description = esc(isNy ? plan.description : plan.description_en);
-    const features = isNy ? plan.features_ny : plan.features_en;
-
-    let buttonHtml = '';
-    if (isCurrent) {
-      buttonHtml = `
-        <button class="plan-btn plan-btn-current" type="button" disabled>
-          <span class="icon">${getIconSvg('check')}</span>
-          <span>${isNy ? 'Muli Pa Plan Iyi' : 'Current Plan'}</span>
-        </button>
-      `;
-    } else if (plan.id === 'free') {
-      buttonHtml = `
-        <button class="plan-btn plan-btn-free" type="button" data-plan="free">
-          <span>${isNy ? 'Yambani Kwaulere' : 'Use Free Plan'}</span>
-        </button>
-      `;
-    } else if (plan.featured) {
-      buttonHtml = `
-        <button class="plan-btn plan-btn-featured" type="button" data-plan="${esc(plan.id)}">
-          <span>${isNy ? `Sankhani ${name}` : `Select ${name}`}</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      `;
-    } else {
-      buttonHtml = `
-        <button class="plan-btn plan-btn-upgrade" type="button" data-plan="${esc(plan.id)}">
-          <span>${isNy ? `Sankhani ${name}` : `Select ${name}`}</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      `;
-    }
-
-    return `
-      <article class="plan-card ${plan.featured ? 'featured' : ''}" data-plan-id="${esc(plan.id)}">
-        ${plan.featured ? `
-          <div class="plan-top-ribbon">${getIconSvg('star')} ${isNy ? 'YOTCHUKA KWAMBIRI' : 'MOST POPULAR'}</div>
-        ` : ''}
-        <div class="plan-header">
-          <span class="plan-kicker">${kicker}</span>
-          <h2>${name}</h2>
-          <p class="plan-description">${description}</p>
-        </div>
-
-        <div class="plan-price-wrap">
-          <div class="plan-price">
-            <span>${formatMoney(price)}</span>
-            <small>${freq}</small>
-            ${isYearly && plan.yearly_original ? `
-              <span class="plan-price-original">${formatMoney(plan.yearly_original)}</span>
-            ` : ''}
-          </div>
-          <div class="plan-subtext">
-            ${isYearly && plan.yearly_original ? (isNy ? 'Mwasunga 15% (Miyezi 2 Yaulere)' : 'Save 15% (2 Months Free)') : ''}
-          </div>
-        </div>
-
-        <ul class="plan-features">
-          ${features.map((f, idx) => {
-            const isHighlight = idx === features.length - 1 && !plan.ads_enabled;
-            return `
-              <li class="${isHighlight ? 'premium-highlight' : ''}">
-                <span class="check-icon">${getIconSvg('check')}</span>
-                <span>${esc(f)}</span>
-              </li>
-            `;
-          }).join('')}
-        </ul>
-
-        <div class="plan-ad-note">
-          <span class="icon">${getIconSvg(plan.ads_enabled ? 'info' : 'shield')}</span>
-          <span>${plan.ads_enabled
-            ? (isNy ? 'Zotsatsa zitha kuonekera mwaulere' : 'Advertisements may appear')
-            : (isNy ? '100% Yopanda zotsatsa' : '100% Ad-free experience')}</span>
-        </div>
-
-        <div class="plan-actions">
-          ${buttonHtml}
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  container.querySelectorAll('button[data-plan]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      handlePlanSelect(btn.getAttribute('data-plan'));
-    });
-  });
-
+  container.innerHTML = `
+    <article class="plan-card free-access-card">
+      <div class="plan-header">
+        <span class="plan-kicker">OPEN ACCESS</span>
+        <h2>${currentLang === 'ny' ? 'Kufikira kwaulere' : 'Free access for everyone'}</h2>
+        <p class="plan-description">${currentLang === 'ny' ? 'Zida zonse ndi maphunziro a Ulimi wa Malawi zilipo kwa aliyense.' : 'All Ulimi wa Malawi tools, guides and learning resources are available to everyone.'}</p>
+      </div>
+      <ul class="plan-features">
+        <li><span class="check-icon">✓</span><span>${currentLang === 'ny' ? 'Mitu yonse ndi zida zonse zaulimi' : 'All agricultural modules and tools'}</span></li>
+        <li><span class="check-icon">✓</span><span>${currentLang === 'ny' ? 'Mlangizi wa Ulimi ndi maphunziro' : 'Mlangizi wa Ulimi and learning resources'}</span></li>
+        <li><span class="check-icon">✓</span><span>${currentLang === 'ny' ? 'Palibe ndalama kapena umembala wolipira' : 'No fees, paid tiers or subscription required'}</span></li>
+      </ul>
+    </article>
+  `;
   const status = document.getElementById('plansStatus');
   if (status) {
-    if (userAccess.is_authenticated) {
-      status.textContent = isNy
-        ? `Mwalandiridwa! Muli ndi akaunti yovomerezeka. Umembala wanu wapano ndi: ${userAccess.plan_name || 'Free Farmer'}.`
-        : `Welcome! You are signed in. Your active membership is: ${userAccess.plan_name || 'Free Farmer'}.`;
-      status.classList.remove('error');
-    } else {
-      status.textContent = isNy
-        ? 'Mitengo yonse 4 ili yokonzeka. Lowani kapena lembetsani kuti mukonzekere umembala wanu.'
-        : 'All four membership tiers are ready. Sign in or register to manage your subscription.';
-    }
+    status.textContent = currentLang === 'ny'
+      ? 'Zida zonse zaulimi zilipo kwa aliyense kwaulere.'
+      : 'Every agricultural resource is free for everyone.';
+    status.classList.remove('error');
   }
 }
 
@@ -437,98 +345,14 @@ async function submitPaymentRequest() {
 }
 
 async function initSubscriptions() {
-  try {
-    userAccess.is_admin_preview = await hasAdminPreviewAccess();
-    const acc = await getAccount();
-    if (acc?.user?.id) {
-      userAccess.is_authenticated = true;
-      try {
-        const { data } = await supabase.rpc('get_my_subscription_access');
-        if (data && data.plan_id) {
-          userAccess.plan_id = data.plan_id;
-          userAccess.plan_name = data.plan_name;
-        }
-      } catch (_) {}
-    }
-  } catch (err) {
-    console.warn('Auth check in subscriptions:', err);
-  }
-
+  currentLang = localStorage.getItem('ulimi_lang') || 'ny';
+  // Legacy membership data is intentionally not queried or used for public access.
   localStorage.removeItem('ulimi_simulated_plan');
   localStorage.removeItem('ulimi_plan_ref');
-
-  try {
-    const { data, error } = await supabase
-      .from('subscription_plans')
-      .select('*')
-      .eq('active', true)
-      .order('display_order');
-    if (!error && Array.isArray(data) && data.length > 0) {
-      data.forEach(dbPlan => {
-        const local = DEFAULT_PLANS.find(p => p.id === dbPlan.id);
-        if (local) {
-          if (dbPlan.monthly_price_mwk !== undefined) local.monthly_price = dbPlan.monthly_price_mwk;
-          if (dbPlan.name) local.name = dbPlan.name;
-          if (dbPlan.description) local.description_en = dbPlan.description;
-        }
-      });
-    }
-  } catch (err) {
-    console.warn('Supabase subscription_plans sync:', err);
-  }
-
   renderCards();
-
   window.addEventListener('languageChanged', (e) => {
     currentLang = e?.detail?.lang || localStorage.getItem('ulimi_lang') || 'ny';
     renderCards();
-  });
-
-  const monthlyBtn = document.getElementById('billingMonthly');
-  const yearlyBtn = document.getElementById('billingYearly');
-
-  if (monthlyBtn && yearlyBtn) {
-    monthlyBtn.addEventListener('click', () => {
-      currentBilling = 'monthly';
-      monthlyBtn.classList.add('active');
-      yearlyBtn.classList.remove('active');
-      monthlyBtn.setAttribute('aria-pressed', 'true');
-      yearlyBtn.setAttribute('aria-pressed', 'false');
-      renderCards();
-    });
-
-    yearlyBtn.addEventListener('click', () => {
-      currentBilling = 'yearly';
-      yearlyBtn.classList.add('active');
-      monthlyBtn.classList.remove('active');
-      yearlyBtn.setAttribute('aria-pressed', 'true');
-      monthlyBtn.setAttribute('aria-pressed', 'false');
-      renderCards();
-    });
-  }
-
-  const modalClose = document.getElementById('paymentModalClose');
-  const modalBackdrop = document.getElementById('paymentModal');
-  if (modalClose) modalClose.addEventListener('click', closePaymentModal);
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closePaymentModal();
-    });
-  }
-
-  const confirmPaymentBtn = document.getElementById('btnConfirmPayment');
-  if (confirmPaymentBtn) confirmPaymentBtn.addEventListener('click', submitPaymentRequest);
-
-  const payTabs = document.querySelectorAll('.pay-tab');
-  payTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      payTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const targetId = tab.getAttribute('data-target');
-      document.querySelectorAll('.pay-content').forEach(c => c.classList.remove('active'));
-      const activeContent = document.getElementById(targetId);
-      if (activeContent) activeContent.classList.add('active');
-    });
   });
 
   const manuals = {
@@ -612,17 +436,7 @@ async function initSubscriptions() {
       if (!manual) return;
 
       const isNy = currentLang === 'ny';
-      const hasProAccess = userAccess.is_admin_preview === true || userAccess.plan_id === 'professional' || userAccess.plan_id === 'agribusiness';
-
-      if (!hasProAccess) {
-        const proPlan = DEFAULT_PLANS.find(p => p.id === 'professional');
-        showToast(isNy
-          ? 'Buku ili likusowa umembala wa Professional Farmer kapena Agribusiness.'
-          : 'This downloadable guide requires Professional Farmer or Agribusiness Premium.');
-        if (proPlan) openPaymentModal(proPlan);
-        return;
-      }
-
+      // Downloadable learning guides are open to every visitor.
       const modal = document.getElementById('manualModal');
       const titleEl = document.getElementById('manualModalTitle');
       const subtitleEl = document.getElementById('manualModalSubtitle');
