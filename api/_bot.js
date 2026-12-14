@@ -9,8 +9,8 @@ const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 
 const BOT_MODEL = 'gemini-3.5-flash-lite';
-const FALLBACK_MODEL = 'gemini-4-hydrogen';
-const REQUEST_TIMEOUT_MS = 12000;
+const FALLBACK_MODEL = 'gemini-3.8-flash';
+const REQUEST_TIMEOUT_MS = 10000;
 const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_TURNS = 10;
 const MAX_HISTORY_ITEM_CHARS = 1500;
@@ -321,11 +321,10 @@ function isTransientError(err) {
 async function generateWithRetryAndFallback(ai, { contents, systemInstruction }) {
   const attempts = [
     { model: BOT_MODEL, config: { systemInstruction }, delayMs: 0 },
-    { model: BOT_MODEL, config: { systemInstruction }, delayMs: 450 },
     {
       model: FALLBACK_MODEL,
       config: { systemInstruction, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
-      delayMs: 300
+      delayMs: 250
     }
   ];
 
