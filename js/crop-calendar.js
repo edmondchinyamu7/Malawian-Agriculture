@@ -22,7 +22,7 @@ export async function loadCalendarData() {
     renderCropTimeline(selectedCropKey);
   } catch (err) {
     console.error('Error loading calendar data:', err);
-    if (details) {
+    if (details && details.children.length === 0) {
       details.innerHTML = `<div class="empty">Unable to load the farming calendar right now. Please refresh the page or check your connection.</div>`;
     }
   }

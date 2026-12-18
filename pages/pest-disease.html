@@ -58,12 +58,12 @@
 <body id="top">
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="../index.html" aria-label="Ulimi wa Malawi home">
+      <a class="brand" href="/" aria-label="Ulimi wa Malawi home">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>ULIMI WA MALAWI<small>PEST &amp; DISEASE MANAGEMENT</small></span>
       </a>
             <nav class="nav" id="nav">
-        <a href="../index.html" data-i18n="navHome">Poyambira</a>
+        <a href="/" data-i18n="navHome">Poyambira</a>
         <a href="crops.html" data-i18n="navCrops">Mbewu za m'Malawi</a>
         <a href="crop-calendar.html" data-i18n="navCalendar">Kalendala ya ulimi</a>
         <a href="../modules.html" data-i18n="navModules">Mitu yonse</a>
@@ -113,7 +113,7 @@
           <span>⌕</span>
           <input id="pestSearch" type="search" placeholder="Search symptoms, pests or diseases (e.g. armyworm, yellow leaves, blight)…" autocomplete="off" aria-label="Search pest and diseases">
         </label>
-        <div class="result-count" id="pestCount" aria-live="polite">Loading diagnostic profiles…</div>
+        <div class="result-count" id="pestCount" aria-live="polite">8 diagnostic profiles</div>
       </div>
 
       <!-- Type and Crop Selectors -->
@@ -137,14 +137,153 @@
         </div>
       </div>
 
-      <!-- Diagnostic Cards Grid -->
-      <div class="cards-2" id="pestGrid"></div>
+      <!-- Diagnostic Cards Grid (Build-Time Pre-Rendered + Interactive JS Hydration) -->
+      <div class="cards-2" id="pestGrid">
+<!-- SSR:PEST_GRID -->
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="fall-armyworm" aria-label="Diagnose Fall Armyworm (FAW)">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fff3e0;color:#b45309;font-weight:800;display:inline-flex;align-items:center;gap:4px">Insect Pest</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Fall Armyworm (FAW) (Mbozi Yowononga Chimanga)</h3>
+          <div class="english">Mbozi Yowononga Chimanga (Spodoptera frugiperda)</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Ragged holes in whorl leaves (window pane effect), extensive moist yellowish-brown sawdust-like frass inside the plant funnel, severed growing points (dead hearts), and cobs chewed at tip.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Plant early with the first effective rains to escape peak moth populations.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Handpick and crush egg masses and caterpillars in smallholder plots.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Maize</span><span class="tag">Sorghum</span><span class="tag">Rice</span><span class="tag">Pasture grasses</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="maize-stalk-borer" aria-label="Diagnose African Maize Stalk Borer">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fff3e0;color:#b45309;font-weight:800;display:inline-flex;align-items:center;gap:4px">Insect Pest</span>
+              <span style="font-size:10px;font-weight:850;color:#d97706;background:#fff;border:1px solid #d9770640;border-radius:999px;padding:3px 8px">High</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">African Maize Stalk Borer (Mbozi ya m&#39;Chitsamba)</h3>
+          <div class="english">Mbozi ya m&#39;Chitsamba (Busseola fusca / Chilo partellus)</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Pinholes in young leaves, internal stalk tunneling causing stunted growth, premature lodging (falling over), and drying of central shoot (dead heart).</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Destroy and burn or compost dry crop residues after harvest to kill overwintering diapausing pupae in old stalks.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Drop granular or dust insecticides or wood ash/chilli powder mixtures into the funnel at knee-height.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Maize</span><span class="tag">Sorghum</span><span class="tag">Millet</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="groundnut-rosette" aria-label="Diagnose Groundnut Rosette Disease">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fce7f3;color:#be185d;font-weight:800;display:inline-flex;align-items:center;gap:4px">Crop Disease</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Groundnut Rosette Disease (Chikasu cha Mtedza)</h3>
+          <div class="english">Chikasu cha Mtedza (Groundnut rosette assistor virus (GRAV))</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Severe plant stunting, shortened internodes creating a bushy compact rosette appearance, intense leaf yellowing (chlorosis), leaf distortion, and total absence of pods or shriveled empty shells.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Plant early immediately after the first soaking rain; early dense canopies deter the aphid vector (Aphis craccivora).</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Rogue out and destroy diseased plants immediately when symptoms first appear in the field.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Groundnuts</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="cassava-mosaic" aria-label="Diagnose Cassava Mosaic Disease">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fce7f3;color:#be185d;font-weight:800;display:inline-flex;align-items:center;gap:4px">Crop Disease</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Cassava Mosaic Disease (Khate la Chinangwa (CMD))</h3>
+          <div class="english">Khate la Chinangwa (CMD) (African cassava mosaic virus (ACMV))</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Pronounced yellow-green mosaic mottling on leaves, severe leaf distortion and leaf curling, stunted plant stems, and reduced tuber root yields by up to 80%.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Strictly plant certified disease-free stem cuttings from accredited multiplication nurseries.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Rogue (uproot) and burn or bury infected cassava plants during the first 3 months of field establishment.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Cassava</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="cassava-brown-streak" aria-label="Diagnose Cassava Brown Streak Disease">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fce7f3;color:#be185d;font-weight:800;display:inline-flex;align-items:center;gap:4px">Crop Disease</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Cassava Brown Streak Disease (Chikasu ndi Kuwola kwa Chinangwa (CBSD))</h3>
+          <div class="english">Chikasu ndi Kuwola kwa Chinangwa (CBSD) (Cassava brown streak virus (CBSV))</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Feathery yellowing along secondary leaf veins without distortion; dark brown streaks on green stems; and corky, dry, yellow-brown necrotic rotting inside the storage roots, making them inedible and unmarketable.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Use certified CBSD-tolerant planting material released by the Department of Agricultural Research Services (DARS).</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Harvest early (before month 10) in affected zones to reduce root necrosis progression.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Cassava</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="tomato-late-blight" aria-label="Diagnose Tomato Late Blight">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fce7f3;color:#be185d;font-weight:800;display:inline-flex;align-items:center;gap:4px">Crop Disease</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Tomato Late Blight (Chikuku cha Tomato)</h3>
+          <div class="english">Chikuku cha Tomato (Phytophthora infestans)</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Water-soaked dark lesions on leaves that rapidly turn black and dry; white fluffy fungal growth underneath leaves in damp mornings; dark greasy rot on stems and firm brown rotten patches on fruits.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Avoid overhead watering; use furrow, bucket-basin, or drip irrigation to keep tomato foliage dry.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Spray protective copper-based fungicides (Copper oxychloride) or Mancozeb before the onset of rain or cool damp misty spells.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Tomato</span><span class="tag">Irish Potato</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="tuta-absoluta" aria-label="Diagnose Tomato Leafminer">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fff3e0;color:#b45309;font-weight:800;display:inline-flex;align-items:center;gap:4px">Insect Pest</span>
+              <span style="font-size:10px;font-weight:850;color:#d97706;background:#fff;border:1px solid #d9770640;border-radius:999px;padding:3px 8px">High</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Tomato Leafminer (Kafadala wa Tomato)</h3>
+          <div class="english">Kafadala wa Tomato (Phthorimaea (Tuta) absoluta)</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Irregular transparent blotch mines inside tomato leaves; caterpillars boring directly into stems, flower buds, and green/ripe fruit creating dark entry holes with black frass.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Install yellow sticky traps and delta pheromone traps in nurseries and fields for early moth monitoring.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Handpick and crush mined leaves in early stages.</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Tomato</span><span class="tag">Eggplant</span><span class="tag">Potato</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+        <article class="farm-card" style="min-height:auto" tabindex="0" role="button" data-pest-id="larger-grain-borer" aria-label="Diagnose Larger Grain Borer (LGB)">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="tag" style="background:#fff3e0;color:#b45309;font-weight:800;display:inline-flex;align-items:center;gap:4px">Insect Pest</span>
+              <span style="font-size:10px;font-weight:850;color:#dc2626;background:#fff;border:1px solid #dc262640;border-radius:999px;padding:3px 8px">Critical</span>
+            </div>
+          </div>
+          <h3 style="margin-top:12px">Larger Grain Borer (LGB) (Nankafumbwe wa m&#39;Nkhokwe)</h3>
+          <div class="english">Nankafumbwe wa m&#39;Nkhokwe (Prostephanus truncatus)</div>
+          <p class="desc" style="margin-bottom:10px"><strong>Key Symptoms:</strong> Severe structural destruction of stored maize and dried cassava. Grain reduced to copious amounts of white flour-like dust within weeks. Holes bored through timber cribs and storage sacks.</p>
+          <p class="desc" style="margin-bottom:8px"><strong>Prevention:</strong> Clean, sweep, and burn old grain dust and residues from nkhokwe, granaries, and store rooms before storing new harvest.</p>
+          <p class="desc" style="margin-bottom:12px"><strong>Control:</strong> Treat clean shelled grain with approved two-component grain protectant dust containing an organophosphate and pyrethroid (e.g., Actellic Gold / Super Guard).</p>
+          <div class="tags" style="margin-bottom:12px">
+            <span class="tag">Stored Maize</span><span class="tag">Dried Cassava roots</span>
+          </div>
+          <div class="card-foot"><span>View Diagnostics &amp; Treatment →</span></div>
+        </article>
+      <!-- /SSR:PEST_GRID -->
+      </div>
 
       <section class="admin-card" style="margin-top:28px" aria-labelledby="malawi-ipm-summary">
         <h2 id="malawi-ipm-summary">Common Malawi Crop Pests &amp; Diseases Covered</h2>
         <div class="guides" style="margin-top:14px">
-          <article class="guide"><div><h3>Maize Pests &amp; Storage Protection</h3><p><strong>Fall Armyworm (Nkhondo), Maize Stalk Borer (Mbozi), and Larger Grain Borer (Kafumbwe):</strong> Early scouting 2 weeks after germination, push-pull intercropping, and airtight hermetic storage protect yields without unsafe pesticide overuse.</p></div></article>
-          <article class="guide"><div><h3>Legume, Root &amp; Horticultural Diseases</h3><p><strong>Groundnut Rosette Virus (Chikasu), Cassava Mosaic &amp; Brown Streak, Tomato Late Blight (Chiwawu), and Tuta absoluta:</strong> Clean certified seed, resistant varieties, early planting, and crop rotation with <a href="crops.html">verified crop guides</a>.</p></div></article>
+          <article class="guide"><div><h3>Maize Pests &amp; Storage Protection</h3><p><strong>Fall Armyworm (Nkhondo), Maize Stalk Borer (Mbozi), and Larger Grain Borer (Kafumbwe):</strong> Early planting via the <a href="crop-calendar.html">Seasonal Crop Calendar</a>, regular scouting 2 weeks after germination, push-pull intercropping, and airtight hermetic storage protect yields without unsafe pesticide overuse. Also check <a href="weather.html">district rainfall forecasts</a> before spraying.</p></div></article>
+          <article class="guide"><div><h3>Legume, Root &amp; Horticultural Diseases</h3><p><strong>Groundnut Rosette Virus (Chikasu), Cassava Mosaic &amp; Brown Streak, Tomato Late Blight (Chiwawu), and Tuta absoluta:</strong> Clean certified seed, resistant varieties, early planting, and crop rotation with <a href="crops.html">verified Malawi crop guides</a> and IPM lessons in the <a href="learning-centre.html">Farmer Learning Centre</a>.</p></div></article>
         </div>
       </section>
 
@@ -158,7 +297,7 @@
 <footer class="footer">
   <div class="container footer-top-bar">
     <div class="footer-hero-brand">
-      <a class="brand footer-brand" href="../index.html" aria-label="Ulimi wa Malawi home">
+      <a class="brand footer-brand" href="/" aria-label="Ulimi wa Malawi home">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>
           <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -242,12 +381,12 @@
     <div class="footer-col">
       <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
       <ul>
-        <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
+        <li><a href="/" data-i18n="footerHome">Poyambira (Home)</a></li>
         <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
         <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
         <li><a href="free-access.html">Free Open Access</a></li>
         <li><a href="suggestions.html">Farmer Suggestions</a></li>
-        <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
+        <li><a href="/#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
       </ul>
     </div>
   </div>

@@ -19,7 +19,7 @@ export async function loadPestData() {
     renderPestCards();
   } catch (err) {
     console.error('Error loading pest & disease data:', err);
-    if (container) {
+    if (container && container.children.length === 0) {
       container.innerHTML = `<div class="empty">Unable to load pest and disease profiles right now. Please refresh the page or check your connection.</div>`;
     }
   }

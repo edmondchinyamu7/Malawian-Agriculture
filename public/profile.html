@@ -196,7 +196,7 @@
   <div class="shell">
     <!-- Topbar Navigation -->
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Ulimi wa Malawi poyambira">
+      <a class="brand" href="/" aria-label="Ulimi wa Malawi poyambira">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>
           <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -204,7 +204,7 @@
         </span>
       </a>
       <nav class="nav" id="nav">
-        <a href="index.html" data-i18n="navHome">Poyambira</a>
+        <a href="/" data-i18n="navHome">Poyambira</a>
         <a href="pages/crops.html" data-i18n="navCrops">Mbewu za m'Malawi</a>
         <a href="pages/crop-calendar.html" data-i18n="navCalendar">Kalendala ya ulimi</a>
         <a href="modules.html" data-i18n="navModules">Mitu yonse</a>
@@ -360,7 +360,7 @@
     <footer class="footer">
       <div class="container footer-top-bar">
         <div class="footer-hero-brand">
-          <a class="brand footer-brand" href="index.html" aria-label="Ulimi wa Malawi home">
+          <a class="brand footer-brand" href="/" aria-label="Ulimi wa Malawi home">
             <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
             <span>
               <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -408,11 +408,11 @@
         <div class="footer-col">
           <h4 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h4>
           <ul>
-            <li><a href="index.html" data-i18n="footerHome">Poyambira</a></li>
+            <li><a href="/" data-i18n="footerHome">Poyambira</a></li>
             <li><a href="modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
             <li><a href="login.html" data-i18n="footerFarmerLogin">Akaunti ya Mlimi (Lowani)</a></li>
             <li><a href="pages/assistant.html">Mlangizi wa Ulimi</a></li>
-            <li><a href="index.html#support" data-i18n="footerSupport">Thandizo la zaulimi</a></li>
+            <li><a href="/#support" data-i18n="footerSupport">Thandizo la zaulimi</a></li>
           </ul>
         </div>
       </div>
@@ -475,14 +475,14 @@
       if (!container) return;
       const savedIds = [...bookmarks.getAll()];
       if (!savedIds.length) {
-        container.innerHTML = `<p style="font-size:13px;color:#617368;margin:0">Palibe zolemba zosungidwa padakali pano. Pitani ku <a href="index.html#methods" style="color:#0b6245;font-weight:750">Njira za Ulimi</a> kuti musunge zomwe mukufuna.</p>`;
+        container.innerHTML = `<p style="font-size:13px;color:#617368;margin:0">Palibe zolemba zosungidwa padakali pano. Pitani ku <a href="/#methods" style="color:#0b6245;font-weight:750">Njira za Ulimi</a> kuti musunge zomwe mukufuna.</p>`;
         return;
       }
       container.innerHTML = savedIds.map(id => {
         const label = TOPIC_LABELS[id] || `Njira ya ulimi #${escapeHtml(String(id))}`;
         return `
           <div class="saved-topic-item">
-            <a href="index.html#methods">${escapeHtml(label)}</a>
+            <a href="/#methods">${escapeHtml(label)}</a>
             <button type="button" class="btn-remove-saved" data-remove-topic="${escapeHtml(String(id))}">Chotsani</button>
           </div>
         `;

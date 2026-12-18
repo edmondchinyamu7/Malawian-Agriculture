@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ny">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +11,8 @@
   <meta name="description" content="Complete Malawi crop farming guide for 18 crops: maize, groundnuts, soya, rice, cassava, beans, and vegetables with spacing, fertiliser, and storage.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ulimi wa Malawi">
-  <meta property="og:locale" content="ny_MW">
-  <meta property="og:locale:alternate" content="en_MW">
+  <meta property="og:locale" content="en_MW">
+  <meta property="og:locale:alternate" content="ny_MW">
   <meta property="og:title" content="Malawi Crop Farming Library (18 Crops) | Ulimi wa Malawi">
   <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/crops.html">
   <meta property="og:description" content="Step-by-step farming guides for maize, groundnuts, soybean, rice, cassava, sweet potato, pigeon peas, and horticulture in Malawi.">
@@ -60,7 +60,7 @@
   <div class="shell">
     <!-- Topbar Navigation -->
     <header class="topbar">
-      <a class="brand" href="../index.html" aria-label="Ulimi wa Malawi poyambira">
+      <a class="brand" href="/" aria-label="Ulimi wa Malawi poyambira">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>
           <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -68,7 +68,7 @@
         </span>
       </a>
             <nav class="nav" id="nav">
-        <a href="../index.html" data-i18n="navHome">Poyambira</a>
+        <a href="/" data-i18n="navHome">Poyambira</a>
         <a href="crops.html" class="active" data-i18n="navCrops">Mbewu za m'Malawi</a>
         <a href="livestock.html" data-i18n="navLivestock">Livestock</a>
         <a href="fisheries.html" data-i18n="navFisheries">Fisheries</a>
@@ -122,22 +122,331 @@
           <span>⌕</span>
           <input id="cropSearch" type="search" placeholder="Fufuzani chimanga, mtedza, mpunga, tomato, chinangwa…" autocomplete="off" aria-label="Fufuzani mbewu" data-i18n-placeholder="searchCropsPlaceholder">
         </label>
-        <div class="result-count" id="cropCount" aria-live="polite">Mbewu 18</div>
+        <div class="result-count" id="cropCount" aria-live="polite">18 crops</div>
       </div>
 
-      <div class="filters" id="cropFilters" aria-label="Sankhani gulu la mbewu"></div>
+      <div class="filters" id="cropFilters" aria-label="Filter crops by category"></div>
 
-      <!-- Crops Grid (Rendered in Rich Cards) -->
-      <div class="crop-grid" id="cropGrid"></div>
+      <!-- Crops Grid (Build-Time Pre-Rendered + Interactive JS Hydration) -->
+      <div class="crop-grid" id="cropGrid">
+<!-- SSR:CROPS_GRID -->
+        <article class="crop-card" data-crop-card-id="maize" tabindex="0" role="button" aria-label="Maize guide">
+          <img class="crop-photo" src="/images/crops/maize.webp" alt="Maize (Chimanga) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cereals</span>
+          </div>
+          <h3>Maize (Chimanga)</h3>
+          <div class="crop-en">Chimanga · Cereals</div>
+          <p class="crop-summary">The premier food security staple of Malawi, grown by over 90% of smallholders.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> All districts across Malawi; medium plateau (Lilongwe, Kasungu) provides optimum yields.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Mid-November to Mid-December (with effective rains)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Select certified hybrid or OPV variety matching your district&#39;s rainfall duration (Early: SC 403, Kanyani; Medium: SC 627, Peacock 10; Late: SC 719). Construct 75cm ridges with tied ridges every 2m to capture rainfall.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal: 200 kg/ha 23:10:5+6S. Top-dress: 200 kg/ha Urea in moist soil. Incorporate 5–10 tonnes/ha well-rotted manure.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to May (Dry grain)</span></div>
+          </div>
+          <button type="button" data-crop-id="maize">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="groundnut" tabindex="0" role="button" aria-label="Groundnuts guide">
+          <img class="crop-photo" src="/images/crops/groundnuts.webp" alt="Groundnuts (Mtedza) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Legumes</span>
+          </div>
+          <h3>Groundnuts (Mtedza)</h3>
+          <div class="crop-en">Mtedza · Legumes</div>
+          <p class="crop-summary">High-value legume grown for food nutrition, edible oil extraction, confectionery export, and soil nitrogen enrichment.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Medium altitude plains: Lilongwe, Mchinji, Kasungu, Dowa, Mzimba.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Late November to Early December (plant early with first rains)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Plant on broad 75cm ridges, double rows per ridge, 15cm between stations, 1 seed per hole. Apply agricultural gypsum at flowering (200 kg/ha) to supply calcium and prevent &#39;pops&#39; (empty shells).</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Incorporate single superphosphate (SSP) or gypsum. High nitrogen fertilisers are not recommended as plants fix their own N.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> March to April</span></div>
+          </div>
+          <button type="button" data-crop-id="groundnut">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="soybean" tabindex="0" role="button" aria-label="Soybean guide">
+          <img class="crop-photo" src="/images/crops/soybean.webp" alt="Soybean (Soya) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Legumes</span>
+          </div>
+          <h3>Soybean (Soya)</h3>
+          <div class="crop-en">Soya · Legumes</div>
+          <p class="crop-summary">Protein-dense commercial legume vital for human nutrition, vegetable oil pressing, and animal feed manufacturing.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Central and Northern plateaus: Kasungu, Dowa, Ntchisi, Dedza, Mzimba.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Early to Mid-December</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Inoculate seeds in the shade with Rhizobium bio-fertiliser inoculant slurry just before sowing. Plant double rows on 75cm ridges, 5cm between seeds in continuous drill.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal application of D-Compound or Superphosphate (100 kg/ha) alongside bacterial Rhizobium inoculation.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to early May</span></div>
+          </div>
+          <button type="button" data-crop-id="soybean">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="rice" tabindex="0" role="button" aria-label="Rice guide">
+          <img class="crop-photo" src="/images/crops/rice.webp" alt="Rice (Mpunga) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cereals</span>
+          </div>
+          <h3>Rice (Mpunga)</h3>
+          <div class="crop-en">Mpunga · Cereals</div>
+          <p class="crop-summary">Major cash and staple cereal cultivated in flooded dambos, river plains, and managed irrigation schemes.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Karonga, Salima, Nkhotakota, Machinga (Lake Chilwa basin), Shire Valley.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Nursery in November; Transplanting December to January</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Transplant 21-day-old seedlings (2-3 seedlings per hill) at 20cm x 20cm spacing. Maintain 5-10cm standing water during vegetative and heading stages.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal: 150 kg/ha 23:10:5+6S at puddling. Top-dress: 150 kg/ha Urea split at early tillering and panicle initiation.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> May to June</span></div>
+          </div>
+          <button type="button" data-crop-id="rice">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="cassava" tabindex="0" role="button" aria-label="Cassava guide">
+          <img class="crop-photo" src="/images/crops/cassava.webp" alt="Cassava (Chinangwa) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Root crops</span>
+          </div>
+          <h3>Cassava (Chinangwa)</h3>
+          <div class="crop-en">Chinangwa · Root crops</div>
+          <p class="crop-summary">Resilient drought-tolerant root staple, foundational to food security along Lake Malawi and growing industrial starch markets.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Lakeside belt (Nkhata Bay, Nkhotakota, Salima), Lower Shire, and Karonga.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> November to January (with rains)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Use certified disease-free stem cuttings of improved varieties: Sauti, Manyokola, Yizaso, or Chitembwere. Cut mature stems into 25-30cm lengths containing 4-6 healthy buds.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Responds well to organic compost and potassium-rich ash. Moderate 23:10:5 applied at month 2 boosts commercial root bulking.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> 9 to 18 months after planting (flexible harvesting)</span></div>
+          </div>
+          <button type="button" data-crop-id="cassava">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="sweetpotato" tabindex="0" role="button" aria-label="Sweet Potato guide">
+          <img class="crop-photo" src="/images/crops/sweetpotato.webp" alt="Sweet Potato (Mbatata) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Root crops</span>
+          </div>
+          <h3>Sweet Potato (Mbatata)</h3>
+          <div class="crop-en">Mbatata · Root crops</div>
+          <p class="crop-summary">Fast-maturing, nutrient-rich root crop, especially orange-fleshed varieties that combat vitamin A deficiency.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Grown in all districts of Malawi; Dedza, Ntcheu, Thyolo, and Zomba are major producers.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> December to January (Rainfed); June to July (Dimba wetlands)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Procure clean terminal vine cuttings (30cm long) of high-yielding varieties: Zondeni (Orange-fleshed), Kaphulira, or Kenya. Construct high mounds or continuous 75-90cm ridges to promote root expansion.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> High potassium promotes root bulking. Combine farmyard manure with moderate compound fertiliser.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to May (Rainfed); September to October (Dimba)</span></div>
+          </div>
+          <button type="button" data-crop-id="sweetpotato">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="tomato" tabindex="0" role="button" aria-label="Tomato guide">
+          <img class="crop-photo" src="/images/crops/tomato.webp" alt="Tomato (Tomato) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Vegetables</span>
+          </div>
+          <h3>Tomato (Tomato)</h3>
+          <div class="crop-en">Tomato · Vegetables</div>
+          <p class="crop-summary">The highest-grossing fresh market vegetable across Malawi, grown in rainfed gardens and winter dimba wetlands.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Dedza, Ntcheu, Thyolo, Zomba, Lilongwe rural, and lakeshore wetlands.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Year-round under irrigation; primary winter crop sown March to May</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Transplant sturdy 4-week-old seedlings in the evening at 60cm x 50cm spacing. Incorporate 1 shovelful of compost and 1 matchbox of Compound D per planting station.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal: Compound D or 23:10:5 (250 kg/ha). Top-dress: CAN or Urea (150 kg/ha in 3 split doses). Foliar calcium to prevent blossom end rot.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> 75 to 90 days after transplanting (continuous picking for 6-8 weeks)</span></div>
+          </div>
+          <button type="button" data-crop-id="tomato">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="pigeonpea" tabindex="0" role="button" aria-label="Pigeon Pea guide">
+          <img class="crop-photo" src="/images/crops/pigeonpea.webp" alt="Pigeon Pea (Nandolo) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Legumes</span>
+          </div>
+          <h3>Pigeon Pea (Nandolo)</h3>
+          <div class="crop-en">Nandolo · Legumes</div>
+          <p class="crop-summary">Deep-rooting, drought-hardy legume vital to the farming systems and export economy of the Southern Region.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Southern Highlands: Mulanje, Thyolo, Chiradzulu, Phalombe, Zomba, Machinga.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> November to Mid-December (concurrent with maize planting)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Select recommended varieties: Mthawajuni (medium duration), Kachangu, or Sauma. Intercrop with maize by planting pigeon peas on the same ridge between maize stations.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Rarely requires added fertiliser when intercropped with fertilized maize; deep taproot mines subsoil phosphorus.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> July to September (well after maize harvest)</span></div>
+          </div>
+          <button type="button" data-crop-id="pigeonpea">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="irishpotato" tabindex="0" role="button" aria-label="Irish Potato guide">
+          <img class="crop-photo" src="/images/crops/irishpotato.webp" alt="Irish Potato (Mbatata ya Chizungu) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Root crops</span>
+          </div>
+          <h3>Irish Potato (Mbatata ya Chizungu)</h3>
+          <div class="crop-en">Mbatata ya Chizungu · Root crops</div>
+          <p class="crop-summary">Major cash crop in high-altitude zones of Malawi, commanding high market demand in urban centers.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Highlands: Dedza, Ntcheu (Kirk Range), Dowa Hills, Viphya, Nyika, Misuku.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Rainfed: November – December; Winter Dimba: May – June</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Plant in well-loosened ridges 75cm apart, 30cm between tubers, 10-15cm deep. De-haulm (cut tops) 10-14 days prior to harvest to toughen tuber skins for transport.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal: 350 kg/ha 23:10:5+6S. Top-dress: 150 kg/ha CAN at first earthing up. Abundant manure.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> February – March (Rainfed); August – September (Dimba)</span></div>
+          </div>
+          <button type="button" data-crop-id="irishpotato">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="beans" tabindex="0" role="button" aria-label="Common Beans guide">
+          <img class="crop-photo" src="/images/crops/beans.webp" alt="Common Beans (Nyemba) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Legumes</span>
+          </div>
+          <h3>Common Beans (Nyemba)</h3>
+          <div class="crop-en">Nyemba · Legumes</div>
+          <p class="crop-summary">Nutritious pulse grown as a primary source of vegetable protein and fast cash in upland districts.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Mid to high elevation: Dedza, Ntcheu, Dowa, Ntchisi, Mzimba, Rumphi, Chitipa.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> First season: December; Second season (uplands): February to March; Dimba: May to June</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Plant on 75cm ridges at 10cm spacing (bush beans) or 20cm spacing with staking poles (climbing beans).</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Apply single superphosphate (SSP) or 100 kg/ha 23:10:5 at planting. Nitrogen application should be limited.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> 70 to 90 days after sowing</span></div>
+          </div>
+          <button type="button" data-crop-id="beans">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="cotton" tabindex="0" role="button" aria-label="Cotton guide">
+          <img class="crop-photo" src="/images/crops/cotton.webp" alt="Cotton (Thonje) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cash crops</span>
+          </div>
+          <h3>Cotton (Thonje)</h3>
+          <div class="crop-en">Thonje · Cash crops</div>
+          <p class="crop-summary">Major industrial cash crop for smallholders in hot lowland river basins, feeding domestic textile ginning and export.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Lower Shire Valley (Chikwawa, Nsanje), Salima, Karonga, and Balaka.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Late November to Mid-December (with steady onset of rains)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Sow on 75-90cm ridges, 30cm between stations with 2-3 seeds per hole, thinning to 1 plant at 3 weeks. Scout fields weekly from squaring for bollworms (American, Red, and Spiny) using pegboards.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Responds well to basal compound fertiliser and split nitrogen. Foliar boron prevents flower and boll abortion.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> May to July (multiple pickings)</span></div>
+          </div>
+          <button type="button" data-crop-id="cotton">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="tobacco" tabindex="0" role="button" aria-label="Tobacco guide">
+          <img class="crop-photo" src="/images/crops/tobacco.webp" alt="Tobacco (Fodya) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cash crops</span>
+          </div>
+          <h3>Tobacco (Fodya)</h3>
+          <div class="crop-en">Fodya · Cash crops</div>
+          <p class="crop-summary">Historic principal foreign-exchange earner of Malawi, produced as Burley and Flue-cured leaf.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Kasungu, Lilongwe, Mchinji, Dowa, Rumphi, Mzimba.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Seedbed: August – September; Field Transplanting: December</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Transplant vigorous hardened seedlings in December onto 90-105cm ridges with Compound C (tobacco basal). Harvest leaves progressively as they mature from bottom to top (primings to tips).</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Compound C (6:15:12) or specific ARET basal blends at 350 kg/ha. Top dress with CAN. Avoid muriate of potash.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> February to April (curing into May/June)</span></div>
+          </div>
+          <button type="button" data-crop-id="tobacco">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="tea" tabindex="0" role="button" aria-label="Tea guide">
+          <img class="crop-photo" src="/images/crops/tea.webp" alt="Tea (Tiyi) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cash crops</span>
+          </div>
+          <h3>Tea (Tiyi)</h3>
+          <div class="crop-en">Tiyi · Cash crops</div>
+          <p class="crop-summary">Perennial estate and smallholder cash crop grown in the high-rainfall slopes of Southern and Northern Malawi.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Mulanje, Thyolo, and Nkhatabay (high rainfall &gt;1200mm and cool misty climate).</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Field planting of nursery stumps in December – January</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Propagated from vegetatively cloned cuttings (PC series from Tea Research Foundation of Central Africa - TRFCA). Establish contour terraces and vetiver grass hedgerows on steep slopes to arrest erosion.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> High-nitrogen specialized NPK blends (e.g. 25:5:5) applied during active flush periods.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> Peak plucking: November to May; year-round under irrigation</span></div>
+          </div>
+          <button type="button" data-crop-id="tea">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="coffee" tabindex="0" role="button" aria-label="Coffee (Arabica) guide">
+          <img class="crop-photo" src="/images/crops/coffee.webp" alt="Coffee (Arabica) (Khofi) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cash crops</span>
+          </div>
+          <h3>Coffee (Arabica) (Khofi)</h3>
+          <div class="crop-en">Khofi · Cash crops</div>
+          <p class="crop-summary">Specialty high-altitude Arabica crop celebrated internationally for its rich body, acidity, and floral aroma.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Highlands &gt;1200m: Misuku Hills (Chitipa), Rumphi, Viphya, and parts of Zomba/Mangochi plateaus.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Transplanting at start of steady rains in December</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Plant on contour terraces spaced 2.5m x 1.5m under agroforestry shade trees (Albizia, Grevillea).</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Compound fertiliser supplemented with manure and potassium sulfate. Foliar zinc and boron.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> May to August (Cherry picking and wet processing)</span></div>
+          </div>
+          <button type="button" data-crop-id="coffee">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="sunflower" tabindex="0" role="button" aria-label="Sunflower guide">
+          <img class="crop-photo" src="/images/crops/sunflower.webp" alt="Sunflower (Mpendadzuwa) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cash crops</span>
+          </div>
+          <h3>Sunflower (Mpendadzuwa)</h3>
+          <div class="crop-en">Mpendadzuwa · Cash crops</div>
+          <p class="crop-summary">Hardy oilseed crop with strong drought resilience, high seed oil percentage, and short maturity period.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Central and Northern districts: Kasungu, Mzimba, Dowa, Salima, Balaka.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> December to early January</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Plant on 75cm ridges, 30cm between stations (1-2 seeds per hole, thin to 1). Protect mature heads from bird damage during seed-fill stage.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Moderate basal 23:10:5+6S (100 kg/ha). Boron is essential to prevent hollow seeds.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to May</span></div>
+          </div>
+          <button type="button" data-crop-id="sunflower">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="vegetables" tabindex="0" role="button" aria-label="Leafy Brassicas guide">
+          <img class="crop-photo" src="/images/crops/vegetables.webp" alt="Leafy Brassicas (Mpiru ndi Rape) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Vegetables</span>
+          </div>
+          <h3>Leafy Brassicas (Mpiru ndi Rape)</h3>
+          <div class="crop-en">Mpiru ndi Rape · Vegetables</div>
+          <p class="crop-summary">Fast-yielding green vegetables that provide daily vitamins and immediate cash flow for smallholder gardens.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Cultivated across all districts of Malawi.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Year-round in dambo wetlands and irrigated home gardens</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Space plants 30cm x 30cm; water daily at ground level to keep leaves clean.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Heavy organic manure plus CAN side-dressings every 2 weeks after each major leaf picking.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> Continuous picking from 4 weeks after transplanting for up to 3 months</span></div>
+          </div>
+          <button type="button" data-crop-id="vegetables">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="sorghum" tabindex="0" role="button" aria-label="Sorghum guide">
+          <img class="crop-photo" src="/images/crops/sorghum.webp" alt="Sorghum (Mapira) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cereals</span>
+          </div>
+          <h3>Sorghum (Mapira)</h3>
+          <div class="crop-en">Mapira · Cereals</div>
+          <p class="crop-summary">Drought-resilient cereal staple suited to low-rainfall districts and dry upland soils across Malawi.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Lower Shire Valley (Chikwawa, Nsanje), Balaka, Mangochi, Salima, and dry rain-shadow areas.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> Late November to Mid-December (early rains in dry areas)</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Prepare 75cm ridges or conservation agriculture basins before the first effective rains. Plant 3–5 seeds per station at 25cm–30cm spacing, thinning to 2 healthy seedlings at 2–3 weeks after emergence.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Basal: 100 kg/ha 23:10:5+6S or organic compost in low-fertility soils. Top-dress: 50–100 kg/ha Urea at 3–4 weeks where rainfall is adequate.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to May</span></div>
+          </div>
+          <button type="button" data-crop-id="sorghum">Explore crop guide →</button>
+        </article>
+        <article class="crop-card" data-crop-card-id="millet" tabindex="0" role="button" aria-label="Millet (Pearl &amp; Finger) guide">
+          <img class="crop-photo" src="/images/crops/millet.webp" alt="Millet (Pearl &amp; Finger) (Mchewere / Mawere) crop in Malawi" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+          <div class="crop-card-head">
+            <span class="crop-group-pill">Cereals</span>
+          </div>
+          <h3>Millet (Pearl &amp; Finger) (Mchewere / Mawere)</h3>
+          <div class="crop-en">Mchewere / Mawere · Cereals</div>
+          <p class="crop-summary">Nutritious, climate-resilient small-grain cereals: Pearl millet (Mchewere) for hot dry lowlands and Finger millet (Mawere) for higher-altitude soils.</p>
+          <div class="crop-chips">
+            <div class="crop-chip"><span><strong>Zones:</strong> Pearl millet: Chikwawa, Nsanje, Balaka, Karonga dry belts. Finger millet: Chitipa, Rumphi, Mzimba, Dedza uplands.</span></div>
+            <div class="crop-chip"><span><strong>Planting:</strong> December to early January</span></div>
+            <div class="crop-chip"><span><strong>Spacing:</strong> Prepare a fine, firm seedbed because small millet seeds require shallow sowing (1.5cm–2cm depth). Sow in rows 60cm–75cm apart for ease of weeding, thinning Pearl millet to 15cm–20cm between plants.</span></div>
+            <div class="crop-chip"><span><strong>Fertiliser:</strong> Incorporate decomposed farmyard manure or compost at land preparation; modest nitrogen top-dressing (50 kg/ha CAN or Urea) boosts grain fill where moisture allows.</span></div>
+            <div class="crop-chip"><span><strong>Harvest:</strong> April to May</span></div>
+          </div>
+          <button type="button" data-crop-id="millet">Explore crop guide →</button>
+        </article>
+      <!-- /SSR:CROPS_GRID -->
+      </div>
 
       <section class="admin-card" style="margin-top:32px" aria-labelledby="malawi-crop-groups">
         <h2 id="malawi-crop-groups">Key Crop Groups Grown Across Malawi</h2>
-        <p>Our open crop directory supports farmers in Lilongwe, Kasungu, Mzimba, Dedza, Salima, Zomba, Thyolo, Blantyre, Karonga, and Chikwawa with planting intervals, ridge spacing, fertiliser blends, and post-harvest care:</p>
+        <p>Our open crop directory supports farmers in Lilongwe, Kasungu, Mzimba, Dedza, Salima, Zomba, Thyolo, Blantyre, Karonga, and Chikwawa. Pair each crop guide with the <a href="crop-calendar.html">Malawi Seasonal Crop Calendar</a>, inspect symptoms early in the <a href="pest-disease.html">Pest &amp; Disease Diagnostic Centre</a>, and review soil requirements in the <a href="soil-centre.html">Malawi Soil Information Centre</a>:</p>
         <div class="guides" style="margin-top:16px">
-          <article class="guide"><div><h3>Cereals &amp; Staple Grains</h3><p><strong>Maize (Chimanga), Rice (Mpunga), Sorghum (Mapira), and Millet (Mchewere):</strong> Core food security crops adapted from lakeshore plains like Karonga and Salima to upland plateaus and drought-prone Lower Shire valleys.</p></div></article>
-          <article class="guide"><div><h3>Legumes &amp; Soil-Building Rotations</h3><p><strong>Groundnuts (Mtedza), Soybean (Soya), Common Beans (Nyemba), and Pigeon Peas (Nandolo):</strong> Nitrogen-fixing legumes vital for crop rotation, household nutrition, and agro-processing income.</p></div></article>
-          <article class="guide"><div><h3>Root Crops &amp; Horticulture</h3><p><strong>Cassava (Chinangwa), Sweet Potato (Mbatata), Irish Potato, Tomato, and Brassicas:</strong> Year-round rainfed and winter Dimba irrigation crops suited for Dedza, Ntcheu, Thyolo, and peri-urban markets.</p></div></article>
-          <article class="guide"><div><h3>Cash &amp; Oilseed Crops</h3><p><strong>Cotton (Thonje), Sunflower (Mpendadzuwa), Burley Tobacco (Fodya), Tea (Tiyi), and Arabica Coffee:</strong> High-value commercial enterprises linked with <a href="fertiliser-calculator.html">fertiliser dosing</a> and <a href="market-centre.html">Malawi market prices</a>.</p></div></article>
+          <article class="guide"><div><h3>Cereals &amp; Staple Grains</h3><p><strong>Maize (Chimanga), Rice (Mpunga), Sorghum (Mapira), and Millet (Mchewere):</strong> Core food security crops adapted from lakeshore plains like Karonga and Salima to upland plateaus and drought-prone Lower Shire valleys. Protect cereal seedlings against stalk borers and Fall Armyworm using <a href="pest-disease.html">IPM pest diagnostics</a>.</p></div></article>
+          <article class="guide"><div><h3>Legumes &amp; Soil-Building Rotations</h3><p><strong>Groundnuts (Mtedza), Soybean (Soya), Common Beans (Nyemba), and Pigeon Peas (Nandolo):</strong> Nitrogen-fixing legumes vital for crop rotation, household nutrition, and <a href="soil-centre.html">building soil fertility</a> ahead of maize.</p></div></article>
+          <article class="guide"><div><h3>Root Crops &amp; Horticulture</h3><p><strong>Cassava (Chinangwa), Sweet Potato (Mbatata), Irish Potato, Tomato, and Brassicas:</strong> Year-round rainfed and dry-season wetland crops supported by <a href="irrigation.html">irrigation &amp; dimba water management</a> in Dedza, Ntcheu, Thyolo, and peri-urban markets.</p></div></article>
+          <article class="guide"><div><h3>Cash &amp; Oilseed Crops</h3><p><strong>Cotton (Thonje), Sunflower (Mpendadzuwa), Burley Tobacco (Fodya), Tea (Tiyi), and Arabica Coffee:</strong> Commercial enterprises linked with <a href="fertiliser-calculator.html">fertiliser dosing</a>, <a href="market-centre.html">Malawi market prices</a>, and step-by-step courses in the <a href="learning-centre.html">Farmer Learning Centre</a>.</p></div></article>
         </div>
       </section>
 
@@ -151,7 +460,7 @@
 <footer class="footer">
   <div class="container footer-top-bar">
     <div class="footer-hero-brand">
-      <a class="brand footer-brand" href="../index.html" aria-label="Ulimi wa Malawi home">
+      <a class="brand footer-brand" href="/" aria-label="Ulimi wa Malawi home">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>
           <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -235,12 +544,12 @@
     <div class="footer-col">
       <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
       <ul>
-        <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
+        <li><a href="/" data-i18n="footerHome">Poyambira (Home)</a></li>
         <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
         <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
         <li><a href="free-access.html">Free Open Access</a></li>
         <li><a href="suggestions.html">Farmer Suggestions</a></li>
-        <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
+        <li><a href="/#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
       </ul>
     </div>
   </div>

@@ -59,12 +59,12 @@
 <body id="top">
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="../index.html" aria-label="Ulimi wa Malawi home">
+      <a class="brand" href="/" aria-label="Ulimi wa Malawi home">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>ULIMI WA MALAWI<small>FARMING CALENDAR</small></span>
       </a>
             <nav class="nav" id="nav">
-        <a href="../index.html" data-i18n="navHome">Poyambira</a>
+        <a href="/" data-i18n="navHome">Poyambira</a>
         <a href="crops.html" data-i18n="navCrops">Mbewu za m'Malawi</a>
         <a href="livestock.html" data-i18n="navLivestock">Livestock</a>
         <a href="fisheries.html" data-i18n="navFisheries">Fisheries</a>
@@ -122,8 +122,36 @@
         <div class="filters" id="calendarMonthNav" style="padding-top:0"></div>
       </div>
 
-      <!-- Active Month Card -->
-      <div id="monthDetailsCard" class="weather-panel" style="margin-bottom:36px"></div>
+      <!-- Active Month Card (Pre-Rendered + Interactive JS Replacement) -->
+      <div id="monthDetailsCard" class="weather-panel" style="margin-bottom:36px">
+<!-- SSR:MONTH_ACTIVE -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <span class="eyebrow" style="background:#e8f4ed;border-color:#c4e2cf;color:var(--forest)">Onset of Main Rains / Chiyambi cha Mvula</span>
+            <h3 style="font-size:24px;font-weight:900;color:var(--forest);margin:8px 0 4px">November • Novembala</h3>
+            <p style="font-size:14px;color:#405247;margin:0;max-width:750px">Rainy season commences. Planting window opens with first effective rains (&amp;ge;25-30mm).</p>
+          </div>
+        </div>
+        <div style="background:#f4f9f5;border:1px solid #d4e8db;border-radius:16px;padding:18px;margin-bottom:18px">
+          <h4 style="font-size:14px;font-weight:850;color:var(--forest);margin:0 0 10px">Priority Seasonal Reminders for November:</h4>
+          <ul style="padding-left:20px;margin:0;font-size:13px;line-height:1.75;color:#30493b">
+            <li>Do not plant until rain penetrates the soil at least 25-30 cm deep.</li><li>Plant certified maize, groundnuts, and soybean within 48 hours of effective rainfall.</li><li>Apply basal fertiliser (23:10:5+6S) at planting or within 7 days of crop emergence.</li><li>Re-plant missing stations (gap-filling) within 7 days of emergence to maintain plant density.</li>
+          </ul>
+        </div>
+        <div class="modal-grid">
+          <div class="modal-box">
+            <h4>Crops in Active Focus</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <span class="tag" style="background:#fff;border-color:#cbdad0">Hybrid Maize</span><span class="tag" style="background:#fff;border-color:#cbdad0">Groundnuts</span><span class="tag" style="background:#fff;border-color:#cbdad0">Soya</span><span class="tag" style="background:#fff;border-color:#cbdad0">Pigeon Pea</span><span class="tag" style="background:#fff;border-color:#cbdad0">Sunflower</span><span class="tag" style="background:#fff;border-color:#cbdad0">Sorghum</span>
+            </div>
+          </div>
+          <div class="modal-box">
+            <h4>Regional Ecological Advisories</h4>
+            <p style="font-size:13px;line-height:1.65;color:#355342;margin:4px 0 0"><strong>Central:</strong> Central Plain planting begins; watch soil moisture depth across Lilongwe and Dowa.</p>
+          </div>
+        </div>
+      <!-- /SSR:MONTH_ACTIVE -->
+      </div>
 
       <!-- Crop-Specific Timelines -->
       <div class="section-head" style="margin-top:20px">
@@ -135,21 +163,219 @@
       </div>
 
       <div class="filters" id="cropTimelineButtons" style="margin-bottom:16px"></div>
-      <div id="cropTimelineDisplay"></div>
+      <div id="cropTimelineDisplay">
+<!-- SSR:CROP_TIMELINE -->
+        <div style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(11,53,32,0.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;border-bottom:1px solid #edf2ee;padding-bottom:14px">
+            <div>
+              <h3 style="font-size:20px;font-weight:900;color:var(--forest);margin:0">Chimanga (Maize - Hybrid / OPV)</h3>
+              <span style="font-size:12px;color:var(--muted);font-weight:600">Maturity Window: <strong>115 – 135 days</strong></span>
+            </div>
+            <span class="badge-verified">All agro-ecological zones (Lowland, Medium &amp; High Plateau)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:14px">
+            <div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 1</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">September – October</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">Land Preparation</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Clear residues, construct 75cm ridges, build tied-ridges every 2m.</p>
+            </div><div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 2</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">Mid-November – Mid-December</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">Planting &amp; Basal</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Plant 1 seed per hole at 25cm station spacing. Apply 23:10:5+6S (4 bags/ha).</p>
+            </div><div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 3</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">10 – 14 days after emergence</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">1st Weeding &amp; Scouting</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Scout for Fall Armyworm funnels; hand-weed stations.</p>
+            </div><div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 4</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">21 – 28 days (Knee-height)</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">Top-Dressing &amp; 2nd Weeding</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Apply Urea (4 bags/ha) in moist soil, 5-10cm away from stalk.</p>
+            </div><div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 5</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">January – February</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">Tasseling &amp; Cob Filling</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Ensure good drainage; avoid weed competition.</p>
+            </div><div style="background:#f7faf8;border:1px solid #e1ebe3;border-radius:14px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:10px;font-weight:850;color:var(--green);text-transform:uppercase;letter-spacing:0.08em">Phase 6</span>
+                <span style="font-size:11px;font-weight:800;color:var(--forest);background:#e7f3ec;padding:3px 8px;border-radius:999px">April – May</span>
+              </div>
+              <h4 style="font-size:15px;font-weight:850;color:var(--forest);margin:0 0 6px">Harvest &amp; Drying</h4>
+              <p style="font-size:12px;color:#45594e;line-height:1.6;margin:0">Dry to &lt;13.5% moisture; treat with grain protectant or store in PICS bags.</p>
+            </div>
+          </div>
+        </div>
+      <!-- /SSR:CROP_TIMELINE -->
+      </div>
 
       <section class="admin-card" style="margin-top:28px" aria-labelledby="malawi-seasonal-overview">
         <h2 id="malawi-seasonal-overview">Seasonal Farming Windows Across Malawi</h2>
         <div class="guides" style="margin-top:14px">
-          <article class="guide"><div><h3>September – November: Field Prep &amp; First Rains</h3><p>Clear crop residues without burning, construct contour ridges, incorporate Mbeya or cattle manure, and plant with effective first rains in Southern and Central Malawi.</p></div></article>
-          <article class="guide"><div><h3>December – February: Planting, Weeding &amp; Top-Dressing</h3><p>Complete Northern Region planting, carry out early weeding (2–3 weeks after emergence), apply Urea top-dressing in moist soil, and scout for Fall Armyworm.</p></div></article>
-          <article class="guide"><div><h3>March – May: Maturation, Harvesting &amp; Drying</h3><p>Monitor physiological maturity, harvest legumes and maize cleanly off bare soil, dry grain thoroughly, and initiate winter Dimba wetland gardens.</p></div></article>
-          <article class="guide"><div><h3>June – August: Storage Protection &amp; Winter Cropping</h3><p>Store dry grain in clean hermetic PICS bags or improved granaries, manage irrigated winter tomatoes and vegetables, and review seasonal budgets in the <a href="farm-planner.html">Farm Planner</a>.</p></div></article>
+          <article class="guide"><div><h3>September – November: Field Prep &amp; First Rains</h3><p>Clear crop residues without burning, build contour ridges aligned with <a href="soil-centre.html">soil conservation practices</a>, incorporate manure, and plant with effective rains tracked on the <a href="weather.html">Malawi Weather Centre</a>.</p></div></article>
+          <article class="guide"><div><h3>December – February: Planting, Weeding &amp; Top-Dressing</h3><p>Complete Northern Region planting using the <a href="crops.html">18 Malawi Crop Guides</a>, carry out early weeding (2–3 weeks after emergence), apply Urea top-dressing in moist soil, and scout for Fall Armyworm using <a href="pest-disease.html">Pest &amp; Disease Diagnostics</a>.</p></div></article>
+          <article class="guide"><div><h3>March – May: Maturation, Harvesting &amp; Drying</h3><p>Monitor physiological maturity, harvest legumes and maize cleanly off bare soil, dry grain thoroughly, and initiate winter Dimba wetland gardens using <a href="irrigation.html">Irrigation &amp; Water Management</a> guidance.</p></div></article>
+          <article class="guide"><div><h3>June – August: Storage Protection &amp; Winter Cropping</h3><p>Store dry grain in clean hermetic PICS bags or improved granaries, manage irrigated winter tomatoes and vegetables, and review seasonal budgets in the <a href="farm-planner.html">Farm Planner</a> or <a href="learning-centre.html">Farmer Learning Centre</a>.</p></div></article>
+        </div>
+      </section>
+
+      <section class="admin-card" id="monthlyCalendarSummary" style="margin-top:28px" aria-labelledby="malawi-12-month-summary">
+        <h2 id="malawi-12-month-summary">Complete 12-Month Malawi Agricultural Summary</h2>
+        <p>Month-by-month field reminders, focus crops, and regional advisories across Southern, Central, and Northern Malawi.</p>
+        <div class="guides" style="margin-top:14px">
+<!-- SSR:CALENDAR_SUMMARY -->
+        <article class="guide">
+          <div>
+            <h3>January (Januwale) — Peak Rains / Chilimwe Chachikulu</h3>
+            <p>Rapid vegetative growth phase across Malawi. High weed competition and top-dressing fertiliser window.</p>
+            <p><strong>Crops in focus:</strong> Maize, Groundnuts, Soya, Rice, Beans</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Apply Urea / CAN top-dressing on maize at knee-height (21-28 days after planting).</li><li>Conduct thorough first and second weeding before weeds set seed.</li><li>Scout early mornings for Fall Armyworm (FAW) egg masses and funnel leaf damage.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> High humidity in Shire Valley and Thyolo; monitor tomato late blight and maize stalk borer. · Peak top-dressing period across Lilongwe, Kasungu and Dedza. Apply Urea on moist soil. · Lakeside and upland rains steady; maintain terracing and contour bunds in hilly terrain.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>February (Febuluwale) — Mid-Summer Vegetative / Tasseling</h3>
+            <p>Maize tasseling and cob formation, groundnut pegging, and pulse flowering across all regions.</p>
+            <p><strong>Crops in focus:</strong> Maize (tasseling), Groundnuts (pegging), Soya (flowering), Cassava, Sweet potato</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Do not weed or cultivate around groundnuts once pegging begins to protect young pods.</li><li>Apply second split of nitrogen top-dressing on late-planted or long-season cereal varieties.</li><li>Scout for grain borers and fungal leaf spots (Grey Leaf Spot / Turcicum blight).</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Green maize harvesting begins in early-planted lowlands (Chikwawa, Nsanje, Mangochi). · Maize cob filling in progress; keep field perimeters clear of tall bush to deter wild pests. · Peak weeding for late-planted rice in Karonga and Nkhatabay irrigation schemes.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>March (Machesi) — Grain Filling &amp; Late Rains</h3>
+            <p>Grain filling, starch accumulation, and early pulse maturation. Preparing for drying and storage.</p>
+            <p><strong>Crops in focus:</strong> Green Maize, Groundnuts, Common Beans, Sorghum, Tobacco (curing)</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Harvest early maturing pulses, cowpeas, and green maize for household consumption.</li><li>Inspect mature groundnut pods by checking internal pod shell browning (70-75% brown indicates maturity).</li><li>Begin repairing granaries, nkhokwe, and ventilated drying cribs.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Groundnut lifting commences in early planted areas; avoid damp stacking to prevent aflatoxin. · Maize dent stage in Lilongwe and Mchinji; allow stalks to begin natural field drydown. · Steady rice heading in Lakeside schemes; regulate water levels to ensure uniform grain fill.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>April (Epulo) — Maturity &amp; Early Harvest</h3>
+            <p>Rainfall tapers off across most of Malawi. Main crop harvest begins for legumes and early maize.</p>
+            <p><strong>Crops in focus:</strong> Groundnuts, Soya, Early Maize, Pigeon Pea, Rice</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Harvest mature groundnuts immediately to avoid sprouting and pod detachment in drying ground.</li><li>Stook or bend maize cobs downward to shed late rains and deter bird attack.</li><li>Dry harvested grains on raised platforms or clean sheets, never directly on bare wet soil.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Main maize harvest underway; transport dry cobs to secure storage to avoid field theft. · Soybean pod maturity reaches 90%; harvest early morning to avoid pod shatter losses. · Cooler temperatures arriving in high plateaus (Misuku, Viphya); prepare seed potato stores.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>May (Meyi) — Main Harvest &amp; Post-Harvest Handling</h3>
+            <p>Peak national harvest month. Shelling, drying, moisture testing, and commercial marketing.</p>
+            <p><strong>Crops in focus:</strong> Hybrid Maize, Soya, Rice, Cotton, Sunflower</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Dry grain thoroughly until moisture is below 13.5% (use salt-bottle test or moisture meter).</li><li>Treat clean grain with approved grain protectant dust or store in airtight hermetic bags.</li><li>Keep records of total bags harvested, household consumption needs, and marketable surplus.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Cotton picking begins in Shire Valley; sort clean white seed cotton from stained locks. · Central region tobacco auction floors active; assemble certified legume seed stocks. · Rice harvesting in full swing in Karonga and Salima borders.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>June (Juni) — Early Dry Season / Chiwombankhanga</h3>
+            <p>Cool dry winds arrive. Main rainfed harvest completes; winter dimba farming commences.</p>
+            <p><strong>Crops in focus:</strong> Winter Maize (Dimba), Tomato, Cabbage / Rape, Irish Potato, Onion</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Prepare dambo wetlands and irrigated beds for dry-season horticulture and winter maize.</li><li>Fence vegetable gardens against roaming goats and cattle.</li><li>Store agricultural produce off the floor on timber pallets with 50cm wall clearance.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Bvumbwe and Thyolo nursery beds established for cool-season brassicas and tomatoes. · Dedza and Ntcheu winter Irish potato planting in valley bottoms (dambos). · Construct firebreaks around woodlots, orchards, and perennial coffee fields.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>July (Julayi) — Cool Dry Season / Nyengo Yozizira</h3>
+            <p>Coldest month in Malawi. Active irrigation farming in valley bottoms and lakeside schemes.</p>
+            <p><strong>Crops in focus:</strong> Dimba Vegetables, Winter Maize, Onion, Irish Potato, Wheat</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Water dimba crops early morning to reduce cold shock and evening fungal dampness.</li><li>Incorporate organic manure and compost into horticultural beds.</li><li>Scout tomato nursery beds for early signs of red spider mites and blight.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Frost caution in high-elevation pockets (Mulanje, Dedza borders); mulch sensitive seedlings. · High market demand in Lilongwe for fresh tomatoes, cabbages, and onions. · Lakeside irrigation schemes active along Lake Malawi shorelines.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>August (Agasti) — Dry Season / Nyengo Ya Chilimwe Yowuma</h3>
+            <p>Warming weather; peak dry-season vegetable marketing and early land preparation planning.</p>
+            <p><strong>Crops in focus:</strong> Vegetables (Tomato, Onion, Rape), Winter Maize, Cassava cuttings, Fruit orchards</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Maintain irrigation channels, treadle pump seals, and solar pump filters.</li><li>Harvest winter Irish potatoes in Ntcheu and Dedza.</li><li>Review last season&#39;s input costs, crop yields, and financial returns.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Prepare land early in the Lower Shire before intense heat builds up. · High tomato yields arriving from Linthipe and Bwanje valley irrigators. · Misuku hills coffee harvesting, pulping, and wet fermentation.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>September (Seputembala) — Hot Dry Season / Dzuwa ndi Kutentha</h3>
+            <p>Hot, dry conditions. Active field clearing, ridge reforming, and compost distribution.</p>
+            <p><strong>Crops in focus:</strong> Land Preparation, Compost Application, Dimba Harvest, Orchard Management</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Clear fields and align old crop residues along ridge contours; avoid burning residues.</li><li>Distribute well-rotted livestock manure and compost into planting stations.</li><li>Deep-till hardpan layers to improve rainwater infiltration during upcoming rains.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Intense heat in Chikwawa/Nsanje; ensure shade and clean water for all livestock. · Tobacco seedbeds established under grass thatch covers in Lilongwe and Kasungu. · Check terracing and water-catchment structures across Mzimba and Chitipa hills.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>October (Okitobala) — Pre-Season Readiness / Kukonzekera Mbewu</h3>
+            <p>Hottest month in Malawi. Final input procurement, certified seed verification, and ridge completion.</p>
+            <p><strong>Crops in focus:</strong> All rainfed crops (Seed procurement), Tobacco seedlings, Cassava planting sticks</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Finalize all ridge making, box ridging, and planting basin construction.</li><li>Test seed germination (soak 100 seeds in damp cloth for 5 days; &amp;gt;90% should sprout).</li><li>Purchase certified basal fertiliser (23:10:5+6S) and legume inoculants.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Occasional early showers (Chidzimalole) may occur; do not plant on dry soil until effective rain falls. · Ensure all planting ridges are 75cm apart with tied ridges every 2-3 meters. · Sort certified sweet potato vines and disease-free cassava cuttings.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>November (Novembala) — Onset of Main Rains / Chiyambi cha Mvula</h3>
+            <p>Rainy season commences. Planting window opens with first effective rains (&amp;ge;25-30mm).</p>
+            <p><strong>Crops in focus:</strong> Hybrid Maize, Groundnuts, Soya, Pigeon Pea, Sunflower, Sorghum</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Do not plant until rain penetrates the soil at least 25-30 cm deep.</li><li>Plant certified maize, groundnuts, and soybean within 48 hours of effective rainfall.</li><li>Apply basal fertiliser (23:10:5+6S) at planting or within 7 days of crop emergence.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Rains often start first in Southern Highlands; plant immediately as soil reaches field capacity. · Central Plain planting begins; watch soil moisture depth across Lilongwe and Dowa. · Rain onset typically late November to early December; maintain seed readiness.</p>
+          </div>
+        </article>
+        <article class="guide">
+          <div>
+            <h3>December (Disembala) — Full Planting &amp; Early Weeding / Kulima ndi Kusalira</h3>
+            <p>Nationwide planting completion, nursery transplanting for rice and tobacco, and first weeding.</p>
+            <p><strong>Crops in focus:</strong> Maize (germinated), Groundnuts, Soya, Rice (transplanting), Tobacco</p>
+            <ul style="margin:6px 0 8px;padding-left:18px">
+              <li>Complete all late cereal and legume planting by mid-December for optimal yield.</li><li>Conduct first weeding 10-14 days after crop emergence to eliminate early weed competition.</li><li>Inspect seedling roots and leaves for cutworms, grasshoppers, and early armyworm.</li>
+            </ul>
+            <p><strong>Southern / Central / Northern:</strong> Scout for stalk borers in young maize stands; consult local AEDO for approved controls. · Transplant tobacco seedlings into prepared ridges; apply basal compound fertilizer. · Rice seedbed transplanting in Karonga and Nkhotakota wetland paddies.</p>
+          </div>
+        </article>
+      <!-- /SSR:CALENDAR_SUMMARY -->
         </div>
       </section>
 
       <!-- General Notice -->
       <div class="notice" style="margin-top:32px">
-        <strong>Ecological Zone Variance:</strong> Southern Region (Shire Valley/Highlands) typically receives first rains in November; Central Region (Lilongwe Plain) around late November/early December; and Northern Region (Chitipa/Karonga/Mzimba) in December. Calibrate planting windows with live bulletins on the <a href="weather.html" style="font-weight:800;text-decoration:underline">Weather Centre</a>.
+        <strong>Ecological Zone Variance:</strong> Southern Region (Shire Valley/Highlands) typically receives first rains in November; Central Region (Lilongwe Plain) around late November/early December; and Northern Region (Chitipa/Karonga/Mzimba) in December. Calibrate planting windows with live bulletins on the <a href="weather.html" style="font-weight:800;text-decoration:underline">Weather Centre</a> and <a href="crops.html" style="font-weight:800;text-decoration:underline">Crop Library</a>.
       </div>
     </main>
 
@@ -157,7 +383,7 @@
 <footer class="footer">
   <div class="container footer-top-bar">
     <div class="footer-hero-brand">
-      <a class="brand footer-brand" href="../index.html" aria-label="Ulimi wa Malawi home">
+      <a class="brand footer-brand" href="/" aria-label="Ulimi wa Malawi home">
         <span class="brand-mark"><svg class="pro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14C6 14 3 10 3 4c6 0 9 3 9 10Z"/><path d="M12 17c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
         <span>
           <span data-i18n="appTitle">ULIMI WA MALAWI</span>
@@ -241,11 +467,11 @@
     <div class="footer-col">
       <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
       <ul>
-        <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
+        <li><a href="/" data-i18n="footerHome">Poyambira (Home)</a></li>
         <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
         <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
         <li><a href="free-access.html">Free Open Access</a></li>
-        <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
+        <li><a href="/#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
       </ul>
     </div>
   </div>

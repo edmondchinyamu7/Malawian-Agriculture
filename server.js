@@ -271,12 +271,19 @@ app.get(['/admin*', '/pages/admin*'], requireAdminAuth, (req, res, next) => {
   return next();
 });
 
+// Consolidate homepage URL: permanently redirect /index.html to /
+app.get('/index.html', (req, res) => {
+  const queryIdx = req.originalUrl.indexOf('?');
+  const qs = queryIdx >= 0 ? req.originalUrl.slice(queryIdx) : '';
+  return res.redirect(301, `/${qs}`);
+});
+
 // Static files (public directory prioritized; fallback only to explicit public asset directories & root HTML entry points)
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], dotfiles: 'deny' }));
 for (const dir of ['assets', 'css', 'data', 'js', 'partials']) {
   app.use(`/${dir}`, express.static(path.join(__dirname, dir), { dotfiles: 'deny' }));
 }
-app.get(['/', '/index.html', '/login.html', '/modules.html', '/profile.html', '/reset-password.html'], (req, res) => {
+app.get(['/', '/login.html', '/modules.html', '/profile.html', '/reset-password.html'], (req, res) => {
   const target = req.path === '/' ? 'index.html' : req.path.slice(1);
   const publicTarget = path.join(__dirname, 'public', target);
   if (fs.existsSync(publicTarget)) return res.sendFile(publicTarget);

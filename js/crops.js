@@ -50,7 +50,7 @@ export async function loadCropData() {
     renderCrops();
   } catch (err) {
     console.error('Error loading crop data:', err);
-    if (grid) {
+    if (grid && grid.children.length === 0) {
       grid.innerHTML = `<div class="empty">Unable to load the crop library right now. Please refresh the page or check your connection.</div>`;
     }
   }
@@ -149,7 +149,7 @@ export function renderCrops() {
     const harvestLabel = lang === 'ny' ? 'Kukolola:' : 'Harvest:';
     const cropSvg = getIconSvg(pickCropIconName(c.group, c.id), 'pro-icon');
     const cropImage = cropImages[c.id]
-      ? `<img class="crop-photo" src="${cropImages[c.id]}" alt="${escapeHtml(c.en)} crop in a Malawi farming setting" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">`
+      ? `<img class="crop-photo" src="${cropImages[c.id]}" alt="${escapeHtml(c.en)} crop in a Malawi farming setting" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px">`
       : `<div class="crop-emoji">${cropSvg}</div>`;
 
     return `
