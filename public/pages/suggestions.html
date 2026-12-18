@@ -4,8 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092d22">
-  <title>Send a Suggestion | Ulimi wa Malawi</title>
-  <meta name="description" content="Share an idea to improve Ulimi wa Malawi for farmers across Malawi.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://malawian-agriculture.vercel.app/pages/suggestions.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <title>Farmer Suggestions &amp; Feedback | Ulimi wa Malawi</title>
+  <meta name="keywords" content="Ulimi wa Malawi suggestions, farmer feedback Malawi, report farming tool issue, Malawi agriculture community input">
+  <meta name="description" content="Share farming feedback, report website issues, or suggest new crop guides, market prices, and Chichewa tools for Ulimi wa Malawi across Malawi.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ulimi wa Malawi">
+  <meta property="og:locale" content="en_MW">
+  <meta property="og:locale:alternate" content="ny_MW">
+  <meta property="og:title" content="Farmer Suggestions &amp; Feedback | Ulimi wa Malawi">
+  <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/suggestions.html">
+  <meta property="og:description" content="Share farming feedback, report website issues, or suggest new crop guides, market prices, and Chichewa tools for Ulimi wa Malawi across Malawi.">
+  <meta property="og:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Farmer Suggestions and Feedback on Ulimi wa Malawi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Farmer Suggestions &amp; Feedback | Ulimi wa Malawi">
+  <meta name="twitter:description" content="Submit suggestions for Malawi crop guides, market prices, weather tools, and Chichewa learning modules.">
+  <meta name="twitter:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta name="twitter:image:alt" content="Farmer Suggestions and Feedback on Ulimi wa Malawi">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Farmer Suggestions & Feedback | Ulimi wa Malawi",
+        "url": "https://malawian-agriculture.vercel.app/pages/suggestions.html",
+        "description": "Share farming feedback, report website issues, or suggest new crop guides, market prices, and Chichewa tools for Ulimi wa Malawi across Malawi.",
+        "isPartOf": {"@type": "WebSite", "name": "Ulimi wa Malawi", "url": "https://malawian-agriculture.vercel.app/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://malawian-agriculture.vercel.app/"},
+          {"@type": "ListItem", "position": 2, "name": "Farmer Suggestions", "item": "https://malawian-agriculture.vercel.app/pages/suggestions.html"}
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
@@ -34,11 +75,11 @@
     @media(max-width:620px){.suggestions-page{padding:24px 12px 60px}.suggestions-hero,.suggestions-card{padding:20px}.suggestion-form-grid{grid-template-columns:1fr}}
   </style>
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px">
-      <a class="brand" href="../index.html"><span class="brand-mark">🌱</span><span>ULIMI WA MALAWI<small>FARMER SUGGESTIONS</small></span></a>
-      <nav style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="../index.html">Home</a><a href="../profile.html">Farmer dashboard</a><a href="../login.html">Sign in</a></nav>
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🌱</span><span>ULIMI WA MALAWI<small>FARMER SUGGESTIONS</small></span></a>
+      <nav aria-label="Main navigation" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="../index.html">Home</a><a href="../modules.html">All Modules</a><a href="crops.html">Crops</a><a href="market-centre.html">Markets</a><a href="../profile.html">Farmer dashboard</a><a href="../login.html">Sign in</a></nav>
     </div>
   </header>
   <main class="suggestions-page">
@@ -62,7 +103,24 @@
         <p class="suggestion-muted">Sign in to view your suggestions.</p>
       </div>
     </section>
+    <section class="suggestions-card suggestion-history" aria-labelledby="suggestionGuideTitle">
+      <h2 id="suggestionGuideTitle">What Feedback Helps Malawian Farmers Most</h2>
+      <p>Tell us which Malawi districts, markets, or farming topics need deeper coverage—such as Chichewa translations, local <a href="crops.html">crop guides</a>, seasonal <a href="weather.html">district weather alerts</a>, verified <a href="market-centre.html">commodity price listings</a>, or <a href="pest-disease.html">pest &amp; disease scouting checklists</a>.</p>
+    </section>
   </main>
+  <footer class="footer">
+    <div class="container footer-subline">
+      <span>© 2026 <strong>Ulimi wa Malawi</strong>. Free farming support across Malawi.</span>
+      <div class="footer-sub-links">
+        <a href="../index.html">Home</a>
+        <a href="../modules.html">All Modules</a>
+        <a href="free-access.html">Free Access</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status"></div>
   <script type="module" src="../js/main.js"></script>
   <script type="module" src="../js/farmer-suggestions.js"></script>

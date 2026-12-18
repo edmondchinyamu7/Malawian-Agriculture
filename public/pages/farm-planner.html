@@ -3,14 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://malawian-agriculture.vercel.app/pages/farm-planner.html">
-<meta name="theme-color" content="#092d22">
-  <meta name="description" content="Malawi Farm Planning Tools: seasonal crop budgeting, seed requirement calculations, expected harvest windows, and yield benchmarks.">
-  <meta property="og:title" content="Farm Planning Tools | Ulimi wa Malawi">
-    <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/farm-planner.html">
-<meta property="og:description" content="Plan seed inputs, estimate yields, and save seasonal production budgets to your farmer dashboard.">
-  <title>Farm Planner | Ulimi wa Malawi</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <meta name="theme-color" content="#092d22">
+  <meta name="keywords" content="Malawi farm planner, seasonal farm budget MWK, seed rate calculator Malawi, Malawi crop yield benchmarks, farm planning tool">
+  <meta name="description" content="Free Malawi Farm Planner: estimate seasonal crop budgets in MWK, compute certified seed rates, compare smallholder yield benchmarks, and save your field plan.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ulimi wa Malawi">
+  <meta property="og:locale" content="en_MW">
+  <meta property="og:locale:alternate" content="ny_MW">
+  <meta property="og:title" content="Malawi Farm Planner &amp; Seasonal Budget Tool | Ulimi wa Malawi">
+  <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/farm-planner.html">
+  <meta property="og:description" content="Plan seed inputs, MWK crop budgets, planting dates, and expected harvests with Malawi smallholder yield benchmarks.">
+  <meta property="og:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Malawi Farm Planning and Budget Estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Malawi Farm Planner &amp; Seasonal Budget Tool | Ulimi wa Malawi">
+  <meta name="twitter:description" content="Build seasonal farm budgets in MWK, calculate seed rates, and review Malawi yield benchmarks.">
+  <meta name="twitter:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta name="twitter:image:alt" content="Malawi Farm Planning and Budget Estimator">
+  <title>Malawi Farm Planner &amp; Budget Estimator | Ulimi wa Malawi</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Malawi Farm Planning & Seasonal Budget Estimator",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "url": "https://malawian-agriculture.vercel.app/pages/farm-planner.html",
+        "isAccessibleForFree": true,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MWK"},
+        "description": "Free farm planning and seed calculation tool for Malawian farmers covering MWK budgets and seasonal harvest benchmarks."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://malawian-agriculture.vercel.app/"},
+          {"@type": "ListItem", "position": 2, "name": "Farm Planner", "item": "https://malawian-agriculture.vercel.app/pages/farm-planner.html"}
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -29,6 +68,8 @@
       <nav class="nav" id="nav">
         <a href="../index.html" data-i18n="navHome">Poyambira</a>
         <a href="crops.html" data-i18n="navCrops">Mbewu za m'Malawi</a>
+        <a href="livestock.html" data-i18n="navLivestock">Livestock</a>
+        <a href="fisheries.html" data-i18n="navFisheries">Fisheries</a>
         <a href="crop-calendar.html" data-i18n="navCalendar">Kalendala ya ulimi</a>
         <a href="../modules.html" data-i18n="navModules">Mitu yonse</a>
         
@@ -63,6 +104,8 @@
       </div>
 
       <!-- Seasonal Farm Plan & Budget Builder -->
+      <section aria-labelledby="farm-planning-tools">
+        <h2 id="farm-planning-tools" style="margin:0 0 14px;color:var(--forest);font-size:20px">Seasonal Crop Planning &amp; Seed Calculators</h2>
       <div class="admin-card">
         <h3>Seasonal Farm Plan Builder</h3>
         <p>Create a complete field plan for the upcoming season. Your active plan saves locally so you can review it on your Farmer Dashboard.</p>
@@ -165,10 +208,11 @@
 
         <div id="seedResults" hidden></div>
       </div>
+      </section>
 
       <!-- Yield Potential Benchmarks -->
-      <div class="market-dashboard" style="margin-top:28px">
-        <h3>Realistic Smallholder Yield Estimations (Malawi Benchmarks)</h3>
+      <section class="market-dashboard" style="margin-top:28px" aria-labelledby="yield-benchmarks-heading">
+        <h2 id="yield-benchmarks-heading" style="margin:0 0 8px;color:var(--forest);font-size:20px">Realistic Smallholder Yield Estimations (Malawi Benchmarks)</h2>
         <p style="font-size:13px;color:var(--muted);margin:0 0 16px">Expected harvest yields under standard good agronomic practices (GAP) with timely weeding and recommended fertiliser/manure application.</p>
 
         <div class="market-table-wrap">
@@ -215,7 +259,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -238,7 +282,7 @@
 
       <div class="container footer-grid">
         <div class="footer-col">
-          <h4 data-i18n="footerFarming">Mbewu &amp; Ulimi</h4>
+          <h3 data-i18n="footerFarming">Mbewu &amp; Ulimi</h3>
           <ul>
             <li><a href="crop-calendar.html" data-i18n="footerCalendar">Kalendala ya ulimi</a></li>
             <li><a href="crops.html" data-i18n="footerCrops">Mbewu za m'Malawi</a></li>
@@ -248,7 +292,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h4>
+          <h3 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h3>
           <ul>
             <li><a href="market-centre.html" data-i18n="footerMarket">Mitengo pamsika</a></li>
             <li><a href="weather.html" data-i18n="footerWeather">Zanyengo za m'madera</a></li>
@@ -258,22 +302,21 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerPlatform">Zipangizo za Mlimi</h4>
+          <h3 data-i18n="footerPlatform">Zipangizo za Mlimi</h3>
           <ul>
             <li><a href="fertiliser-calculator.html" data-i18n="navFertiliser">Cholowera feteleza</a></li>
             <li><a href="farm-planner.html" data-i18n="navFarmPlanner">Dongosolo la munda</a></li>
-            <li></li>
             <li><a href="farmer-community.html" data-i18n="navCommunity">Gulu la alimi</a></li>
             <li><a href="learning-centre.html" data-i18n="navLearning">Malo ophunzirira</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h4>
+          <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
           <ul>
             <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
             <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
-            <li><a href="../login.html" data-i18n="footerFarmerLogin">Akaunti ya mlimi (Lowani)</a></li>
-            <li><a href="admin.html" data-i18n="footerAdmin">Uyang'anire wa msika</a></li>
+            <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
+            <li><a href="free-access.html">Free Open Access</a></li>
             <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
           </ul>
         </div>

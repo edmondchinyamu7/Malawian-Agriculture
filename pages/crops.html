@@ -3,14 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://malawian-agriculture.vercel.app/pages/crops.html">
-<meta name="theme-color" content="#092d22">
-  <meta name="description" content="Laibulale yonse ya mbewu za m'Malawi yokhala ndi malangizo a kalimidwe, mtundu wa nthaka, feteleza ndi tizilombo.">
-  <meta property="og:title" content="Mbewu za m'Malawi | Ulimi wa Malawi">
-    <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/crops.html">
-<meta property="og:description" content="Malangizo a kalimidwe ka chimanga, mtedza, soya, mpunga, chinangwa, mbatata, tomato, nandolo ndi mbewu zina.">
-  <title>Mbewu za m'Malawi | Ulimi wa Malawi</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <meta name="theme-color" content="#092d22">
+  <meta name="keywords" content="Malawi crops, maize farming Malawi, groundnuts Malawi, soybean, rice, cassava, pigeon peas, tobacco, mbewu za m'Malawi">
+  <meta name="description" content="Complete Malawi crop farming guide for 18 crops: maize, groundnuts, soya, rice, cassava, beans, and vegetables with spacing, fertiliser, and storage.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ulimi wa Malawi">
+  <meta property="og:locale" content="ny_MW">
+  <meta property="og:locale:alternate" content="en_MW">
+  <meta property="og:title" content="Malawi Crop Farming Library (18 Crops) | Ulimi wa Malawi">
+  <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/crops.html">
+  <meta property="og:description" content="Step-by-step farming guides for maize, groundnuts, soybean, rice, cassava, sweet potato, pigeon peas, and horticulture in Malawi.">
+  <meta property="og:image" content="https://malawian-agriculture.vercel.app/assets/images/crop_maize.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="896">
+  <meta property="og:image:alt" content="Maize crop field in Malawi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Malawi Crop Farming Library (18 Crops) | Ulimi wa Malawi">
+  <meta name="twitter:description" content="Step-by-step farming guides for 18 major crops grown across Malawi districts.">
+  <meta name="twitter:image" content="https://malawian-agriculture.vercel.app/assets/images/crop_maize.jpg">
+  <meta name="twitter:image:alt" content="Maize crop field in Malawi">
+  <title>Malawi Crop Library: 18 Crop Guides | Ulimi wa Malawi</title>
+  <link rel="preload" as="image" href="../assets/images/crop_maize.jpg" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Malawi Crop Farming Library | Ulimi wa Malawi",
+        "url": "https://malawian-agriculture.vercel.app/pages/crops.html",
+        "description": "Bilingual Chichewa and English agronomic library covering 18 food, legume, root, and cash crops grown across Malawi.",
+        "inLanguage": ["ny", "en"],
+        "isPartOf": {"@id": "https://malawian-agriculture.vercel.app/#website"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://malawian-agriculture.vercel.app/"},
+          {"@type": "ListItem", "position": 2, "name": "Malawi Crop Library", "item": "https://malawian-agriculture.vercel.app/pages/crops.html"}
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="../css/style.css">
@@ -62,7 +100,7 @@
     <main class="main container">
       <!-- Real Agricultural Photography Banner -->
       <div class="page-photo-banner">
-        <img src="../assets/images/crop_maize.jpg" alt="Munda wa chimanga ku Malawi" loading="eager" referrerpolicy="no-referrer">
+        <img src="../assets/images/crop_maize.jpg" alt="Munda wa chimanga ku Malawi" width="1200" height="896" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
         <div class="page-photo-overlay">
           <h1>Mbewu za m'Malawi • Malawi Crop Library</h1>
           <p>Malangizo a kalimidwe katsatanetsatane, nthaka yoyenera, feteleza wa pansi ndi wa pamwamba, ndi zokolola za mbewu zosiyanasiyana m'Malawi.</p>
@@ -91,6 +129,17 @@
 
       <!-- Crops Grid (Rendered in Rich Cards) -->
       <div class="crop-grid" id="cropGrid"></div>
+
+      <section class="admin-card" style="margin-top:32px" aria-labelledby="malawi-crop-groups">
+        <h2 id="malawi-crop-groups">Key Crop Groups Grown Across Malawi</h2>
+        <p>Our open crop directory supports farmers in Lilongwe, Kasungu, Mzimba, Dedza, Salima, Zomba, Thyolo, Blantyre, Karonga, and Chikwawa with planting intervals, ridge spacing, fertiliser blends, and post-harvest care:</p>
+        <div class="guides" style="margin-top:16px">
+          <article class="guide"><div><h3>Cereals &amp; Staple Grains</h3><p><strong>Maize (Chimanga), Rice (Mpunga), Sorghum (Mapira), and Millet (Mchewere):</strong> Core food security crops adapted from lakeshore plains like Karonga and Salima to upland plateaus and drought-prone Lower Shire valleys.</p></div></article>
+          <article class="guide"><div><h3>Legumes &amp; Soil-Building Rotations</h3><p><strong>Groundnuts (Mtedza), Soybean (Soya), Common Beans (Nyemba), and Pigeon Peas (Nandolo):</strong> Nitrogen-fixing legumes vital for crop rotation, household nutrition, and agro-processing income.</p></div></article>
+          <article class="guide"><div><h3>Root Crops &amp; Horticulture</h3><p><strong>Cassava (Chinangwa), Sweet Potato (Mbatata), Irish Potato, Tomato, and Brassicas:</strong> Year-round rainfed and winter Dimba irrigation crops suited for Dedza, Ntcheu, Thyolo, and peri-urban markets.</p></div></article>
+          <article class="guide"><div><h3>Cash &amp; Oilseed Crops</h3><p><strong>Cotton (Thonje), Sunflower (Mpendadzuwa), Burley Tobacco (Fodya), Tea (Tiyi), and Arabica Coffee:</strong> High-value commercial enterprises linked with <a href="fertiliser-calculator.html">fertiliser dosing</a> and <a href="market-centre.html">Malawi market prices</a>.</p></div></article>
+        </div>
+      </section>
 
       <div class="notice" style="margin-top:36px" data-i18n="cropAdviceNote">
         <strong>Chidziwitso pa mbewu:</strong> Malangizowa ndi othandiza poyambira kuphunzira. Kusankha mtundu wa mbewu, nthawi yobzala, mipata, ndi feteleza (monga 23:10:5+6S ndi Urea) zimatengera boma, nthaka, ndi mvula. Tsimikizirani ndi mlangizi wazaulimi wa m'dera lanu (AEDO) kapena ku ADD.
@@ -152,7 +201,7 @@
 
   <div class="container footer-grid">
     <div class="footer-col">
-      <h4 data-i18n="footerFarming">Mbewu &amp; Ulimi</h4>
+      <h3 data-i18n="footerFarming">Mbewu &amp; Ulimi</h3>
       <ul>
         <li><a href="crop-calendar.html" data-i18n="footerCalendar">Kalendala ya ulimi</a></li>
         <li><a href="crops.html" data-i18n="footerCrops">Mbewu za m'Malawi</a></li>
@@ -163,7 +212,7 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h4>
+      <h3 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h3>
       <ul>
         <li><a href="market-centre.html" data-i18n="footerMarket">Mitengo pamsika</a></li>
         <li><a href="weather.html" data-i18n="footerWeather">Zanyengo za m'madera</a></li>
@@ -174,7 +223,7 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerPlatform">Zipangizo za Mlimi</h4>
+      <h3 data-i18n="footerPlatform">Zipangizo za Mlimi</h3>
       <ul>
         <li><a href="fertiliser-calculator.html" data-i18n="navFertiliser">Cholowera feteleza</a></li>
         <li><a href="farm-planner.html" data-i18n="navFarmPlanner">Dongosolo la munda</a></li>
@@ -184,12 +233,13 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h4>
+      <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
       <ul>
         <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
         <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
-        <li><a href="../login.html" data-i18n="footerFarmerLogin">Akaunti ya mlimi (Lowani)</a></li>
-        <li><a href="admin.html" data-i18n="footerAdmin">Uyang'anire wa msika</a></li>
+        <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
+        <li><a href="free-access.html">Free Open Access</a></li>
+        <li><a href="suggestions.html">Farmer Suggestions</a></li>
         <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
       </ul>
     </div>

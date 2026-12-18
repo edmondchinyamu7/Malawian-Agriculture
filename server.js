@@ -72,6 +72,11 @@ app.use((req, res, next) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
+  } else if (/\.(?:webp|jpg|jpeg|png|svg|ico)$/i.test(req.path)) {
+    res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
+  }
+  if (/^\/(?:api\/|admin|pages\/admin|profile(?:\.html)?$|reset-password(?:\.html)?$)/i.test(req.path)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   }
   next();
 });
@@ -313,12 +318,17 @@ app.get('/:page', (req, res, next) => {
   next();
 });
 
-// Catch-all route
+// Catch-all route — return true HTTP 404 (avoid Soft 404s)
 app.get('*', (req, res) => {
   if (path.extname(req.path)) {
     return res.status(404).type('text/plain').send('Requested file was not found.');
   }
-  return res.sendFile(path.join(__dirname, 'index.html'));
+  const public404 = path.join(__dirname, 'public', '404.html');
+  const root404 = path.join(__dirname, '404.html');
+  res.setHeader('X-Robots-Tag', 'noindex, follow');
+  if (fs.existsSync(public404)) return res.status(404).sendFile(public404);
+  if (fs.existsSync(root404)) return res.status(404).sendFile(root404);
+  return res.status(404).type('text/plain').send('Page not found.');
 });
 
 // Export app for Vercel Serverless Function & test runners

@@ -718,6 +718,7 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.footer-col h3,
 .footer-col h4 {
   margin: 0 0 16px;
   text-transform: uppercase;

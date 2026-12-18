@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Private account and administration areas
+# Private account, administration, API, and internal artifact areas
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -9,5 +9,6 @@ Disallow: /admin-finance
 Disallow: /admin-finance/
 Disallow: /pages/admin
 Disallow: /pages/admin/
+Disallow: /assets/aistudio/
 
 Sitemap: https://malawian-agriculture.vercel.app/sitemap.xml

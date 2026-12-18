@@ -3,14 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://malawian-agriculture.vercel.app/pages/weather.html">
-<meta name="theme-color" content="#092d22">
-  <meta name="description" content="Live Malawi weather conditions and 7-day agricultural forecasts for farm planning.">
-  <meta property="og:title" content="Malawi Weather Centre | Ulimi wa Malawi">
-    <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/weather.html">
-<meta property="og:description" content="Check live weather, 7-day forecasts, rainfall chances, and agricultural field advisories for 12 Malawi locations.">
-  <title>Weather Centre | Ulimi wa Malawi</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <meta name="theme-color" content="#092d22">
+  <meta name="keywords" content="Malawi weather farmers, Lilongwe weather forecast, Blantyre weather, Mzuzu rainfall, agro-meteorology Malawi, planting rain Malawi">
+  <meta name="description" content="7-day agricultural weather forecasts and live conditions for 12 Malawi districts including Lilongwe, Blantyre, Mzuzu, Kasungu, Zomba, and Salima.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ulimi wa Malawi">
+  <meta property="og:locale" content="en_MW">
+  <meta property="og:locale:alternate" content="ny_MW">
+  <meta property="og:title" content="Malawi Agricultural Weather Forecasts | Ulimi wa Malawi">
+  <meta property="og:url" content="https://malawian-agriculture.vercel.app/pages/weather.html">
+  <meta property="og:description" content="Check live weather, 7-day forecasts, rainfall chances, and field planning advisories for 12 Malawi farming districts.">
+  <meta property="og:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ulimi wa Malawi agricultural weather forecasts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Malawi Agricultural Weather Forecasts | Ulimi wa Malawi">
+  <meta name="twitter:description" content="7-day agricultural weather forecasts and field advisories across 12 Malawi districts.">
+  <meta name="twitter:image" content="https://malawian-agriculture.vercel.app/assets/images/og-ulimi-wa-malawi.jpg">
+  <meta name="twitter:image:alt" content="Ulimi wa Malawi agricultural weather forecasts">
+  <title>Malawi Weather Forecasts for Farmers | Ulimi wa Malawi</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Malawi Weather & Climate Centre | Ulimi wa Malawi",
+        "url": "https://malawian-agriculture.vercel.app/pages/weather.html",
+        "description": "Live weather observations and 7-day agricultural forecasts for 12 farming districts in Malawi.",
+        "inLanguage": ["en", "ny"],
+        "isPartOf": {"@id": "https://malawian-agriculture.vercel.app/#website"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://malawian-agriculture.vercel.app/"},
+          {"@type": "ListItem", "position": 2, "name": "Weather Centre", "item": "https://malawian-agriculture.vercel.app/pages/weather.html"}
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="../css/style.css">
@@ -29,6 +66,7 @@
             <nav class="nav" id="nav">
         <a href="../index.html" data-i18n="navHome">Poyambira</a>
         <a href="crops.html" data-i18n="navCrops">Mbewu za m'Malawi</a>
+        <a href="livestock.html" data-i18n="navLivestock">Livestock</a>
         <a href="crop-calendar.html" data-i18n="navCalendar">Kalendala ya ulimi</a>
         <a href="../modules.html" data-i18n="navModules">Mitu yonse</a>
         <a href="../login.html" class="mobile-account-link" data-i18n="navLogin">Lowani / Lembetsani</a>
@@ -92,7 +130,7 @@
         <div id="weatherResults" hidden>
           <div class="weather-current" id="weatherCurrent"></div>
           <div class="forecast-heading">
-            <h3>7-day outlook</h3>
+            <h2>7-day outlook</h2>
             <span>Daily agricultural forecast</span>
           </div>
           <div class="forecast-grid" id="forecastGrid"></div>
@@ -102,6 +140,11 @@
           </p>
         </div>
       </div>
+
+      <section class="admin-card" style="margin-top:28px" aria-labelledby="malawi-weather-districts">
+        <h2 id="malawi-weather-districts">Agro-Meteorological Coverage Across Malawi</h2>
+        <p>Select any of 12 monitored hubs — <strong>Lilongwe, Blantyre, Mzuzu, Zomba, Kasungu, Mangochi, Salima, Dedza, Karonga, Nsanje, Chitipa, and Balaka</strong> — to plan planting after effective rainfall, time <a href="fertiliser-calculator.html">fertiliser top-dressing</a> when topsoil is moist, schedule <a href="irrigation.html">supplemental irrigation</a>, and plan grain drying windows.</p>
+      </section>
     </main>
 
     <!-- Global Footer -->
@@ -159,7 +202,7 @@
 
   <div class="container footer-grid">
     <div class="footer-col">
-      <h4 data-i18n="footerFarming">Mbewu &amp; Ulimi</h4>
+      <h3 data-i18n="footerFarming">Mbewu &amp; Ulimi</h3>
       <ul>
         <li><a href="crop-calendar.html" data-i18n="footerCalendar">Kalendala ya ulimi</a></li>
         <li><a href="crops.html" data-i18n="footerCrops">Mbewu za m'Malawi</a></li>
@@ -170,7 +213,7 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h4>
+      <h3 data-i18n="footerMarketHeading">Msika &amp; Zanyengo</h3>
       <ul>
         <li><a href="market-centre.html" data-i18n="footerMarket">Mitengo pamsika</a></li>
         <li><a href="weather.html" data-i18n="footerWeather">Zanyengo za m'madera</a></li>
@@ -181,7 +224,7 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerPlatform">Zipangizo za Mlimi</h4>
+      <h3 data-i18n="footerPlatform">Zipangizo za Mlimi</h3>
       <ul>
         <li><a href="fertiliser-calculator.html" data-i18n="navFertiliser">Cholowera feteleza</a></li>
         <li><a href="farm-planner.html" data-i18n="navFarmPlanner">Dongosolo la munda</a></li>
@@ -191,12 +234,13 @@
     </div>
 
     <div class="footer-col">
-      <h4 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h4>
+      <h3 data-i18n="footerDiscover">Pulatifomu &amp; Thandizo</h3>
       <ul>
         <li><a href="../index.html" data-i18n="footerHome">Poyambira (Home)</a></li>
         <li><a href="../modules.html" data-i18n="footerAllModules">Mitu yonse ya ulimi</a></li>
-        <li><a href="../login.html" data-i18n="footerFarmerLogin">Akaunti ya mlimi (Lowani)</a></li>
-        <li><a href="admin.html" data-i18n="footerAdmin">Uyang'anire wa msika</a></li>
+        <li><a href="assistant.html" data-i18n="navAssistant">Mlangizi wa Ulimi</a></li>
+        <li><a href="free-access.html">Free Open Access</a></li>
+        <li><a href="suggestions.html">Farmer Suggestions</a></li>
         <li><a href="../index.html#support" data-i18n="footerSupport">Thandizo la alimi</a></li>
       </ul>
     </div>

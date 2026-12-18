@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
 const isProtectedAdminPage = fileName => /^admin(?:-[a-z0-9-]+)?\.html$/i.test(fileName);
-const ROOT_HTML_FILES = ['index.html', 'login.html', 'modules.html', 'profile.html', 'reset-password.html'];
+const ROOT_HTML_FILES = ['index.html', 'login.html', 'modules.html', 'profile.html', 'reset-password.html', '404.html'];
 const SYNC_DIRS = ['assets', 'css', 'data', 'js', 'partials'];
 const UNSAFE_PUBLIC_PATHS = [
   'admin-login.html',
@@ -76,8 +76,8 @@ if (fs.existsSync(pagesSrc)) {
   }
 }
 
-// Copy search-engine discovery files into the deployed public directory.
-for (const file of ['robots.txt', 'sitemap.xml']) {
+// Copy search-engine discovery and icon files into the deployed public directory.
+for (const file of ['robots.txt', 'sitemap.xml', 'favicon.svg']) {
   const src = path.join(ROOT, file);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(PUBLIC, file));
