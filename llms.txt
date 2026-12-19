@@ -45,8 +45,7 @@ Ulimi wa Malawi is a public agricultural information platform for smallholder fa
 
 ## Developer resources
 
-- [Mlangizi wa Ulimi API guide](https://malawian-agriculture.vercel.app/api-guide.html): same-origin assistant endpoint, request and response formats, limits and safety guidance.
-- [OpenAPI specification](https://malawian-agriculture.vercel.app/openapi.json): machine-readable API contract for the assistant endpoint.
+- [OpenAPI specification](https://malawian-agriculture.vercel.app/openapi.json): machine-readable API contract for the Mlangizi wa Ulimi assistant endpoint.
 
 ## Discovery
 
