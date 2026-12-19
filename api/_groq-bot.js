@@ -162,7 +162,7 @@ function buildSystemInstruction(lang) {
     'Treat supplied data as potentially incomplete or outdated. If it does not answer the question, say what is missing and suggest the relevant platform page or an AEDO rather than guessing.',
     'For pesticide, veterinary medicine or site-specific fertiliser decisions, provide cautious general education only. Do not diagnose from text alone. For urgent animal-health or serious crop-loss concerns, recommend prompt help from a qualified local professional.',
     'When useful, link to one or two relevant Ulimi wa Malawi pages using their exact paths. Be respectful, practical and concise; use simple headings and bullets. Do not output raw HTML.'
-  ].join('\\n');
+  ].join('\n');
 }
 function normalizeHistory(raw) {
   if (!Array.isArray(raw)) return [];
