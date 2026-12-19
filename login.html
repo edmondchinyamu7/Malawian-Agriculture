@@ -478,6 +478,11 @@
         $('forgotPasswordBtn').textContent = (lang === 'en') ? 'Forgot password?' : 'Mwaiwala mawu achinsinsi?';
         $('forgotPasswordBtn').hidden = (mode !== 'login');
       }
+      if ($('emailLinkBtn')) {
+        $('emailLinkBtn').textContent = (lang === 'en')
+          ? 'Send me a sign-in link by email'
+          : 'Nditumizireni ulalo wolowera kudzera mu imelo';
+      }
       if (mode === 'forgot') {
         $('heading').textContent = (lang === 'en') ? 'Reset your password' : 'Bwezeretsani mawu achinsinsi';
         $('intro').textContent = (lang === 'en')
@@ -652,12 +657,19 @@
       button.disabled = true;
       const oldText = button.textContent;
       button.textContent = lang === 'en' ? 'Sending secure link…' : 'Tikutumiza ulalo…';
+      const emailRedirect = new URL('/login.html', window.location.origin);
+      emailRedirect.searchParams.set('email_link', '1');
+      const wantsAdminLink = urlParams.get('admin') === 'true' || (urlParams.get('redirect') || '').includes('admin');
+      if (wantsAdminLink) {
+        emailRedirect.searchParams.set('admin', 'true');
+        emailRedirect.searchParams.set('redirect', getSafeAdminRedirect());
+      }
       try {
         const { error } = await supabase.auth.signInWithOtp({
           email,
           options: {
             shouldCreateUser: false,
-            emailRedirectTo: window.location.origin + '/login.html?email_link=1'
+            emailRedirectTo: emailRedirect.toString()
           }
         });
         if (error) throw error;
