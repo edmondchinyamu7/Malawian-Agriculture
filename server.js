@@ -19,7 +19,7 @@ import {
 import {
   handleWebBotChat,
   handleWebBotStatus
-} from './api/_bot.js';
+} from './api/_groq-bot.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
