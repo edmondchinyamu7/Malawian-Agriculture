@@ -121,3 +121,15 @@ All public tools, learning guides, the agricultural assistant, and community res
 - Farmer registration and login remain available for personal accounts and saved work.
 - Administrator access and Supabase Row Level Security remain separate from public agricultural access.
 - Legacy subscription and finance records are retained for historical administration; they are not deleted as part of the free-access change.
+
+
+## Mlangizi wa Ulimi AI provider
+
+The public agricultural assistant is served through the server-side `/api/bot` endpoint and uses Groq chat completions. The browser never receives the provider key.
+
+Configure these environment variables in the deployment platform:
+
+- `GROQ_API_KEY` — required secret; add it to Vercel Production and Preview environments as appropriate.
+- `GROQ_MODEL` — optional model override. The default is `openai/gpt-oss-120b`.
+
+Never commit API keys, place them in browser JavaScript, or expose them in public repository files. After setting or changing environment variables, redeploy the relevant Vercel environment. Local development may use an untracked `.env` file.
