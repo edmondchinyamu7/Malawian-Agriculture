@@ -6,18 +6,23 @@
     "scientificName": "Spodoptera frugiperda",
     "type": "pest",
     "severity": "Critical",
-    "affectedCrops": ["Maize", "Sorghum", "Rice", "Pasture grasses"],
+    "affectedCrops": [
+      "Maize",
+      "Sorghum",
+      "Rice",
+      "Pasture grasses"
+    ],
     "symptoms": "Ragged holes in whorl leaves (window pane effect), extensive moist yellowish-brown sawdust-like frass inside the plant funnel, severed growing points (dead hearts), and cobs chewed at tip.",
     "prevention": [
-      "Plant early with the first effective rains to escape peak moth populations.",
-      "Intercrop maize with desmodium or beans (Push-Pull technique) to repel moths and attract natural predators.",
-      "Scout fields weekly starting 7 days after emergence; inspect 20 plants in 5 separate field locations in a 'W' pattern.",
-      "Place handfuls of dry fine sand or wood ash into whorls to physically abrade and suffocate young larvae."
+      "Plant at the locally recommended time after effective rains and maintain a healthy, even crop stand.",
+      "Scout the field regularly from early crop growth. Check the central whorl and look for ragged leaf holes, window-pane damage and caterpillar droppings.",
+      "Where locally suitable and supported by extension advice, use a Push-Pull system: Desmodium is intercropped between maize rows and a suitable trap grass such as Brachiaria or Napier is planted around the field.",
+      "Encourage natural enemies and maintain good field hygiene without destroying beneficial organisms."
     ],
     "control": [
-      "Handpick and crush egg masses and caterpillars in smallholder plots.",
-      "Apply biopesticides like neem seed kernel extract (NSKE) or Bacillus thuringiensis (Bt) early morning or evening when caterpillars feed.",
-      "Where threshold exceeds 20% infested whorls, apply approved synthetic insecticides registered in Malawi (e.g. Chlorantraniliprole / Emamectin benzoate) directing the spray specifically into the whorl funnel."
+      "In a small plot, remove and destroy egg masses or young caterpillars when this can be done safely without damaging the crop.",
+      "Ask an Agricultural Extension Development Officer (AEDO) to confirm the pest and advise whether control is needed.",
+      "If a pesticide is recommended, use only a product currently registered for the crop and pest in Malawi, follow its label and safety instructions, and observe the stated waiting period before harvest. Do not guess a product or dose."
     ],
     "safeHandling": "Wear protective gear (gloves, goggles, long sleeves). Spray early in the morning when wind is low. Strictly observe pre-harvest intervals (PHI)."
   },
@@ -28,7 +33,11 @@
     "scientificName": "Busseola fusca / Chilo partellus",
     "type": "pest",
     "severity": "High",
-    "affectedCrops": ["Maize", "Sorghum", "Millet"],
+    "affectedCrops": [
+      "Maize",
+      "Sorghum",
+      "Millet"
+    ],
     "symptoms": "Pinholes in young leaves, internal stalk tunneling causing stunted growth, premature lodging (falling over), and drying of central shoot (dead heart).",
     "prevention": [
       "Destroy and burn or compost dry crop residues after harvest to kill overwintering diapausing pupae in old stalks.",
@@ -48,7 +57,9 @@
     "scientificName": "Groundnut rosette assistor virus (GRAV)",
     "type": "disease",
     "severity": "Critical",
-    "affectedCrops": ["Groundnuts"],
+    "affectedCrops": [
+      "Groundnuts"
+    ],
     "symptoms": "Severe plant stunting, shortened internodes creating a bushy compact rosette appearance, intense leaf yellowing (chlorosis), leaf distortion, and total absence of pods or shriveled empty shells.",
     "prevention": [
       "Plant early immediately after the first soaking rain; early dense canopies deter the aphid vector (Aphis craccivora).",
@@ -68,7 +79,9 @@
     "scientificName": "African cassava mosaic virus (ACMV)",
     "type": "disease",
     "severity": "Critical",
-    "affectedCrops": ["Cassava"],
+    "affectedCrops": [
+      "Cassava"
+    ],
     "symptoms": "Pronounced yellow-green mosaic mottling on leaves, severe leaf distortion and leaf curling, stunted plant stems, and reduced tuber root yields by up to 80%.",
     "prevention": [
       "Strictly plant certified disease-free stem cuttings from accredited multiplication nurseries.",
@@ -88,7 +101,9 @@
     "scientificName": "Cassava brown streak virus (CBSV)",
     "type": "disease",
     "severity": "Critical",
-    "affectedCrops": ["Cassava"],
+    "affectedCrops": [
+      "Cassava"
+    ],
     "symptoms": "Feathery yellowing along secondary leaf veins without distortion; dark brown streaks on green stems; and corky, dry, yellow-brown necrotic rotting inside the storage roots, making them inedible and unmarketable.",
     "prevention": [
       "Use certified CBSD-tolerant planting material released by the Department of Agricultural Research Services (DARS).",
@@ -108,7 +123,10 @@
     "scientificName": "Phytophthora infestans",
     "type": "disease",
     "severity": "Critical",
-    "affectedCrops": ["Tomato", "Irish Potato"],
+    "affectedCrops": [
+      "Tomato",
+      "Irish Potato"
+    ],
     "symptoms": "Water-soaked dark lesions on leaves that rapidly turn black and dry; white fluffy fungal growth underneath leaves in damp mornings; dark greasy rot on stems and firm brown rotten patches on fruits.",
     "prevention": [
       "Avoid overhead watering; use furrow, bucket-basin, or drip irrigation to keep tomato foliage dry.",
@@ -129,7 +147,11 @@
     "scientificName": "Phthorimaea (Tuta) absoluta",
     "type": "pest",
     "severity": "High",
-    "affectedCrops": ["Tomato", "Eggplant", "Potato"],
+    "affectedCrops": [
+      "Tomato",
+      "Eggplant",
+      "Potato"
+    ],
     "symptoms": "Irregular transparent blotch mines inside tomato leaves; caterpillars boring directly into stems, flower buds, and green/ripe fruit creating dark entry holes with black frass.",
     "prevention": [
       "Install yellow sticky traps and delta pheromone traps in nurseries and fields for early moth monitoring.",
@@ -149,7 +171,10 @@
     "scientificName": "Prostephanus truncatus",
     "type": "pest",
     "severity": "Critical",
-    "affectedCrops": ["Stored Maize", "Dried Cassava roots"],
+    "affectedCrops": [
+      "Stored Maize",
+      "Dried Cassava roots"
+    ],
     "symptoms": "Severe structural destruction of stored maize and dried cassava. Grain reduced to copious amounts of white flour-like dust within weeks. Holes bored through timber cribs and storage sacks.",
     "prevention": [
       "Clean, sweep, and burn old grain dust and residues from nkhokwe, granaries, and store rooms before storing new harvest.",
