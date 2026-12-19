@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Developer documentation for the Ulimi wa Malawi agricultural assistant API, including request format, responses, limits and safe-use guidance.">
+  <meta name="robots" content="index,follow">
+  <title>Mlangizi wa Ulimi API Guide | Ulimi wa Malawi</title>
+  <style>
+    :root{color-scheme:light;--green:#14532d;--ink:#183126;--muted:#5d6d63;--line:#dce7df;--paper:#f5f8f5}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(900px,92%);margin:36px auto 64px}.top{padding:28px;border-radius:18px;background:#123d2a;color:white}
+    h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:0 0 12px}h2{margin-top:32px;color:var(--green)}
+    p,li{max-width:78ch}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#edf3ee;padding:2px 5px;border-radius:5px}
+    pre{overflow:auto;background:#102b20;color:#e8f5eb;padding:16px;border-radius:12px;font-size:.9rem}
+    a{color:#17643b} .muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #b9d3c0;border-radius:99px;padding:2px 9px;font-size:.8rem}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="pill">Developer reference</span>
+    <h1>Mlangizi wa Ulimi API</h1>
+    <p>Integration guide for the Ulimi wa Malawi agricultural learning assistant. Public farmer tools and learning resources remain free.</p>
+  </header>
+
+  <h2>Base endpoint</h2>
+  <div class="panel">
+    <p><strong>Production:</strong> <code>https://malawian-agriculture.vercel.app/api/bot</code></p>
+    <p><strong>OpenAPI description:</strong> <a href="/openapi.json">/openapi.json</a></p>
+    <p>The endpoint is designed for same-origin website use. Requests from other origins are rejected; this is not a public cross-origin API.</p>
+  </div>
+
+  <h2>Check service status</h2>
+  <p>Send <code>GET /api/bot</code>. The response reports whether the server has a provider key configured, the selected model name, and counts of local reference datasets. It never returns the API key.</p>
+  <pre>{
+  "ok": true,
+  "configured": true,
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "knowledge": {
+    "cropsCount": 0,
+    "pestsCount": 0,
+    "calendarMonthsCount": 0,
+    "guidesCount": 0,
+    "marketReferencesCount": 0,
+    "weatherDistrictsCount": 0
+  }
+}</pre>
+  <p class="muted">Counts above are illustrative only; actual values depend on the deployed datasets.</p>
+
+  <h2>Ask a question</h2>
+  <p>Send <code>POST /api/bot</code> with a JSON body. The browser should call the same website origin.</p>
+  <pre>{
+  "message": "When is a suitable time to plant maize?",
+  "lang": "en",
+  "page": "/pages/crops.html",
+  "district": "Blantyre",
+  "history": [
+    { "role": "user", "text": "I am planning my farm." },
+    { "role": "assistant", "text": "I can help with general planning." }
+  ]
+}</pre>
+  <ul>
+    <li><code>message</code> is required; maximum 1,200 characters.</li>
+    <li><code>lang</code> accepts <code>en</code> or <code>ny</code>; defaults to Chichewa.</li>
+    <li><code>page</code> and <code>district</code> are optional context hints.</li>
+    <li><code>history</code> is optional. The server keeps at most the latest 10 valid turns and truncates each item to 1,500 characters.</li>
+  </ul>
+
+  <h2>Successful response</h2>
+  <pre>{
+  "ok": true,
+  "reply": "A practical answer...",
+  "lang": "en",
+  "provider": "Groq",
+  "groundedTopics": {
+    "crops": [],
+    "pests": [],
+    "hasMarketData": false
+  }
+}</pre>
+
+  <h2>Errors and limits</h2>
+  <ul>
+    <li><code>400</code> — empty or over-length question.</li>
+    <li><code>403</code> — request origin does not match the website.</li>
+    <li><code>429</code> — request rate limit or temporary provider limit.</li>
+    <li><code>502</code>, <code>503</code>, <code>504</code> — provider or configuration issue, or timeout.</li>
+  </ul>
+  <p>The current application applies a best-effort in-memory limit of 25 requests per client IP per five-minute window per running server instance. It is not a distributed quota or an identity-based usage guarantee.</p>
+
+  <h2>What the assistant can ground answers in</h2>
+  <p>The current server assembles relevant local reference information from crop profiles, pest and disease records, the farming calendar, farming guides, dated market reference records and district names. Not every question will match a record. The assistant must not invent live prices, weather readings, official recommendations or capabilities.</p>
+  <p>Market reference values are dated observations, not guaranteed live prices. Check the <a href="/pages/market-centre.html">Market Centre</a> for current verified context and consult an Agricultural Extension Development Officer (AEDO) for important local decisions.</p>
+
+  <h2>Safety and credentials</h2>
+  <ul>
+    <li>Never put the Groq API key in browser code, mobile apps, public repositories or requests from end users.</li>
+    <li>The provider key is read only by the server from the <code>GROQ_API_KEY</code> environment variable.</li>
+    <li>Do not send passwords, private account data or other sensitive personal information in chat history.</li>
+    <li>For pesticide, veterinary medicine and site-specific fertiliser decisions, use qualified local guidance and follow product labels.</li>
+  </ul>
+  <p>For farmers, use the <a href="/pages/assistant.html">Mlangizi wa Ulimi assistant</a> or browse the <a href="/modules.html">free farming resources</a>.</p>
+</main>
+</body>
+</html>
