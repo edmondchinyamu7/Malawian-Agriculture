@@ -12,17 +12,24 @@
       "Livestock and poultry feed from yellow maize, bran (gaga) and stover"
     ],
     "field": [
-      "Select certified hybrid or OPV variety matching your district's rainfall duration (Early: SC 403, Kanyani; Medium: SC 627, Peacock 10; Late: SC 719).",
-      "Construct 75cm ridges with tied ridges every 2m to capture rainfall.",
-      "Plant 1 seed per station at 25cm spacing within 48 hours of effective rainfall (≥25mm).",
-      "Apply 4 bags/ha of 23:10:5+6S basal fertiliser within 7 days of emergence.",
-      "Top-dress with 4 bags/ha of Urea at knee-height (21-28 days after planting).",
-      "Dry harvested cobs until grain moisture is below 13.5% before storage in PICS bags."
+      "Choose certified hybrid or open-pollinated seed suited to the district, altitude and expected length of the rainy season; confirm current variety advice with an AEDO or DARS.",
+      "Prepare a well-drained field and make rows or ridges that follow the land contour where needed to reduce runoff and erosion.",
+      "For sole maize, a common Malawi layout is 75cm between rows and 25cm between planting stations, aiming for one established plant per station; use a locally recommended layout for intercrops.",
+      "Plant when effective rains have started and the soil has enough moisture for establishment; use the local seasonal calendar rather than a fixed date for every district.",
+      "Apply the locally recommended basal fertiliser at planting or at the stage specified by current area-specific extension advice. Keep fertiliser from direct contact with seed.",
+      "Apply top-dressing only at the locally recommended crop stage and rate; rates depend on EPA, soil condition and the fertiliser formulation.",
+      "Dry grain thoroughly before storage and use a moisture-safe storage method; seek extension advice if grain moisture cannot be measured."
     ],
     "watch": "Scout weekly for Fall Armyworm (FAW) funnels, African maize stalk borer, Grey Leaf Spot, and larger grain weevils in storage.",
     "soilRequirements": "Deep, well-drained sandy-loam or clay-loam soils. pH 5.5 – 7.0. Sensitive to waterlogging.",
-    "fertiliserRecommendations": "Basal: 200 kg/ha 23:10:5+6S. Top-dress: 200 kg/ha Urea in moist soil. Incorporate 5–10 tonnes/ha well-rotted manure.",
-    "pestsAndDiseases": ["Fall Armyworm", "Maize Stalk Borer", "Grey Leaf Spot", "Maize Streak Virus", "Storage Weevils"],
+    "fertiliserRecommendations": "Fertiliser product, rate and timing must follow current EPA/district-specific Ministry of Agriculture guidance and, where possible, soil-test results. Do not treat a generic kg/ha or bag rate as universal. Keep fertiliser away from direct contact with seed and plant stems. Well-rotted manure can improve soil organic matter; the appropriate quantity depends on availability and local advice.",
+    "pestsAndDiseases": [
+      "Fall Armyworm",
+      "Maize Stalk Borer",
+      "Grey Leaf Spot",
+      "Maize Streak Virus",
+      "Storage Weevils"
+    ],
     "plantingWindow": "Mid-November to Mid-December (with effective rains)",
     "harvestWindow": "April to May (Dry grain)",
     "ecologicalSuitability": "All districts across Malawi; medium plateau (Lilongwe, Kasungu) provides optimum yields."
@@ -50,7 +57,13 @@
     "watch": "Groundnut rosette disease (spread by aphids in sparse stands), leaf spots (Cercospora), and damp post-harvest aflatoxin contamination.",
     "soilRequirements": "Light, friable, loose sandy loams allowing easy peg entry and clean pod lifting. pH 5.8 – 6.5.",
     "fertiliserRecommendations": "Incorporate single superphosphate (SSP) or gypsum. High nitrogen fertilisers are not recommended as plants fix their own N.",
-    "pestsAndDiseases": ["Groundnut Rosette Virus", "Early & Late Leaf Spot", "Aphids", "Termites", "Aspergillus flavus (Aflatoxin)"],
+    "pestsAndDiseases": [
+      "Groundnut Rosette Virus",
+      "Early & Late Leaf Spot",
+      "Aphids",
+      "Termites",
+      "Aspergillus flavus (Aflatoxin)"
+    ],
     "plantingWindow": "Late November to Early December (plant early with first rains)",
     "harvestWindow": "March to April",
     "ecologicalSuitability": "Medium altitude plains: Lilongwe, Mchinji, Kasungu, Dowa, Mzimba."
@@ -78,7 +91,12 @@
     "watch": "Soybean rust (Phakopsora pachyrhizi), red leaf blotch, pod-shattering at maturity, and cutworms during seedling emergence.",
     "soilRequirements": "Well-aerated loams with moderate moisture capacity. pH 6.0 – 6.8. Sensitive to soil capping.",
     "fertiliserRecommendations": "Basal application of D-Compound or Superphosphate (100 kg/ha) alongside bacterial Rhizobium inoculation.",
-    "pestsAndDiseases": ["Soybean Rust", "Red Leaf Blotch", "Stink Bugs", "Pod Borers"],
+    "pestsAndDiseases": [
+      "Soybean Rust",
+      "Red Leaf Blotch",
+      "Stink Bugs",
+      "Pod Borers"
+    ],
     "plantingWindow": "Early to Mid-December",
     "harvestWindow": "April to early May",
     "ecologicalSuitability": "Central and Northern plateaus: Kasungu, Dowa, Ntchisi, Dedza, Mzimba."
@@ -107,7 +125,13 @@
     "watch": "Rice blast (Magnaporthe oryzae), stem borers, bird predation during milky grain stage, and late-season water shortages.",
     "soilRequirements": "Heavy clay, silty clay, or alluvial lowland soils with low permeability that retain standing water. pH 5.0 – 6.5.",
     "fertiliserRecommendations": "Basal: 150 kg/ha 23:10:5+6S at puddling. Top-dress: 150 kg/ha Urea split at early tillering and panicle initiation.",
-    "pestsAndDiseases": ["Rice Blast", "Brown Spot", "Stem Borers", "African Rice Gall Midge", "Birds"],
+    "pestsAndDiseases": [
+      "Rice Blast",
+      "Brown Spot",
+      "Stem Borers",
+      "African Rice Gall Midge",
+      "Birds"
+    ],
     "plantingWindow": "Nursery in November; Transplanting December to January",
     "harvestWindow": "May to June",
     "ecologicalSuitability": "Karonga, Salima, Nkhotakota, Machinga (Lake Chilwa basin), Shire Valley."
@@ -135,7 +159,12 @@
     "watch": "Cassava Mosaic Disease (CMD), Cassava Brown Streak Disease (CBSD), cassava mealybug, and green mite.",
     "soilRequirements": "Deep, well-drained friable sandy loams. Tolerates low nutrient status but yields highest in aerated soils.",
     "fertiliserRecommendations": "Responds well to organic compost and potassium-rich ash. Moderate 23:10:5 applied at month 2 boosts commercial root bulking.",
-    "pestsAndDiseases": ["Cassava Mosaic Disease (CMD)", "Cassava Brown Streak Disease (CBSD)", "Cassava Green Mite", "Whiteflies"],
+    "pestsAndDiseases": [
+      "Cassava Mosaic Disease (CMD)",
+      "Cassava Brown Streak Disease (CBSD)",
+      "Cassava Green Mite",
+      "Whiteflies"
+    ],
     "plantingWindow": "November to January (with rains)",
     "harvestWindow": "9 to 18 months after planting (flexible harvesting)",
     "ecologicalSuitability": "Lakeside belt (Nkhata Bay, Nkhotakota, Salima), Lower Shire, and Karonga."
@@ -162,7 +191,11 @@
     "watch": "Sweetpotato weevil (Cylas spp.) tunneling into roots, Sweet Potato Virus Disease (SPVD), and mole rats.",
     "soilRequirements": "Sandy loam soils with high organic matter. Heavy soils cause misshapen roots.",
     "fertiliserRecommendations": "High potassium promotes root bulking. Combine farmyard manure with moderate compound fertiliser.",
-    "pestsAndDiseases": ["Sweetpotato Weevil", "Sweet Potato Virus Disease (SPVD)", "Stem Borers"],
+    "pestsAndDiseases": [
+      "Sweetpotato Weevil",
+      "Sweet Potato Virus Disease (SPVD)",
+      "Stem Borers"
+    ],
     "plantingWindow": "December to January (Rainfed); June to July (Dimba wetlands)",
     "harvestWindow": "April to May (Rainfed); September to October (Dimba)",
     "ecologicalSuitability": "Grown in all districts of Malawi; Dedza, Ntcheu, Thyolo, and Zomba are major producers."
@@ -190,7 +223,13 @@
     "watch": "Tomato Late Blight (chikuku), Early Blight, Bacterial Wilt (ralstonia), Tuta Absoluta (leafminer), and red spider mites.",
     "soilRequirements": "Fertile, loose, well-drained loams rich in organic matter. pH 6.0 – 6.8. Avoid land previously cropped with potatoes or eggplants.",
     "fertiliserRecommendations": "Basal: Compound D or 23:10:5 (250 kg/ha). Top-dress: CAN or Urea (150 kg/ha in 3 split doses). Foliar calcium to prevent blossom end rot.",
-    "pestsAndDiseases": ["Tomato Late Blight", "Tuta Absoluta", "Bacterial Wilt", "Root-knot Nematodes", "Red Spider Mite"],
+    "pestsAndDiseases": [
+      "Tomato Late Blight",
+      "Tuta Absoluta",
+      "Bacterial Wilt",
+      "Root-knot Nematodes",
+      "Red Spider Mite"
+    ],
     "plantingWindow": "Year-round under irrigation; primary winter crop sown March to May",
     "harvestWindow": "75 to 90 days after transplanting (continuous picking for 6-8 weeks)",
     "ecologicalSuitability": "Dedza, Ntcheu, Thyolo, Zomba, Lilongwe rural, and lakeshore wetlands."
@@ -217,7 +256,12 @@
     "watch": "Fusarium wilt (chifukwa cha mtengo wofota), pod borers (Helicoverpa armigera), and storage bruchids (Callosobruchus).",
     "soilRequirements": "Adapts to poor, degraded, gravelly soils, but prefers deep well-drained loams. High drought tolerance.",
     "fertiliserRecommendations": "Rarely requires added fertiliser when intercropped with fertilized maize; deep taproot mines subsoil phosphorus.",
-    "pestsAndDiseases": ["Fusarium Wilt", "Pod Borer", "Pod Sucking Bugs", "Storage Bruchid"],
+    "pestsAndDiseases": [
+      "Fusarium Wilt",
+      "Pod Borer",
+      "Pod Sucking Bugs",
+      "Storage Bruchid"
+    ],
     "plantingWindow": "November to Mid-December (concurrent with maize planting)",
     "harvestWindow": "July to September (well after maize harvest)",
     "ecologicalSuitability": "Southern Highlands: Mulanje, Thyolo, Chiradzulu, Phalombe, Zomba, Machinga."
@@ -244,7 +288,12 @@
     "watch": "Late Blight (Phytophthora infestans), Bacterial Wilt (Ralstonia solanacearum), potato tuber moth, and aphids.",
     "soilRequirements": "Cool, loose, deep, acidic-to-neutral loamy soils (pH 5.0 – 6.0). Poor drainage leads to soft rot.",
     "fertiliserRecommendations": "Basal: 350 kg/ha 23:10:5+6S. Top-dress: 150 kg/ha CAN at first earthing up. Abundant manure.",
-    "pestsAndDiseases": ["Potato Late Blight", "Bacterial Wilt", "Potato Tuber Moth", "Cutworms"],
+    "pestsAndDiseases": [
+      "Potato Late Blight",
+      "Bacterial Wilt",
+      "Potato Tuber Moth",
+      "Cutworms"
+    ],
     "plantingWindow": "Rainfed: November – December; Winter Dimba: May – June",
     "harvestWindow": "February – March (Rainfed); August – September (Dimba)",
     "ecologicalSuitability": "Highlands: Dedza, Ntcheu (Kirk Range), Dowa Hills, Viphya, Nyika, Misuku."
@@ -270,7 +319,13 @@
     "watch": "Bean common mosaic virus (BCMV), anthracnose, angular leaf spot, bean stem maggot, and storage weevils.",
     "soilRequirements": "Well-drained fertile loams rich in organic matter. pH 6.0 – 6.8. Sensitive to acid soils with high aluminum.",
     "fertiliserRecommendations": "Apply single superphosphate (SSP) or 100 kg/ha 23:10:5 at planting. Nitrogen application should be limited.",
-    "pestsAndDiseases": ["Bean Stem Maggot (Fly)", "Anthracnose", "Angular Leaf Spot", "Aphids", "Bruchids"],
+    "pestsAndDiseases": [
+      "Bean Stem Maggot (Fly)",
+      "Anthracnose",
+      "Angular Leaf Spot",
+      "Aphids",
+      "Bruchids"
+    ],
     "plantingWindow": "First season: December; Second season (uplands): February to March; Dimba: May to June",
     "harvestWindow": "70 to 90 days after sowing",
     "ecologicalSuitability": "Mid to high elevation: Dedza, Ntcheu, Dowa, Ntchisi, Mzimba, Rumphi, Chitipa."
@@ -297,7 +352,13 @@
     "watch": "African bollworm, red bollworm, cotton jassids, stainers (Dysdercus), and bacterial blight (black arm).",
     "soilRequirements": "Deep alluvial soils or heavy clay loams (Vertisols/Makande) with good moisture holding capacity. pH 6.0 – 7.5.",
     "fertiliserRecommendations": "Responds well to basal compound fertiliser and split nitrogen. Foliar boron prevents flower and boll abortion.",
-    "pestsAndDiseases": ["African Bollworm", "Red Bollworm", "Cotton Stainer", "Jassids", "Bacterial Blight"],
+    "pestsAndDiseases": [
+      "African Bollworm",
+      "Red Bollworm",
+      "Cotton Stainer",
+      "Jassids",
+      "Bacterial Blight"
+    ],
     "plantingWindow": "Late November to Mid-December (with steady onset of rains)",
     "harvestWindow": "May to July (multiple pickings)",
     "ecologicalSuitability": "Lower Shire Valley (Chikwawa, Nsanje), Salima, Karonga, and Balaka."
@@ -324,7 +385,13 @@
     "watch": "Bushy top virus, brown spot (Alternaria), root-knot nematodes, aphids, and barn rot during humid curing.",
     "soilRequirements": "Deep sandy loams with good drainage and low chloride content. Waterlogging ruins leaf quality.",
     "fertiliserRecommendations": "Compound C (6:15:12) or specific ARET basal blends at 350 kg/ha. Top dress with CAN. Avoid muriate of potash.",
-    "pestsAndDiseases": ["Root-knot Nematodes", "Aphids", "Bushy Top Virus", "Alternaria Leaf Spot", "Barn Rot"],
+    "pestsAndDiseases": [
+      "Root-knot Nematodes",
+      "Aphids",
+      "Bushy Top Virus",
+      "Alternaria Leaf Spot",
+      "Barn Rot"
+    ],
     "plantingWindow": "Seedbed: August – September; Field Transplanting: December",
     "harvestWindow": "February to April (curing into May/June)",
     "ecologicalSuitability": "Kasungu, Lilongwe, Mchinji, Dowa, Rumphi, Mzimba."
@@ -350,7 +417,12 @@
     "watch": "Helopeltis (tea mosquito bug), red spider mite, carpenter moth, and drought stress during hot dry spells.",
     "soilRequirements": "Deep, strongly acidic soils (pH 4.5 – 5.5) with no free calcium or hardpans. High organic matter.",
     "fertiliserRecommendations": "High-nitrogen specialized NPK blends (e.g. 25:5:5) applied during active flush periods.",
-    "pestsAndDiseases": ["Helopeltis", "Red Spider Mite", "Armillaria Root Rot", "Thrips"],
+    "pestsAndDiseases": [
+      "Helopeltis",
+      "Red Spider Mite",
+      "Armillaria Root Rot",
+      "Thrips"
+    ],
     "plantingWindow": "Field planting of nursery stumps in December – January",
     "harvestWindow": "Peak plucking: November to May; year-round under irrigation",
     "ecologicalSuitability": "Mulanje, Thyolo, and Nkhatabay (high rainfall >1200mm and cool misty climate)."
@@ -376,7 +448,12 @@
     "watch": "Coffee Berry Disease (CBD), Coffee Leaf Rust (Hemileia vastatrix), white stem borer, and antestia bugs.",
     "soilRequirements": "Deep volcanic or well-weathered upland loams, rich in humus, with excellent subsoil drainage. pH 5.0 – 6.0.",
     "fertiliserRecommendations": "Compound fertiliser supplemented with manure and potassium sulfate. Foliar zinc and boron.",
-    "pestsAndDiseases": ["Coffee Berry Disease", "Coffee Leaf Rust", "White Stem Borer", "Antestia Bug"],
+    "pestsAndDiseases": [
+      "Coffee Berry Disease",
+      "Coffee Leaf Rust",
+      "White Stem Borer",
+      "Antestia Bug"
+    ],
     "plantingWindow": "Transplanting at start of steady rains in December",
     "harvestWindow": "May to August (Cherry picking and wet processing)",
     "ecologicalSuitability": "Highlands >1200m: Misuku Hills (Chitipa), Rumphi, Viphya, and parts of Zomba/Mangochi plateaus."
@@ -403,7 +480,12 @@
     "watch": "Bird damage, head rot (Sclerotinia), cutworms, and damping off in waterlogged basins.",
     "soilRequirements": "Adaptable to a wide range of soils; performs well even on marginal sandy loams. pH 6.0 – 7.5.",
     "fertiliserRecommendations": "Moderate basal 23:10:5+6S (100 kg/ha). Boron is essential to prevent hollow seeds.",
-    "pestsAndDiseases": ["Head Rot", "Rust", "Cutworms", "Birds"],
+    "pestsAndDiseases": [
+      "Head Rot",
+      "Rust",
+      "Cutworms",
+      "Birds"
+    ],
     "plantingWindow": "December to early January",
     "harvestWindow": "April to May",
     "ecologicalSuitability": "Central and Northern districts: Kasungu, Mzimba, Dowa, Salima, Balaka."
@@ -428,7 +510,12 @@
     "watch": "Diamondback moth caterpillars (DBM), aphids, damping off, and black rot.",
     "soilRequirements": "Rich, moisture-retentive loams with high organic matter. pH 6.0 – 7.0.",
     "fertiliserRecommendations": "Heavy organic manure plus CAN side-dressings every 2 weeks after each major leaf picking.",
-    "pestsAndDiseases": ["Diamondback Moth", "Aphids", "Black Rot", "Cutworms"],
+    "pestsAndDiseases": [
+      "Diamondback Moth",
+      "Aphids",
+      "Black Rot",
+      "Cutworms"
+    ],
     "plantingWindow": "Year-round in dambo wetlands and irrigated home gardens",
     "harvestWindow": "Continuous picking from 4 weeks after transplanting for up to 3 months",
     "ecologicalSuitability": "Cultivated across all districts of Malawi."
@@ -455,7 +542,13 @@
     "watch": "Striga (kaufiti / witchweed) infestation, shoot fly on late-planted crops, stem borers, and bird damage at milk-to-dough grain stage.",
     "soilRequirements": "Performs well on a wide range of soils including sandy loams and heavy Shire Valley clays (makande); tolerates temporary waterlogging and dry spells better than maize (pH 5.5 – 7.5).",
     "fertiliserRecommendations": "Basal: 100 kg/ha 23:10:5+6S or organic compost in low-fertility soils. Top-dress: 50–100 kg/ha Urea at 3–4 weeks where rainfall is adequate.",
-    "pestsAndDiseases": ["Sorghum Shoot Fly", "Stem Borers", "Covered Smut", "Striga (Witchweed)", "Quelea Birds"],
+    "pestsAndDiseases": [
+      "Sorghum Shoot Fly",
+      "Stem Borers",
+      "Covered Smut",
+      "Striga (Witchweed)",
+      "Quelea Birds"
+    ],
     "plantingWindow": "Late November to Mid-December (early rains in dry areas)",
     "harvestWindow": "April to May",
     "ecologicalSuitability": "Lower Shire Valley (Chikwawa, Nsanje), Balaka, Mangochi, Salima, and dry rain-shadow areas."
@@ -482,7 +575,13 @@
     "watch": "Head caterpillars, downy mildew, blast disease (on finger millet), and bird feeding during grain filling.",
     "soilRequirements": "Pearl millet thrives on light, well-drained sandy soils with low moisture; Finger millet prefers fertile well-drained loams (pH 5.5 – 7.0).",
     "fertiliserRecommendations": "Incorporate decomposed farmyard manure or compost at land preparation; modest nitrogen top-dressing (50 kg/ha CAN or Urea) boosts grain fill where moisture allows.",
-    "pestsAndDiseases": ["Millet Head Miner", "Downy Mildew", "Finger Millet Blast", "Striga", "Birds"],
+    "pestsAndDiseases": [
+      "Millet Head Miner",
+      "Downy Mildew",
+      "Finger Millet Blast",
+      "Striga",
+      "Birds"
+    ],
     "plantingWindow": "December to early January",
     "harvestWindow": "April to May",
     "ecologicalSuitability": "Pearl millet: Chikwawa, Nsanje, Balaka, Karonga dry belts. Finger millet: Chitipa, Rumphi, Mzimba, Dedza uplands."
