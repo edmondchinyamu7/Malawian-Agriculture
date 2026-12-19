@@ -1,0 +1,160 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ulimi wa Malawi — Mlangizi wa Ulimi API",
+    "version": "1.0.0",
+    "description": "Same-origin website API for the Malawi agricultural learning assistant. Not a public cross-origin API."
+  },
+  "servers": [
+    {
+      "url": "https://malawian-agriculture.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/bot": {
+      "get": {
+        "summary": "Read assistant service status",
+        "responses": {
+          "200": {
+            "description": "Service status and non-secret dataset counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "configured": {
+                      "type": "boolean"
+                    },
+                    "provider": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "knowledge": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ask Mlangizi wa Ulimi",
+        "description": "Same-origin requests only. Do not expose or submit provider credentials.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "maxLength": 1200
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "ny"
+                    ],
+                    "default": "ny"
+                  },
+                  "page": {
+                    "type": "string",
+                    "maxLength": 82
+                  },
+                  "district": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "history": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "assistant",
+                            "model"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 1500
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Assistant response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "reply": {
+                      "type": "string"
+                    },
+                    "lang": {
+                      "type": "string"
+                    },
+                    "provider": {
+                      "type": "string"
+                    },
+                    "groundedTopics": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid message"
+          },
+          "403": {
+            "description": "Origin check failed"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          },
+          "504": {
+            "description": "Provider timeout"
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}

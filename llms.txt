@@ -43,6 +43,10 @@ Ulimi wa Malawi is a public agricultural information platform for smallholder fa
 - For pest, disease, fertiliser, pesticide or animal-health decisions, avoid unsupported prescriptions and recommend local qualified advice where appropriate.
 - Do not expose, infer or request private account information. Administrative and account areas are not public knowledge resources.
 
+## Developer resources
+
+- [OpenAPI specification](https://malawian-agriculture.vercel.app/openapi.json): machine-readable API contract for the Mlangizi wa Ulimi assistant endpoint.
+
 ## Discovery
 
 - Sitemap: https://malawian-agriculture.vercel.app/sitemap.xml
