@@ -293,7 +293,7 @@ if (fs.existsSync(pagesSrc)) {
 injectBuildTimeSsr();
 
 // Copy search-engine discovery and icon files into the deployed public directory.
-for (const file of ['robots.txt', 'sitemap.xml', 'favicon.svg']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg']) {
   const src = path.join(ROOT, file);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(PUBLIC, file));
