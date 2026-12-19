@@ -29,6 +29,7 @@ Ulimi wa Malawi is a public agricultural information platform for smallholder fa
 - [Agricultural news](https://malawian-agriculture.vercel.app/pages/news.html): agricultural news summaries and source links.
 - [Mlangizi wa Ulimi](https://malawian-agriculture.vercel.app/pages/assistant.html): agricultural assistant interface.
 - [Farmer community](https://malawian-agriculture.vercel.app/pages/farmer-community.html): farmer community area.
+- [How the platform works](https://malawian-agriculture.vercel.app/pages/how-it-works.html): what the platform offers, how to use information responsibly, and service limitations.
 - [Frequently asked farming questions](https://malawian-agriculture.vercel.app/pages/farming-faq.html): introductory questions and answers in Chichewa and English.
 - [Free access](https://malawian-agriculture.vercel.app/pages/free-access.html): explains free public access.
 
